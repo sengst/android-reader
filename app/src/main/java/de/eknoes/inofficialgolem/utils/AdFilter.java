@@ -40,9 +40,17 @@ public final class AdFilter {
      * Null-Felder werden ignoriert.
      */
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser) {
+        return isAd(source, title, subheading, teaser, false);
+    }
+
+    /**
+     * Prueft einen Artikel und beruecksichtigt die separate Einstellung fuer heise+-Artikel.
+     */
+    public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
+                               boolean showHeisePlus) {
         switch (source) {
             case HEISE:
-                return isHeisePlus(title) || isHeisePlus(subheading)
+                return (!showHeisePlus && (isHeisePlus(title) || isHeisePlus(subheading)))
                         || isHeiseAngebot(title) || isHeiseAngebot(subheading)
                         || containsAdKeyword(title) || containsAdKeyword(subheading);
             case NOTEBOOKCHECK:

@@ -38,6 +38,13 @@
         app:key="hide_ads"
         app:summary="@string/pref_hide_ads_sum"
         app:title="@string/pref_hide_ads" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:dependency="hide_ads"
+        app:key="show_heise_plus"
+        app:summary="@string/pref_show_heise_plus_sum"
+        app:title="@string/pref_show_heise_plus" />
 </PreferenceCategory>
     <PreferenceCategory
             app:key="accessibility_category"

@@ -33,6 +33,11 @@ class SettingsActivity : AppCompatActivity() {
                 PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("last_refresh", 0).apply()
                 true
             }
+
+            findPreference<Preference>("show_heise_plus")?.setOnPreferenceChangeListener { _: Preference, _: Any ->
+                PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("last_refresh", 0).apply()
+                true
+            }
         }
 
         override fun onPreferenceTreeClick(preference: Preference?): Boolean {

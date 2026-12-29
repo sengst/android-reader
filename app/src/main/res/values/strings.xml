@@ -78,4 +78,6 @@
     <string name="if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available">If enabled, articles will only be synchronized at startup when Wi-Fi is available.</string>
     <string name="pref_hide_ads">Hide advertisements</string>
     <string name="pref_hide_ads_sum">Hide articles whose header or title contains ad keywords (Anzeige, Werbung, Sponsored, PR).</string>
+    <string name="pref_show_heise_plus">Show heise+ articles</string>
+    <string name="pref_show_heise_plus_sum">Include heise+ paid articles in the Heise overview. Other ad filters remain active.</string>
 </resources>
