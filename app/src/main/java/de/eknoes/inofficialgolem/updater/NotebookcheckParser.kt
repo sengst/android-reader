@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 95edb168dea24954545a6a9be75bf7690267fbcf)
 package de.eknoes.inofficialgolem.updater
 
 import de.eknoes.inofficialgolem.NewsSource

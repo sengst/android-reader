@@ -1,6 +1,3 @@
-successfully downloaded text file (SHA: 7de4221922f1e9334fb083578cc6aa10eba50605)
-successfully downloaded text file (SHA: 7ec57fb01eedfd4ac9deb722514eac33d1369a5a)
-successfully downloaded text file (SHA: f14fcf9056d7f59f2b96cd0965396f912b5b3bfe)
 package de.eknoes.inofficialgolem.updater;
 
 import android.content.ContentValues;

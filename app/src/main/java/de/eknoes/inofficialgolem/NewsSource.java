@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 84fff826aca30e1aff52ecbdaf07097558b56c66)
 package de.eknoes.inofficialgolem;
 
 /**

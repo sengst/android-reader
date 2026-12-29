@@ -1,5 +1,3 @@
-successfully downloaded text file (SHA: f718145ffd67b6d60c7bbe34ae7d2326fd99603b)
-successfully downloaded text file (SHA: d9836b1e9e47c1c6719e5860a93aca4ad862562e)
 package de.eknoes.inofficialgolem;
 
 import android.annotation.TargetApi;
