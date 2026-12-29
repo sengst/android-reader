@@ -27,7 +27,6 @@
     <string name="setting_contact" translatable="false">INFO</string>
     <string name="how_to_key">Golem.de Pur Account</string>
     <string name="how_to_key_content">You can find your RSS-feed token here under Fulltext-RSS-Feed. The characters after \"http://rss.golem.de/rss_sub.php?token=\" make up your token.</string>
-    <string name="pref_contact_title">Contact</string>
     <string name="privacy_sum">Click here to open our Data Privacy Policy</string>
     <string name="privacy_title">Data Privacy Policy</string>
     <string name="err_no_network">Sorry, this article is not available offline.</string>
@@ -50,11 +49,11 @@
 
         I always try to enhance this app. If you have any wishes let me know.
     </string>
-    <string name="welcome_text2">If you like what I did, I would really appreciate it if you rate this app in the app store. If not, let me know!</string>
-    <string name="welcome_text3" translatable="false">Sönke</string>
+    <string name="welcome_text2">If you have criticism or suggestions for TechReader, please use the GitHub issue tracker.</string>
+    <string name="welcome_text3">Based on the Golem.de Android App by Sönke Huster (eknoes)</string>
     <string name="take_me_to_store">Take me to the App Store</string>
-    <string name="write_a_mail">Mail me!</string>
-    <string name="sendMail">Write an E-Mail</string>
+    <string name="write_a_mail">GitHub Issues</string>
+    <string name="sendMail">Open GitHub Issues</string>
     <string name="mobileViewTippText">Golem.de shows the desktop layout for Tablets at this size. You can fix this issue by choosing the \"Mobile Layout\".</string>
     <string name="action_open_comments">Open Forum in Browser</string>
     <string name="teaser_img_desc">Teaser image of article</string>
@@ -62,13 +61,16 @@
     <string name="how_to_darkmode">Dark Mode</string>
     <string name="how_to_darkmode_content">With a Pur Account, you can choose Dark Mode for Golem.de\'s online content</string>
     <string name="pref_github_title" translatable="false">Github</string>
-    <string name="pref_github_sum">This is not an official golem.de App. If you want to report a bug or have any ideas for improving this application just click here to open our github repository</string>
+    <string name="pref_github_sum">Open the TechReader source code and project page on GitHub.</string>
     <string name="action_settings">Settings</string>
-    <string name="pref_contact_sum">Drop me a mail with feedback at projekte@eknoes.de</string>
+    <string name="pref_contact_title">Support</string>
+    <string name="pref_contact_sum">Report TechReader problems or suggest improvements via GitHub Issues.</string>
 
     <string name="filter_view_golem">Open Golem.de Articles</string>
-    <string name="licenses">Licenses</string>
-    <string name="licenses_summary">Show third party licenses</string>
+    <string name="licenses">Third-party licenses</string>
+    <string name="licenses_summary">Show used components and their copyright and license notices</string>
+    <string name="open_source_license">Open-source license</string>
+    <string name="open_source_license_summary">TechReader is licensed under GPL-3.0. Open the full license text on GitHub.</string>
     <string name="pref_imprint_title">Imprint of Golem.de</string>
     <string name="pref_imprint_desc">Show contact and legal information of Golem.de</string>
 

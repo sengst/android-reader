@@ -104,6 +104,18 @@
                 android:icon="@drawable/ic_contact">
         </Preference>
         <Preference
+                app:key="licenses"
+                app:title="@string/licenses"
+                app:summary="@string/licenses_summary"
+                android:icon="@drawable/ic_legal">
+        </Preference>
+        <Preference
+                app:key="open_source_license"
+                app:title="@string/open_source_license"
+                app:summary="@string/open_source_license_summary"
+                android:icon="@drawable/ic_legal">
+        </Preference>
+        <Preference
                 app:key="join_beta"
                 app:title="@string/pref_beta_title"
                 android:icon="@drawable/ic_beta"

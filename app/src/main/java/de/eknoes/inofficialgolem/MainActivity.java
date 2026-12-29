@@ -111,10 +111,9 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
             mailBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
-                            "mailto", "projekte@eknoes.de", null));
-                    emailIntent.putExtra(Intent.EXTRA_SUBJECT, "TechReader Feedback");
-                    startActivity(Intent.createChooser(emailIntent, getResources().getString(R.string.sendMail)));
+                    Intent feedbackIntent = new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://github.com/sengst/android-reader/issues"));
+                    startActivity(feedbackIntent);
                 }
             });
 

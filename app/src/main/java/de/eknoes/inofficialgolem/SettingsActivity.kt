@@ -72,17 +72,28 @@ class SettingsActivity : AppCompatActivity() {
 
                     "github" -> {
                         val intent = Intent(Intent.ACTION_VIEW)
-                        intent.data = Uri.parse("https://github.com/eknoes/golem-android-reader/issues")
+                        intent.data = Uri.parse("https://github.com/sengst/android-reader")
                         startActivity(intent)
                         return true
                     }
 
                     "start_contact" -> {
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:projekte@eknoes.de")
-                            putExtra(Intent.EXTRA_SUBJECT, "Golem.de Android App")
-                            putExtra(Intent.EXTRA_TEXT, "Hi Sönke,")
-                        }
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.data = Uri.parse("https://github.com/sengst/android-reader/issues")
+                        startActivity(intent)
+                        return true
+                    }
+
+                    "licenses" -> {
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.data = Uri.parse("https://github.com/sengst/android-reader/blob/master/THIRD_PARTY_NOTICES.md")
+                        startActivity(intent)
+                        return true
+                    }
+
+                    "open_source_license" -> {
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.data = Uri.parse("https://github.com/sengst/android-reader/blob/master/LICENSE.md")
                         startActivity(intent)
                         return true
                     }

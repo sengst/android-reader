@@ -51,6 +51,12 @@ Die erzeugte APK liegt anschließend unter:
 app/build/outputs/apk/release/app-release.apk
 ```
 
-## Lizenz und Hinweise
+## Herkunft, Änderungen und Lizenz
 
-TechReader ist ein inoffizielles Projekt. Die Namen und Marken der eingebundenen Nachrichtenquellen gehören ihren jeweiligen Inhabern. Details zur Lizenz stehen in [LICENSE.md](LICENSE.md).
+TechReader basiert auf der [Golem.de Android App von Soenke Huster (`eknoes`)](https://github.com/eknoes/golem-android-reader). TechReader ist eine von `sengst` ab Dezember 2026 umfangreich veränderte und erweiterte Version; die Änderungen umfassen unter anderem das TechReader-Branding, zusätzliche Nachrichtenquellen, die Paket-ID `com.sengst.techradar` und Verbesserungen an Darstellung und Navigation. Stand dieses Änderungshinweises ist der **30. Dezember 2026**. Die ursprüngliche Autorschaft bleibt durch diesen Hinweis und die Git-Historie dokumentiert.
+
+TechReader einschließlich dieser Änderungen steht unter der **GNU General Public License, Version 3 (GPL-3.0)**. Der vollständige Lizenztext steht in [LICENSE.md](LICENSE.md). Den zum jeweiligen Release gehörenden Quelltext stellt GitHub zusammen mit dem Release bereit; er kann auch über dieses Repository und die oben beschriebenen Build-Schritte erzeugt werden.
+
+Die eingesetzten Drittanbieter-Komponenten und deren Copyright- und Lizenzhinweise sind in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) aufgeführt. Die vollständigen Lizenztexte liegen zusätzlich unter [licenses/](licenses/).
+
+TechReader ist ein inoffizielles Projekt. Die Namen und Marken der eingebundenen Nachrichtenquellen gehören ihren jeweiligen Inhabern.
