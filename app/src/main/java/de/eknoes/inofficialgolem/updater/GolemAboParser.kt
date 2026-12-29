@@ -1,5 +1,7 @@
+successfully downloaded text file (SHA: 3fe1b792bb03302e59be79d51dbb5c2c1b4ff2f7)
 package de.eknoes.inofficialgolem.updater
 
+import de.eknoes.inofficialgolem.NewsSource
 import org.xmlpull.v1.XmlPullParser
 
 
@@ -56,6 +58,7 @@ class GolemAboParser : GolemRSSParser() {
         item.setProp(GolemItem.ItemProperties.FULLTEXT, fulltext)
         item.setProp(GolemItem.ItemProperties.HAS_MEDIA_FULLTEXT, "true")
         item.setProp(GolemItem.ItemProperties.OFFLINE_AVAILABLE, "true")
+        item.setProp(GolemItem.ItemProperties.SOURCE, NewsSource.GOLEM.id)
         item.url = link
         return item
     }

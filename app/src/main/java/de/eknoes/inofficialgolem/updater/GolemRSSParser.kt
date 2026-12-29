@@ -1,5 +1,7 @@
+successfully downloaded text file (SHA: 68257326de7e61a89a3a5c7911998c75c94dbbec)
 package de.eknoes.inofficialgolem.updater
 
+import de.eknoes.inofficialgolem.NewsSource
 import android.os.Build
 import android.text.Html
 import android.util.Xml
@@ -109,6 +111,7 @@ Pattern.CASE_INSENSITIVE or Pattern.MULTILINE or Pattern.DOTALL)
                 item.setProp(GolemItem.ItemProperties.IMG_URL, content.substring(matcher.start(0), matcher.end(0)))
         }
         item.setProp(GolemItem.ItemProperties.DATE, parseDate(pubDate,"EEE, d MMM yyyy HH:mm:ss Z"))
+        item.setProp(GolemItem.ItemProperties.SOURCE, NewsSource.GOLEM.id)
         item.url = link
         return item
     }
@@ -200,12 +203,19 @@ Pattern.CASE_INSENSITIVE or Pattern.MULTILINE or Pattern.DOTALL)
         return result
     }
 
-    private fun decodeHTML(str: String?): String {
+    internal fun decodeHTML(str: String?): String {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             Html.fromHtml(str, Html.FROM_HTML_MODE_LEGACY).toString()
         } else {
             Html.fromHtml(str).toString()
         }
+    }
+
+    internal fun readTextTag(parser: XmlPullParser, tag: String): String? {
+        parser.require(XmlPullParser.START_TAG, ns, tag)
+        val content = readText(parser)
+        parser.require(XmlPullParser.END_TAG, ns, tag)
+        return content
     }
 
     internal fun skip(parser: XmlPullParser) {

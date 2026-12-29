@@ -15,17 +15,24 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import de.eknoes.inofficialgolem.NewsSource;
+
 /**
- * Fetches articles for users with golem abo token
+ * Fetches articles for a news source (Golem optional mit Pur-Abo, heise, Notebookcheck).
  */
 public class articleUpdater extends GolemUpdater {
 
     private final RequestQueue queue;
+    private final NewsSource source;
     private boolean useAbo;
     private String aboKey;
+    final boolean insertNew;
 
-    public articleUpdater(Context c, boolean useAbo) {
+    /** Golem-Feed, optional mit Pur-Abo. */
+    public articleUpdater(Context c, boolean useAbo, boolean insertNew) {
         super(c);
+        this.source = NewsSource.GOLEM;
+        this.insertNew = insertNew;
         queue = Volley.newRequestQueue(context);
         this.useAbo = useAbo;
         if (useAbo)
@@ -33,20 +40,26 @@ public class articleUpdater extends GolemUpdater {
 
         if (aboKey == null)
             this.useAbo = false;
+    }
 
+    /** Andere News-Quellen (heise, Notebookcheck). */
+    public articleUpdater(Context c, NewsSource source, boolean insertNew) {
+        super(c);
+        this.source = source;
+        this.insertNew = insertNew;
+        queue = Volley.newRequestQueue(context);
+        this.useAbo = false;
     }
 
     @Override
     public List<GolemItem> getItems() throws TimeoutError, NoConnectionError, AuthFailureError {
-        Log.d(TAG, "getItems: Fetching RSS Feed");
+        Log.d(TAG, "getItems: Fetching feed for " + source.getId());
         RequestFuture<String> future = RequestFuture.newFuture();
         StringRequest request = new StringRequest(buildFeedURL(), future, future);
         queue.add(request);
         try {
             String response = future.get(15, TimeUnit.SECONDS);
-            if(useAbo)
-                return getItems(response, new GolemAboParser());
-            return getItems(response, new GolemRSSParser());
+            return getItems(response, createParser());
 
         } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
@@ -65,19 +78,33 @@ public class articleUpdater extends GolemUpdater {
         return new LinkedList<>();
     }
 
+    private GolemRSSParser createParser() {
+        switch (source) {
+            case HEISE:
+                return new HeiseParser();
+            case NOTEBOOKCHECK:
+                return new NotebookcheckParser();
+            case GOLEM:
+            default:
+                return useAbo ? new GolemAboParser() : new GolemRSSParser();
+        }
+    }
+
     static List<GolemItem> getItems(String feed, GolemRSSParser parser) {
         return parser.parse(feed);
     }
 
     private String buildFeedURL() {
-        if(!this.useAbo) {
+        if (source != NewsSource.GOLEM) {
+            return source.getFeedUrl();
+        }
+        if (!this.useAbo) {
             Log.d(TAG, "buildFeedURL: Use public RSS feed");
-            return "https://rss.golem.de/rss.php?feed=RSS2.0";
+            return NewsSource.GOLEM.getFeedUrl();
         }
 
         Log.d(TAG, "buildFeedURL: Using private feed");
         return "https://rss.golem.de/rss_sub_media.php?token=" + Uri.encode(this.aboKey);
-        //return "https://rss.golem.de/rss_sub.php?token=" + Uri.encode(this.aboKey);
     }
 
 }

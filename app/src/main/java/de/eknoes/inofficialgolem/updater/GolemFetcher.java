@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 7ec57fb01eedfd4ac9deb722514eac33d1369a5a)
 successfully downloaded text file (SHA: f14fcf9056d7f59f2b96cd0965396f912b5b3bfe)
 package de.eknoes.inofficialgolem.updater;
 
@@ -16,6 +17,7 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.NoConnectionError;
 import com.android.volley.TimeoutError;
 import de.eknoes.inofficialgolem.FeedReaderContract;
+import de.eknoes.inofficialgolem.NewsSource;
 import de.eknoes.inofficialgolem.FeedReaderDbHelper;
 import de.eknoes.inofficialgolem.R;
 import de.eknoes.inofficialgolem.utils.AdFilter;
@@ -31,7 +33,7 @@ import java.util.concurrent.Callable;
 public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STATE> {
     private static final String TAG = "GolemFetcher";
     private SQLiteDatabase db;
-    private final GolemUpdater[] updater;
+    private final articleUpdater[] updater;
     private final WeakReference<Context> context;
     private final Callable<Void> notifier;
 
@@ -46,9 +48,16 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
         this.context = new WeakReference<>(context);
         this.notifier = notifier;
         if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("has_abo", false)) {
-            updater = new GolemUpdater[]{new articleUpdater(context, true), new articleUpdater(context, false)};
+            updater = new articleUpdater[]{
+                    new articleUpdater(context, true, true),
+                    new articleUpdater(context, false, false),
+                    new articleUpdater(context, NewsSource.HEISE, true),
+                    new articleUpdater(context, NewsSource.NOTEBOOKCHECK, true)};
         } else {
-            updater = new GolemUpdater[]{new articleUpdater(context, false)};
+            updater = new articleUpdater[]{
+                    new articleUpdater(context, false, true),
+                    new articleUpdater(context, NewsSource.HEISE, true),
+                    new articleUpdater(context, NewsSource.NOTEBOOKCHECK, true)};
         }
     }
 
@@ -77,12 +86,11 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
             if (networkInfo != null && networkInfo.isConnected()) {
                 FETCH_STATE result = FETCH_STATE.SUCCESS;
                 for (int i = 0; i < updater.length; i++) {
-                    GolemUpdater u = updater[i];
+                    articleUpdater u = updater[i];
                     try {
                         List<GolemItem> items = u.getItems();
                         if (items != null && items.size() != 0) {
-                            // Only insert new articles for the first updater (AboKey updater needs to be first in the list)
-                            writeArticles(items, i == 0);
+                            writeArticles(items, u.insertNew);
                         } else {
                             Log.d(TAG, "doInBackground: Updater did not return items");
                         }
@@ -151,9 +159,15 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
                 return;
             }
 
-            // Skip advertisements (ad keyword in header or title) so they never enter the local database.
-            // The raw feed title contains both, e.g. "Anzeige: Product name".
-            if (hideAds && AdFilter.isAd(item.getProp(GolemItem.ItemProperties.TITLE))) {
+            if (item.getUrl() == null) {
+                continue;
+            }
+
+            NewsSource itemSource = NewsSource.fromId(item.getProp(GolemItem.ItemProperties.SOURCE));
+
+            // Skip advertisements and paid articles (source specific rules) so they never enter the local database
+            if (hideAds && AdFilter.isAd(itemSource, item.getProp(GolemItem.ItemProperties.TITLE),
+                    null, item.getProp(GolemItem.ItemProperties.TEASER))) {
                 Log.d(TAG, "writeArticles: Skipping ad article: " + item.getProp(GolemItem.ItemProperties.TITLE));
                 continue;
             }
@@ -189,6 +203,7 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
             ContentValues values = new ContentValues();
 
             values.put(FeedReaderContract.Article.COLUMN_NAME_URL, item.getUrl());
+            values.put(FeedReaderContract.Article.COLUMN_NAME_SOURCE, itemSource.getId());
 
             if (item.hasProp(GolemItem.ItemProperties.TITLE)) {
                 String[] titles = item.getProp(GolemItem.ItemProperties.TITLE).split(":");
