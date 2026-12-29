@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 0d6fcc494c0ab9297d01dbce14af66f683c851c1)
 <PreferenceScreen
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:android="http://schemas.android.com/apk/res/android">
@@ -32,6 +33,12 @@
         app:key="only_wifi"
         app:summary="@string/if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available"
         app:title="@string/synchronize_only_if_wi_fi_is_available" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:key="hide_ads"
+        app:summary="@string/pref_hide_ads_sum"
+        app:title="@string/pref_hide_ads" />
 </PreferenceCategory>
     <PreferenceCategory
             app:key="accessibility_category"

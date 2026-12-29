@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: f14fcf9056d7f59f2b96cd0965396f912b5b3bfe)
 package de.eknoes.inofficialgolem.updater;
 
 import android.content.ContentValues;
@@ -142,14 +143,17 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
     }
 
     private void writeArticles(List<GolemItem> articles, boolean insertNew) {
+        Context ctx = context.get();
+        boolean hideAds = ctx == null
+                || PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("hide_ads", true);
         for (GolemItem item : articles) {
             if (isCancelled() || db == null) {
                 return;
             }
 
-            // Skip advertisements (keyword in title or teaser) so they never enter the local database
-            if (AdFilter.isAd(item.getProp(GolemItem.ItemProperties.TITLE),
-                    item.getProp(GolemItem.ItemProperties.TEASER))) {
+            // Skip advertisements (ad keyword in header or title) so they never enter the local database.
+            // The raw feed title contains both, e.g. "Anzeige: Product name".
+            if (hideAds && AdFilter.isAd(item.getProp(GolemItem.ItemProperties.TITLE))) {
                 Log.d(TAG, "writeArticles: Skipping ad article: " + item.getProp(GolemItem.ItemProperties.TITLE));
                 continue;
             }

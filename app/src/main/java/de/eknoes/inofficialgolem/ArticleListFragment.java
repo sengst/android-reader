@@ -34,7 +34,9 @@ import com.android.volley.toolbox.Volley;
 import org.jetbrains.annotations.NotNull;
 
 import java.text.DateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.concurrent.Callable;
 
 import de.eknoes.inofficialgolem.updater.GolemFetcher;
@@ -156,7 +158,7 @@ public class ArticleListFragment extends Fragment {
         private final SQLiteDatabase db;
         private final ImageLoader imgLoader;
         private final Context context;
-        private Cursor cursor;
+        private final List<Article> articles = new ArrayList<>();
 
         ArticleAdapter() {
             super();
@@ -206,63 +208,59 @@ public class ArticleListFragment extends Fragment {
             String sort = FeedReaderContract.Article.COLUMN_NAME_DATE + " DESC";
             String limit = "0, " + PreferenceManager.getDefaultSharedPreferences(context).getInt("article_limit", 200);
 
-            // Hide advertisements: filter entries whose header (subheading), title or teaser
-            // contains an ad keyword like "Anzeige" or "Werbung" (case-insensitive).
-            // COALESCE ensures rows with NULL fields are not excluded by the LIKE comparisons.
-            String[] filteredColumns = {
-                    FeedReaderContract.Article.COLUMN_NAME_SUBHEADING,
-                    FeedReaderContract.Article.COLUMN_NAME_TITLE,
-                    FeedReaderContract.Article.COLUMN_NAME_TEASER
-            };
-            StringBuilder selection = new StringBuilder();
-            for (String column : filteredColumns) {
-                for (String keyword : AdFilter.AD_KEYWORDS) {
-                    if (selection.length() > 0) {
-                        selection.append(" AND ");
-                    }
-                    selection.append("COALESCE(LOWER(").append(column).append("), '') NOT LIKE '%")
-                            .append(keyword).append("%'");
-                }
-            }
+            boolean hideAds = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("hide_ads", true);
 
-            cursor = db.query(
+            Cursor cursor = db.query(
                     FeedReaderContract.Article.TABLE_NAME,
                     columns,
-                    selection.toString(),
+                    null,
                     null,
                     null,
                     null,
                     sort,
                     limit);
+            articles.clear();
+            try {
+                while (cursor.moveToNext()) {
+                    Article a = new Article();
+                    a.setId(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_ID)));
+                    a.setTitle(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_TITLE)));
+                    a.setSubheadline(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_SUBHEADING)));
+                    a.setTeaser(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_TEASER)));
+                    a.setDate(cursor.getLong(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_DATE)));
+                    a.setImgUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_IMG)));
+                    a.setCommentUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_COMMENTURL)));
+                    a.setCommentNr(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_COMMENTNR)));
+                    a.setUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_URL)));
+                    a.setOffline(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_OFFLINE)) == 1);
+                    a.setFulltext(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_FULLTEXT)));
+
+                    // Hide advertisements: only the header (subheading) and the title are checked,
+                    // the teaser text is intentionally not searched to avoid false positives.
+                    // Keywords are matched as whole words (case-insensitive) by AdFilter.
+                    if (hideAds && AdFilter.isAd(a.getSubheadline(), a.getTitle())) {
+                        continue;
+                    }
+                    articles.add(a);
+                }
+            } finally {
+                cursor.close();
+            }
         }
 
         @Override
         public int getCount() {
-            return cursor.getCount();
+            return articles.size();
         }
 
         @Override
         public Article getItem(int position) {
-            cursor.moveToPosition(position);
-            Article a = new Article();
-            a.setId(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_ID)));
-            a.setTitle(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_TITLE)));
-            a.setSubheadline(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_SUBHEADING)));
-            a.setTeaser(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_TEASER)));
-            a.setDate(cursor.getLong(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_DATE)));
-            a.setImgUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_IMG)));
-            a.setCommentUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_COMMENTURL)));
-            a.setCommentNr(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_COMMENTNR)));
-            a.setUrl(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_URL)));
-            a.setOffline(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_OFFLINE)) == 1);
-            a.setFulltext(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_FULLTEXT)));
-            return a;
+            return articles.get(position);
         }
 
         @Override
         public long getItemId(int position) {
-            cursor.moveToPosition(position);
-            return cursor.getLong(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_ID));
+            return articles.get(position).getId();
         }
 
         @Override

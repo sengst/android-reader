@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: b1979b0f7caff967203a7d390b4399ce1e435026)
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_open_webbrowser">Im Webbrowser öffnen</string>
@@ -61,4 +62,6 @@
     <string name="action_imprint">Golem.de Kontakt</string>
     <string name="synchronize_only_if_wi_fi_is_available">Synchronisiere nur mit WLAN</string>
     <string name="if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available">Wenn aktiviert, werden Artikel beim Start nur synchronisiert, wenn WLAN verfügbar ist.</string>
+    <string name="pref_hide_ads">Werbung ausblenden</string>
+    <string name="pref_hide_ads_sum">Blendet Artikel aus, deren Header oder Titel Werbe-Keywords (Anzeige, Werbung, Sponsored, PR) enthält.</string>
 </resources>

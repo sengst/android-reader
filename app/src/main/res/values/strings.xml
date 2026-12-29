@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 56d6306f202565991732778c72fa29b4088a78da)
 <resources>
     <string name="app_name" translatable="false">Golem.de</string>
     <string name="action_refresh">Refresh</string>
@@ -76,4 +77,6 @@
     <string name="action_imprint">Golem.de Contact</string>
     <string name="synchronize_only_if_wi_fi_is_available">Synchronize with Wi-Fi only</string>
     <string name="if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available">If enabled, articles will only be synchronized at startup when Wi-Fi is available.</string>
+    <string name="pref_hide_ads">Hide advertisements</string>
+    <string name="pref_hide_ads_sum">Hide articles whose header or title contains ad keywords (Anzeige, Werbung, Sponsored, PR).</string>
 </resources>
