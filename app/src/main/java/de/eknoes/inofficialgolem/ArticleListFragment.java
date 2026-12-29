@@ -38,6 +38,7 @@ import java.util.Date;
 import java.util.concurrent.Callable;
 
 import de.eknoes.inofficialgolem.updater.GolemFetcher;
+import de.eknoes.inofficialgolem.utils.AdFilter;
 import de.eknoes.inofficialgolem.utils.NetworkUtils;
 
 /**
@@ -205,11 +206,29 @@ public class ArticleListFragment extends Fragment {
             String sort = FeedReaderContract.Article.COLUMN_NAME_DATE + " DESC";
             String limit = "0, " + PreferenceManager.getDefaultSharedPreferences(context).getInt("article_limit", 200);
 
+            // Hide advertisements: filter entries whose header (subheading), title or teaser
+            // contains an ad keyword like "Anzeige" or "Werbung" (case-insensitive).
+            // COALESCE ensures rows with NULL fields are not excluded by the LIKE comparisons.
+            String[] filteredColumns = {
+                    FeedReaderContract.Article.COLUMN_NAME_SUBHEADING,
+                    FeedReaderContract.Article.COLUMN_NAME_TITLE,
+                    FeedReaderContract.Article.COLUMN_NAME_TEASER
+            };
+            StringBuilder selection = new StringBuilder();
+            for (String column : filteredColumns) {
+                for (String keyword : AdFilter.AD_KEYWORDS) {
+                    if (selection.length() > 0) {
+                        selection.append(" AND ");
+                    }
+                    selection.append("COALESCE(LOWER(").append(column).append("), '') NOT LIKE '%")
+                            .append(keyword).append("%'");
+                }
+            }
 
             cursor = db.query(
                     FeedReaderContract.Article.TABLE_NAME,
                     columns,
-                    null,
+                    selection.toString(),
                     null,
                     null,
                     null,

@@ -17,6 +17,7 @@ import com.android.volley.TimeoutError;
 import de.eknoes.inofficialgolem.FeedReaderContract;
 import de.eknoes.inofficialgolem.FeedReaderDbHelper;
 import de.eknoes.inofficialgolem.R;
+import de.eknoes.inofficialgolem.utils.AdFilter;
 
 import java.lang.ref.WeakReference;
 import java.util.Date;
@@ -144,6 +145,13 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
         for (GolemItem item : articles) {
             if (isCancelled() || db == null) {
                 return;
+            }
+
+            // Skip advertisements (keyword in title or teaser) so they never enter the local database
+            if (AdFilter.isAd(item.getProp(GolemItem.ItemProperties.TITLE),
+                    item.getProp(GolemItem.ItemProperties.TEASER))) {
+                Log.d(TAG, "writeArticles: Skipping ad article: " + item.getProp(GolemItem.ItemProperties.TITLE));
+                continue;
             }
 
             int id = item.getId();
