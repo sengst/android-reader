@@ -1,5 +1,3 @@
-successfully downloaded text file (SHA: 98007e02ff7c6ca895aff4e15d7cd66bf807bb95)
-successfully downloaded text file (SHA: a0592bd112c1cefe3abe631c07f895ad659c9f30)
 package de.eknoes.inofficialgolem.utils;
 
 import de.eknoes.inofficialgolem.NewsSource;
@@ -12,7 +10,7 @@ import java.util.regex.Pattern;
  * Die Regeln sind quellenabhaengig:
  * - Golem: Keywords als ganze Woerter in Header (Subheading) und Titel
  * - heise: zusaetzlich Plus-Artikel ("heise+ | ...") und Eigenwerbung ("heise-Angebot: ...")
- * - Notebookcheck: Keywords auch im Teaser, zusaetzlich "Ad", "Adverticle", "Advertorial" und "Sponsored"
+ * - Notebookcheck: Keywords auch im Teaser, zusaetzlich "Ad", "Adverticle", "Advertorial", "Advertising", "Advertize" und "Sponsored"
  * - PlanetFOSS: kein Werbefilter
  * Keywords werden als ganze Woerter gematcht (case-insensitiv), damit z.B. "PR"
  * nicht "Projekt" oder "April" trifft.
@@ -28,7 +26,7 @@ public final class AdFilter {
 
     /** Zusaetzliche Notebookcheck-Kennzeichnungen, als ganze Worte und case-insensitiv. */
     private static final String[] NOTEBOOKCHECK_AD_KEYWORDS = {
-            "anzeige", "werbung", "sponsored", "pr", "advertisement", "ad", "adverticle", "advertorial"
+            "anzeige", "werbung", "sponsored", "pr", "advertisement", "ad", "adverticle", "advertorial", "advertising", "advertize"
     };
     private static final Pattern NOTEBOOKCHECK_AD_PATTERN = Pattern.compile(
             "\\b(" + String.join("|", NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b",
