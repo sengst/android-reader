@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: bd9201e602299aaccf3719b2155d954921f43028)
 package de.eknoes.inofficialgolem.updater
 
 import de.eknoes.inofficialgolem.NewsSource
@@ -60,7 +61,7 @@ class HeiseParser : GolemRSSParser() {
         val item = GolemItem()
         title?.let { item.setProp(GolemItem.ItemProperties.TITLE, decodeHTML(it)) }
         summary?.let { item.setProp(GolemItem.ItemProperties.TEASER, decodeHTML(it)) }
-        item.setProp(GolemItem.ItemProperties.DATE, parseDate(pubDate, "yyyy-MM-dd'T'HH:mm:ssXXX"))
+        item.setProp(GolemItem.ItemProperties.DATE, parseDate(normalizeIsoDate(pubDate), "yyyy-MM-dd'T'HH:mm:ssZ"))
         item.setProp(GolemItem.ItemProperties.SOURCE, NewsSource.HEISE.id)
         // Tracking-Parameter (?wt_mc=...) entfernen
         item.url = link?.substringBefore('?')
@@ -72,6 +73,19 @@ class HeiseParser : GolemRSSParser() {
             }
         }
         return item
+    }
+
+    /** Wandelt die Zeitzone "+01:00" in "+0100" um, damit SimpleDateFormat-Muster 'Z' greift. */
+    private fun normalizeIsoDate(date: String?): String? {
+        if (date == null) {
+            return null
+        }
+        val match = Regex("([+-][0-9]{2}):([0-9]{2})$").find(date)
+        return if (match != null) {
+            date.substring(0, match.range.first) + match.groupValues[1] + match.groupValues[2]
+        } else {
+            date
+        }
     }
 
     private fun readLinkHref(parser: XmlPullParser): String? {

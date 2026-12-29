@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 95edb168dea24954545a6a9be75bf7690267fbcf)
 package de.eknoes.inofficialgolem.updater
 
 import de.eknoes.inofficialgolem.NewsSource
@@ -60,8 +61,11 @@ class NotebookcheckParser : GolemRSSParser() {
                 "description" -> desc = readTextTag(parser, "description")
                 "pubDate" -> pubDate = readTextTag(parser, "pubDate")
                 "enclosure" -> imgUrl = readUrlAttribute(parser, "enclosure")
-                "media:content" -> if (imgUrl == null) {
-                    imgUrl = readUrlAttribute(parser, "media:content")
+                "media:content" -> {
+                    val url = readUrlAttribute(parser, "media:content")
+                    if (imgUrl == null) {
+                        imgUrl = url
+                    }
                 }
                 else -> skip(parser)
             }
