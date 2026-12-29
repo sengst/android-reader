@@ -1,22 +1,56 @@
-# Golem.de Android App
+# TechReader
 
-This is an unofficial android application for golem.de.
+TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. Die App bündelt **Golem.de**, **heise online**, **Notebookcheck** und **PlanetFOSS** in einer gemeinsamen Übersicht.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/de.eknoes.inofficialgolem/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=de.eknoes.inofficialgolem)
+<p align="center">
+  <img src="app/src/main/ic_techreader-web.png" width="128" alt="TechReader Icon">
+</p>
 
-It currently supports:
-* Offline article for [Golem.de abo user](https://account.golem.de/faq)
-* Splitted View for Tablets
+## Funktionen
 
-Planned features:
-* Search
-* Improve Tablet view
+- Gemeinsame, horizontal scrollbare Tabs für alle unterstützten Nachrichtenquellen
+- Quellenspezifische Aufbereitung der Artikel und Vorschaubilder
+- Offline-Artikel für [Golem.de-Pur-Abonnenten](https://account.golem.de/faq)
+- Geteilte Ansicht für Tablets
+- Dunkelmodus
+- Einstellbarer Aktualisierungszeitraum, Artikelumfang und Sync nur über WLAN
+- Werbefilter mit separatem Schalter **„heise+ Artikel einblenden“**
+- Korrekte UTF-8-Darstellung bei Notebookcheck und Teaserbilder für PlanetFOSS
+- Optimierte Bilddarstellung bei heise; Video-Teaser und deren Klickflächen werden ausgeblendet
 
-## Beta Updates in Play Store
+## Installation
 
-To get beta updates in Google Play Store, click [here](https://play.google.com/apps/testing/de.eknoes.inofficialgolem)
+Die APK steht im [aktuellsten GitHub-Release](https://github.com/sengst/android-reader/releases/latest) zum Download bereit. Für die Installation muss Android **4.4 (API 19)** oder neuer verwendet werden und die Installation aus dieser Quelle erlaubt sein.
+
+> **Hinweis zur Signatur:** Die GitHub-APK ist mit dem im Projekt enthaltenen Debug-Keystore signiert. Sie ist für Tests und Sideloading gedacht, nicht als produktive Play-Store-Signatur.
+
+Die Paket-ID `de.eknoes.inofficialgolem` bleibt aus Update-Gründen unverändert.
+
+## Eigener Build
+
+Voraussetzungen:
+
+- JDK 17
+- Android SDK 34
+
+```bash
+git clone https://github.com/sengst/android-reader.git
+cd android-reader
+./gradlew test assemble
+```
+
+Unter Windows stattdessen:
+
+```bat
+gradlew.bat test assemble
+```
+
+Die erzeugte APK liegt anschließend unter:
+
+```text
+app/build/outputs/apk/release/app-release.apk
+```
+
+## Lizenz und Hinweise
+
+TechReader ist ein inoffizielles Projekt. Die Namen und Marken der eingebundenen Nachrichtenquellen gehören ihren jeweiligen Inhabern. Details zur Lizenz stehen in [LICENSE.md](LICENSE.md).
