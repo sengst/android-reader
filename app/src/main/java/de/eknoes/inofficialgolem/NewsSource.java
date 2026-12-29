@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 84fff826aca30e1aff52ecbdaf07097558b56c66)
 package de.eknoes.inofficialgolem;
 
 /**
@@ -6,7 +7,8 @@ package de.eknoes.inofficialgolem;
 public enum NewsSource {
     GOLEM("golem", "Golem.de", "https://rss.golem.de/rss.php?feed=RSS2.0"),
     HEISE("heise", "heise online", "https://www.heise.de/newsticker/heise-atom.xml"),
-    NOTEBOOKCHECK("notebookcheck", "Notebookcheck", "https://www.notebookcheck.com/News.37.100.html");
+    NOTEBOOKCHECK("notebookcheck", "Notebookcheck", "https://www.notebookcheck.com/News.37.100.html"),
+    PLANETFOSS("planetfoss", "PlanetFOSS", "https://planetfoss.net/de/feed.xml");
 
     private final String id;
     private final String title;

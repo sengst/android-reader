@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: f718145ffd67b6d60c7bbe34ae7d2326fd99603b)
 successfully downloaded text file (SHA: d9836b1e9e47c1c6719e5860a93aca4ad862562e)
 package de.eknoes.inofficialgolem;
 
@@ -57,7 +58,8 @@ class GolemWebViewClient extends WebViewClient {
         return host.equals("www.golem.de") || host.equals("golem.de")
                 || host.equals("forum.golem.de") || host.equals("account.golem.de")
                 || host.equals("www.heise.de") || host.equals("heise.de")
-                || host.equals("www.notebookcheck.com") || host.equals("notebookcheck.com");
+                || host.equals("www.notebookcheck.com") || host.equals("notebookcheck.com")
+                || host.equals("www.planetfoss.net") || host.equals("planetfoss.net");
     }
 
     @Override

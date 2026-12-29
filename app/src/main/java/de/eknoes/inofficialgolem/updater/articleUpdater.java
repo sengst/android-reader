@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 772be26040db6c8b85be3d9b3baababbbb17d62d)
 package de.eknoes.inofficialgolem.updater;
 
 import android.content.Context;
@@ -18,7 +19,7 @@ import java.util.concurrent.TimeoutException;
 import de.eknoes.inofficialgolem.NewsSource;
 
 /**
- * Fetches articles for a news source (Golem optional mit Pur-Abo, heise, Notebookcheck).
+ * Fetches articles for a news source (Golem optional mit Pur-Abo, heise, Notebookcheck, PlanetFOSS).
  */
 public class articleUpdater extends GolemUpdater {
 
@@ -42,7 +43,7 @@ public class articleUpdater extends GolemUpdater {
             this.useAbo = false;
     }
 
-    /** Andere News-Quellen (heise, Notebookcheck). */
+    /** Andere News-Quellen (heise, Notebookcheck, PlanetFOSS). */
     public articleUpdater(Context c, NewsSource source, boolean insertNew) {
         super(c);
         this.source = source;
@@ -84,6 +85,8 @@ public class articleUpdater extends GolemUpdater {
                 return new HeiseParser();
             case NOTEBOOKCHECK:
                 return new NotebookcheckParser();
+            case PLANETFOSS:
+                return new PlanetfossParser();
             case GOLEM:
             default:
                 return useAbo ? new GolemAboParser() : new GolemRSSParser();

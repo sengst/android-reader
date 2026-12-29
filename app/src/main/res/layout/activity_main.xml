@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 1fa833ff69629c1ca88b6b1da492baebbad4ee82)
 successfully downloaded text file (SHA: 09ea31243c89aa6b38801a60f22eecb082b54939)
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -25,7 +26,7 @@ successfully downloaded text file (SHA: 09ea31243c89aa6b38801a60f22eecb082b54939
                 android:id="@+id/sourceTabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:tabMode="fixed"/>
+                app:tabMode="scrollable"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 

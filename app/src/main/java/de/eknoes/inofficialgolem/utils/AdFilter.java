@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: a0592bd112c1cefe3abe631c07f895ad659c9f30)
 package de.eknoes.inofficialgolem.utils;
 
 import de.eknoes.inofficialgolem.NewsSource;
@@ -10,7 +11,8 @@ import java.util.regex.Pattern;
  * Die Regeln sind quellenabhaengig:
  * - Golem: Keywords als ganze Woerter in Header (Subheading) und Titel
  * - heise: zusaetzlich Plus-Artikel ("heise+ | ...") und Eigenwerbung ("heise-Angebot: ...")
- * - Notebookcheck: Keywords auch im Teaser, da Werbung dort teils im Teaser gekennzeichnet ist
+ * - Notebookcheck: Keywords auch im Teaser, zusaetzlich "Ad", "Adverticle" und "Sponsored"
+ * - PlanetFOSS: kein Werbefilter
  * Keywords werden als ganze Woerter gematcht (case-insensitiv), damit z.B. "PR"
  * nicht "Projekt" oder "April" trifft.
  */
@@ -21,6 +23,14 @@ public final class AdFilter {
 
     private static final Pattern AD_PATTERN = Pattern.compile(
             "\\b(" + String.join("|", AD_KEYWORDS) + ")\\b",
+            Pattern.CASE_INSENSITIVE);
+
+    /** Zusaetzliche Notebookcheck-Kennzeichnungen, als ganze Worte und case-insensitiv. */
+    private static final String[] NOTEBOOKCHECK_AD_KEYWORDS = {
+            "anzeige", "werbung", "sponsored", "pr", "advertisement", "ad", "adverticle"
+    };
+    private static final Pattern NOTEBOOKCHECK_AD_PATTERN = Pattern.compile(
+            "\\b(" + String.join("|", NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b",
             Pattern.CASE_INSENSITIVE);
 
     private AdFilter() {
@@ -37,8 +47,10 @@ public final class AdFilter {
                         || isHeiseAngebot(title) || isHeiseAngebot(subheading)
                         || containsAdKeyword(title) || containsAdKeyword(subheading);
             case NOTEBOOKCHECK:
-                return containsAdKeyword(title) || containsAdKeyword(subheading)
-                        || containsAdKeyword(teaser);
+                return containsNotebookcheckAdKeyword(title) || containsNotebookcheckAdKeyword(subheading)
+                        || containsNotebookcheckAdKeyword(teaser);
+            case PLANETFOSS:
+                return false;
             case GOLEM:
             default:
                 return containsAdKeyword(title) || containsAdKeyword(subheading);
@@ -47,6 +59,10 @@ public final class AdFilter {
 
     private static boolean containsAdKeyword(String field) {
         return field != null && AD_PATTERN.matcher(field).find();
+    }
+
+    private static boolean containsNotebookcheckAdKeyword(String field) {
+        return field != null && NOTEBOOKCHECK_AD_PATTERN.matcher(field).find();
     }
 
     /** heise+-Bezahlartikel erkennen, z.B. "heise+ | Titel". */
