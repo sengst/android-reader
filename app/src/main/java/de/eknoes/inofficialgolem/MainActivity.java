@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 225b88fa84cd53510e990805f73c5b29a900e205)
 package de.eknoes.inofficialgolem;
 
 import static de.eknoes.inofficialgolem.ArticleFragment.FORCE_WEBVIEW;
@@ -15,6 +16,7 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import com.google.android.material.tabs.TabLayout;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -23,6 +25,8 @@ import java.util.Objects;
 public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
     private static final String TAG = "MainActivity";
     private static final String CURRENT_ARTICLE = "currentArticle";
+    private static final String CURRENT_TAB = "currentTab";
+    private NewsSource currentSource = NewsSource.GOLEM;
     private String currentArticle;
 
     @Override
@@ -31,6 +35,36 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
         setContentView(R.layout.activity_main);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
+        TabLayout sourceTabs = findViewById(R.id.sourceTabs);
+        int tabIndex = savedInstanceState != null ? savedInstanceState.getInt(CURRENT_TAB, 0) : 0;
+        if (tabIndex < 0 || tabIndex >= NewsSource.values().length) {
+            tabIndex = 0;
+        }
+        if (sourceTabs != null) {
+            for (NewsSource source : NewsSource.values()) {
+                sourceTabs.addTab(sourceTabs.newTab().setText(source.getTitle()).setTag(source.getId()));
+            }
+            if (sourceTabs.getTabAt(tabIndex) != null) {
+                sourceTabs.getTabAt(tabIndex).select();
+            }
+            sourceTabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+                @Override
+                public void onTabSelected(TabLayout.Tab tab) {
+                    Object tag = tab.getTag();
+                    showSource(tag == null ? NewsSource.GOLEM : NewsSource.fromId(tag.toString()));
+                }
+
+                @Override
+                public void onTabUnselected(TabLayout.Tab tab) {
+                }
+
+                @Override
+                public void onTabReselected(TabLayout.Tab tab) {
+                }
+            });
+        }
+        showSource(NewsSource.values()[tabIndex]);
 
         if (savedInstanceState != null) {
             currentArticle = savedInstanceState.getString(CURRENT_ARTICLE);
@@ -101,6 +135,14 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
     }
 
+    private void showSource(NewsSource source) {
+        currentSource = source;
+        ArticleListFragment fragment = ArticleListFragment.newInstance(source.getId());
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_articlelist, fragment)
+                .commit();
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -112,6 +154,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     protected void onSaveInstanceState(@NotNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(CURRENT_ARTICLE, currentArticle);
+        outState.putInt(CURRENT_TAB, currentSource.ordinal());
     }
 
     @Override

@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: bbdec14bbf8e5b23f75e821a89ff256851714c05)
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
               xmlns:tools="http://schemas.android.com/tools"
@@ -9,7 +10,6 @@
 
     <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment_articlelist"
-              android:name="de.eknoes.inofficialgolem.ArticleListFragment"
               android:layout_width="0dp"
               android:layout_height="match_parent"
               tools:layout="@layout/fragment_articlelist"

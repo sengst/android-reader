@@ -1,8 +1,8 @@
+successfully downloaded text file (SHA: 567254039bf69176c1f660cfc9e395dd3ae0ac8c)
 <androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
           xmlns:app="http://schemas.android.com/apk/res-auto"
           android:id="@+id/fragment_articlelist"
-          android:name="de.eknoes.inofficialgolem.ArticleListFragment"
           android:layout_width="match_parent"
           android:layout_height="match_parent"
           app:layout_behavior="@string/appbar_scrolling_view_behavior"

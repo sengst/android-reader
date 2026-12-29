@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: d9836b1e9e47c1c6719e5860a93aca4ad862562e)
 package de.eknoes.inofficialgolem;
 
 import android.annotation.TargetApi;
@@ -20,7 +21,7 @@ class GolemWebViewClient extends WebViewClient {
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
         String host = Uri.parse(url).getHost();
-        if (host == null || host.equals("www.golem.de") || host.equals("golem.de") || host.equals("forum.golem.de") || host.equals("account.golem.de")) {
+        if (host == null || isNewsHost(host)) {
             return false;
         }
         // Otherwise, the link is not for a page on my site, so launch another Activity that handles URLs
@@ -37,7 +38,7 @@ class GolemWebViewClient extends WebViewClient {
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-        if (request.getUrl().getHost() == null || request.getUrl().getHost().equals("www.golem.de") || request.getUrl().getHost().equals("golem.de") || request.getUrl().getHost().equals("account.golem.de") || request.getUrl().getHost().equals("forum.golem.de")) {
+        if (request.getUrl().getHost() == null || isNewsHost(request.getUrl().getHost())) {
             return false;
         }
         // Otherwise, the link is not for a page on my site, so launch another Activity that handles URLs
@@ -49,6 +50,14 @@ class GolemWebViewClient extends WebViewClient {
         	view.loadUrl(request.getUrl().toString());
 		}
         return true;
+    }
+
+    /** Hosts deren Seiten in der WebView angezeigt werden (alle unterstuetzten News-Quellen). */
+    private static boolean isNewsHost(String host) {
+        return host.equals("www.golem.de") || host.equals("golem.de")
+                || host.equals("forum.golem.de") || host.equals("account.golem.de")
+                || host.equals("www.heise.de") || host.equals("heise.de")
+                || host.equals("www.notebookcheck.com") || host.equals("notebookcheck.com");
     }
 
     @Override

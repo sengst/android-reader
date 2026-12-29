@@ -44,17 +44,27 @@ import de.eknoes.inofficialgolem.utils.AdFilter;
 import de.eknoes.inofficialgolem.utils.NetworkUtils;
 
 /**
- * A placeholder fragment containing a simple view.
+ * Zeigt die Artikelliste einer News-Quelle an.
  */
 public class ArticleListFragment extends Fragment {
     private static final String TAG = "ArticleListFragment";
+    private static final String ARG_SOURCE = "source";
     private GolemFetcher fetcher;
     private ArticleAdapter listAdapter;
     private SwipeRefreshLayout mSwipeLayout;
     private OnArticleSelectedListener mListener;
+    private NewsSource source = NewsSource.GOLEM;
 
     public ArticleListFragment() {
         super(R.layout.fragment_articlelist);
+    }
+
+    public static ArticleListFragment newInstance(String sourceId) {
+        ArticleListFragment fragment = new ArticleListFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_SOURCE, sourceId);
+        fragment.setArguments(args);
+        return fragment;
     }
 
     @Override
@@ -82,6 +92,9 @@ public class ArticleListFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            source = NewsSource.fromId(getArguments().getString(ARG_SOURCE));
+        }
         setHasOptionsMenu(true);
     }
 
@@ -94,7 +107,9 @@ public class ArticleListFragment extends Fragment {
         Log.d(TAG, "onStart: Creating Article List Adapter");
         listAdapter = new ArticleAdapter();
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((parent, view1, position, id) -> mListener.onArticleSelected(listAdapter.getItem(position).getUrl(), false));
+        // Nur Golem-Artikel koennen in der App als Text dargestellt werden,
+        // alle anderen Quellen oeffnen die Website in der WebView
+        listView.setOnItemClickListener((parent, view1, position, id) -> mListener.onArticleSelected(listAdapter.getItem(position).getUrl(), source != NewsSource.GOLEM));
         listView.setOnItemLongClickListener((parent, view12, position, id) -> {
             mListener.onArticleSelected(listAdapter.getItem(position).getUrl(), true);
             return true;
@@ -210,11 +225,15 @@ public class ArticleListFragment extends Fragment {
 
             boolean hideAds = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("hide_ads", true);
 
+            // Nur Artikel der eigenen News-Quelle laden
+            String selection = FeedReaderContract.Article.COLUMN_NAME_SOURCE + " = ?";
+            String[] selectionArgs = {source.getId()};
+
             Cursor cursor = db.query(
                     FeedReaderContract.Article.TABLE_NAME,
                     columns,
-                    null,
-                    null,
+                    selection,
+                    selectionArgs,
                     null,
                     null,
                     sort,
@@ -235,10 +254,8 @@ public class ArticleListFragment extends Fragment {
                     a.setOffline(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_OFFLINE)) == 1);
                     a.setFulltext(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_FULLTEXT)));
 
-                    // Hide advertisements: only the header (subheading) and the title are checked,
-                    // the teaser text is intentionally not searched to avoid false positives.
-                    // Keywords are matched as whole words (case-insensitive) by AdFilter.
-                    if (hideAds && AdFilter.isAd(a.getSubheadline(), a.getTitle())) {
+                    // Werbung und Bezahlartikel nach den Regeln der eigenen Quelle ausblenden
+                    if (hideAds && AdFilter.isAd(source, a.getTitle(), a.getSubheadline(), a.getTeaser())) {
                         continue;
                     }
                     articles.add(a);
