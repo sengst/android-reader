@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
 public class FeedReaderDbHelper extends SQLiteOpenHelper {
-    private static final int DATABASE_VERSION = 15;
+    private static final int DATABASE_VERSION = 16;
     private static final String DATABASE_NAME = "FeedReader.db";
     private static final String TAG = "FeedReaderDbHelper";
     private static final String SQL_CREATE_ENTRIES =
@@ -21,7 +21,7 @@ public class FeedReaderDbHelper extends SQLiteOpenHelper {
                     FeedReaderContract.Article.COLUMN_NAME_IMG + " TEXT, " +
                     FeedReaderContract.Article.COLUMN_NAME_DATE + " INTEGER," +
                     FeedReaderContract.Article.COLUMN_NAME_FULLTEXT + " TEXT," +
-                    //FeedReaderContract.Article.COLUMN_NAME_AUTHORS + " TEXT," +
+                    FeedReaderContract.Article.COLUMN_NAME_SOURCE + " TEXT NOT NULL DEFAULT 'golem'," +
                     FeedReaderContract.Article.COLUMN_NAME_OFFLINE + " INTEGER" +
                     ")";
     private static final String SQL_DELETE_ENTRIES = "DROP TABLE IF EXISTS " + FeedReaderContract.Article.TABLE_NAME;
@@ -50,6 +50,11 @@ public class FeedReaderDbHelper extends SQLiteOpenHelper {
             if (oldVersion < 15) {
                 db.execSQL(SQL_DELETE_ENTRIES);
                 onCreate(db);
+            } else if (oldVersion < 16) {
+                // Neue Spalte fuer die News-Quelle; bestehende Artikel bleiben erhalten und gelten als Golem-Artikel
+                db.execSQL("ALTER TABLE " + FeedReaderContract.Article.TABLE_NAME
+                        + " ADD COLUMN " + FeedReaderContract.Article.COLUMN_NAME_SOURCE
+                        + " TEXT NOT NULL DEFAULT '" + NewsSource.GOLEM.getId() + "'");
             }
         } catch (Exception e) {
             Log.e(TAG, "onUpgrade: Exception on Database upgrade. Recreation!");

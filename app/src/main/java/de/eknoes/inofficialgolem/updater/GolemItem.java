@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: a4f35714958ada7656d150953b208f705648fb55)
 package de.eknoes.inofficialgolem.updater;
 
 import java.util.HashMap;
@@ -43,5 +44,5 @@ public class GolemItem {
         this.url = url;
     }
 
-    public enum ItemProperties {TITLE, TEASER, IMG_URL, COMMENT_URL, COMMENT_NR, DATE, FULLTEXT, OFFLINE_AVAILABLE, HAS_MEDIA_FULLTEXT}
+    public enum ItemProperties {TITLE, TEASER, IMG_URL, COMMENT_URL, COMMENT_NR, DATE, FULLTEXT, OFFLINE_AVAILABLE, HAS_MEDIA_FULLTEXT, SOURCE}
 }
