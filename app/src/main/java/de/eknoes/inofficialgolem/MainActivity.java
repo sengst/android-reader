@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 034faa1719ff4e338f783583ea97c54c15e27e30)
 successfully downloaded text file (SHA: 225b88fa84cd53510e990805f73c5b29a900e205)
 package de.eknoes.inofficialgolem;
 
@@ -177,7 +178,10 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
         int id = item.getItemId();
 
         if (id == R.id.action_refresh) {
-            ((ArticleListFragment) Objects.requireNonNull(getSupportFragmentManager().findFragmentById(R.id.fragment_articlelist))).refresh(true);
+            ArticleListFragment listFragment = (ArticleListFragment) getSupportFragmentManager().findFragmentById(R.id.fragment_articlelist);
+            if (listFragment != null) {
+                listFragment.refresh(true);
+            }
             return true;
         } else if (id == R.id.action_share) {
             //Get Package Link
