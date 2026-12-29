@@ -89,7 +89,7 @@ class SettingsActivity : AppCompatActivity() {
 
                     "join_beta" -> {
                         val intent = Intent(Intent.ACTION_VIEW)
-                        intent.data = Uri.parse("https://play.google.com/apps/testing/de.eknoes.inofficialgolem")
+                        intent.data = Uri.parse("https://play.google.com/apps/testing/com.sengst.techradar")
                         startActivity(intent)
                         return true
                     }

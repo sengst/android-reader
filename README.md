@@ -24,7 +24,7 @@ Die APK steht im [aktuellsten GitHub-Release](https://github.com/sengst/android-
 
 > **Hinweis zur Signatur:** Die GitHub-APK ist mit dem im Projekt enthaltenen Debug-Keystore signiert. Sie ist für Tests und Sideloading gedacht, nicht als produktive Play-Store-Signatur.
 
-Die Paket-ID `de.eknoes.inofficialgolem` bleibt aus Update-Gründen unverändert.
+Die Paket-ID lautet `com.sengst.techradar`. Bei einem Upgrade von einer Version mit der früheren ID `de.eknoes.inofficialgolem` muss die alte App vor der Installation deinstalliert werden, da Android es als unterschiedliche Anwendung behandelt.
 
 ## Eigener Build
 

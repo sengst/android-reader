@@ -136,6 +136,12 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
     private void showSource(NewsSource source) {
         currentSource = source;
+        ArticleListFragment existing = (ArticleListFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.fragment_articlelist);
+        if (existing != null && source.getId().equals(existing.getSourceId())) {
+            return;
+        }
+
         ArticleListFragment fragment = ArticleListFragment.newInstance(source.getId());
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_articlelist, fragment)

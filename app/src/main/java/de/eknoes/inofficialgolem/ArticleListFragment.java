@@ -41,6 +41,7 @@ import java.util.concurrent.Callable;
 
 import de.eknoes.inofficialgolem.updater.GolemFetcher;
 import de.eknoes.inofficialgolem.utils.AdFilter;
+import de.eknoes.inofficialgolem.utils.ListPositionUtils;
 import de.eknoes.inofficialgolem.utils.NetworkUtils;
 
 /**
@@ -49,9 +50,16 @@ import de.eknoes.inofficialgolem.utils.NetworkUtils;
 public class ArticleListFragment extends Fragment {
     private static final String TAG = "ArticleListFragment";
     private static final String ARG_SOURCE = "source";
+    private static final String STATE_FIRST_VISIBLE_POSITION = "firstVisiblePosition";
+    private static final String STATE_FIRST_VISIBLE_TOP = "firstVisibleTop";
+    private static final String STATE_FIRST_VISIBLE_ARTICLE = "firstVisibleArticle";
     private GolemFetcher fetcher;
     private ArticleAdapter listAdapter;
     private SwipeRefreshLayout mSwipeLayout;
+    private ListView listView;
+    private int firstVisiblePosition;
+    private int firstVisibleTop;
+    private String firstVisibleArticleUrl;
     private OnArticleSelectedListener mListener;
     private NewsSource source = NewsSource.GOLEM;
 
@@ -65,6 +73,10 @@ public class ArticleListFragment extends Fragment {
         args.putString(ARG_SOURCE, sourceId);
         fragment.setArguments(args);
         return fragment;
+    }
+
+    public String getSourceId() {
+        return source.getId();
     }
 
     @Override
@@ -102,11 +114,17 @@ public class ArticleListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         mSwipeLayout = view.findViewById(R.id.swipeRefresh);
-        ListView listView = view.findViewById(R.id.articleList);
+        listView = view.findViewById(R.id.articleList);
 
         Log.d(TAG, "onStart: Creating Article List Adapter");
         listAdapter = new ArticleAdapter();
         listView.setAdapter(listAdapter);
+        if (savedInstanceState != null) {
+            firstVisiblePosition = savedInstanceState.getInt(STATE_FIRST_VISIBLE_POSITION, 0);
+            firstVisibleTop = savedInstanceState.getInt(STATE_FIRST_VISIBLE_TOP, 0);
+            firstVisibleArticleUrl = savedInstanceState.getString(STATE_FIRST_VISIBLE_ARTICLE);
+        }
+        restoreListPosition();
         // Nur Golem-Artikel koennen in der App als Text dargestellt werden,
         // alle anderen Quellen oeffnen die Website in der WebView
         listView.setOnItemClickListener((parent, view1, position, id) -> mListener.onArticleSelected(listAdapter.getItem(position).getUrl(), source != NewsSource.GOLEM));
@@ -121,6 +139,58 @@ public class ArticleListFragment extends Fragment {
                 refresh(true);
             }
         });
+    }
+
+    private void captureListPosition() {
+        if (listView == null) {
+            return;
+        }
+
+        firstVisiblePosition = listView.getFirstVisiblePosition();
+        View firstVisibleChild = listView.getChildAt(0);
+        firstVisibleTop = firstVisibleChild == null ? 0 : firstVisibleChild.getTop();
+        if (listAdapter != null && firstVisiblePosition >= 0
+                && firstVisiblePosition < listAdapter.getCount()) {
+            firstVisibleArticleUrl = listAdapter.getItem(firstVisiblePosition).getUrl();
+        } else {
+            firstVisibleArticleUrl = null;
+        }
+    }
+
+    private void restoreListPosition() {
+        listView.post(() -> {
+            if (listView == null || listAdapter == null) {
+                return;
+            }
+            List<String> articleUrls = listAdapter.getArticleUrls();
+            if (!articleUrls.isEmpty()) {
+                int position = ListPositionUtils.resolveArticlePosition(
+                        articleUrls, firstVisibleArticleUrl, firstVisiblePosition);
+                listView.setSelectionFromTop(position, firstVisibleTop);
+            }
+        });
+    }
+
+    @Override
+    public void onPause() {
+        captureListPosition();
+        super.onPause();
+    }
+
+    @Override
+    public void onSaveInstanceState(@NotNull Bundle outState) {
+        captureListPosition();
+        outState.putInt(STATE_FIRST_VISIBLE_POSITION, firstVisiblePosition);
+        outState.putInt(STATE_FIRST_VISIBLE_TOP, firstVisibleTop);
+        outState.putString(STATE_FIRST_VISIBLE_ARTICLE, firstVisibleArticleUrl);
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        captureListPosition();
+        listView = null;
+        super.onDestroyView();
     }
 
     @Override
@@ -275,6 +345,14 @@ public class ArticleListFragment extends Fragment {
         @Override
         public Article getItem(int position) {
             return articles.get(position);
+        }
+
+        List<String> getArticleUrls() {
+            List<String> urls = new ArrayList<>(articles.size());
+            for (Article article : articles) {
+                urls.add(article.getUrl());
+            }
+            return urls;
         }
 
         @Override

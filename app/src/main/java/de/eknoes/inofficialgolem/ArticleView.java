@@ -49,6 +49,11 @@ public class ArticleView extends AppCompatActivity {
         // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
 
+        if (id == android.R.id.home) {
+            finish();
+            return true;
+        }
+
         if (id == R.id.action_settings) {
             Intent i = new Intent(this, SettingsActivity.class);
             startActivity(i);
@@ -60,7 +65,7 @@ public class ArticleView extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         if (!articleFragment.handleBackPressed()) {
-            super.onBackPressed();
+            finish();
         }
     }
 }
