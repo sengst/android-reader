@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Golem.de</string>
+    <string name="app_name" translatable="false">TechReader</string>
     <string name="action_refresh">Refresh</string>
     <string name="refresh_success">Successfully refreshed articles</string>
     <string name="refresh_error_undefined">Error while refreshing articles</string>
@@ -7,9 +7,9 @@
     <string name="refresh_error_timeout">Timeout while refreshing articles</string>
     <string name="refresh_error_invalid_abo">Invalid subscription key, can\'t refresh</string>
     <string name="article_published">Published on %s</string>
-    <string name="golem_title" translatable="false">golem.de</string>
+    <string name="golem_title" translatable="false">TechReader</string>
     <string name="action_share">Share</string>
-    <string name="shareAppText">Try this App for reading golem.de: %s</string>
+    <string name="shareAppText">Try TechReader for your daily tech news: %s</string>
     <string name="title_activity_settings" translatable="false">Settings</string>
     <string name="error_database">Unexpected error on opening Database</string>
 
@@ -46,7 +46,7 @@
     <string name="choose_share_article">Share article with…</string>
     <string name="choose_share_app">Share app with…</string>
     <string name="welcome_head">Thank you…</string>
-    <string name="welcome_text">For using this Golem.de Reader!
+    <string name="welcome_text">For using TechReader!
 
         I always try to enhance this app. If you have any wishes let me know.
     </string>

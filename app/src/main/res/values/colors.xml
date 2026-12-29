@@ -3,4 +3,6 @@
     <color name="colorPrimary">#000000</color>
     <color name="colorPrimaryDark">#000000</color>
     <color name="colorAccent">#EB5E2F</color>
+    <color name="tabText">#B3FFFFFF</color>
+    <color name="tabSelectedText">#FFFFFF</color>
 </resources>

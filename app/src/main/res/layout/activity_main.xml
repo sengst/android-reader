@@ -17,14 +17,18 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                app:logo="@drawable/golem_eye"
+                app:logo="@drawable/techreader_logo"
                 app:title="@string/golem_title"/>
 
         <com.google.android.material.tabs.TabLayout
                 android:id="@+id/sourceTabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:tabMode="scrollable"/>
+                android:background="@color/colorPrimary"
+                app:tabMode="scrollable"
+                app:tabTextColor="@color/tabText"
+                app:tabSelectedTextColor="@color/tabSelectedText"
+                app:tabIndicatorColor="@color/colorAccent"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -20,8 +20,8 @@ jobs:
           java-version: "17"
       - name: Change Permissions
         run: chmod +x ./gradlew
-      - name: Build APK
-        run: ./gradlew assemble
+      - name: Test and Build APK
+        run: ./gradlew test assemble
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

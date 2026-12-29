@@ -113,7 +113,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
                 public void onClick(View v) {
                     Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
                             "mailto", "projekte@eknoes.de", null));
-                    emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Inofficial golem.de Reader");
+                    emailIntent.putExtra(Intent.EXTRA_SUBJECT, "TechReader Feedback");
                     startActivity(Intent.createChooser(emailIntent, getResources().getString(R.string.sendMail)));
                 }
             });

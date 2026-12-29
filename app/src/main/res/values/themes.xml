@@ -15,11 +15,11 @@
     <style name="AppTheme.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:icon">@drawable/golem_eye</item>
+        <item name="android:icon">@drawable/techreader_logo</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@android:color/white</item>
     </style>
 
     <style name="AppTheme.Caption" parent="@style/TextAppearance.MaterialComponents.Caption">
