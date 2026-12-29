@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: aeae2df130ef74444736e67a785a20b69f283aca)
 package de.eknoes.inofficialgolem.updater
 
 import de.eknoes.inofficialgolem.NewsSource
@@ -78,10 +79,10 @@ class PlanetfossParser : GolemRSSParser() {
             }
             val tag = parser.name
             when (localName(parser)) {
-                "title" -> title = readTextTag(parser, tag)
+                "title" -> title = readTextElement(parser)
                 "link" -> link = readRssLink(parser)
-                "description", "summary" -> description = readTextTag(parser, tag)
-                "encoded" -> content = readTextTag(parser, tag)
+                "description", "summary" -> description = readTextElement(parser)
+                "encoded" -> content = readTextElement(parser)
                 "content" -> {
                     if (tag.startsWith("media:")) {
                         val url = readUrlAttribute(parser)
@@ -89,10 +90,10 @@ class PlanetfossParser : GolemRSSParser() {
                             imgUrl = url
                         }
                     } else {
-                        content = readTextTag(parser, tag)
+                        content = readTextElement(parser)
                     }
                 }
-                "pubDate", "published", "updated" -> pubDate = readTextTag(parser, tag)
+                "pubDate", "published", "updated" -> pubDate = readTextElement(parser)
                 "enclosure", "thumbnail" -> {
                     val url = readUrlAttribute(parser)
                     if (imgUrl == null) {
@@ -119,7 +120,7 @@ class PlanetfossParser : GolemRSSParser() {
             }
             val tag = parser.name
             when (localName(parser)) {
-                "title" -> title = readTextTag(parser, tag)
+                "title" -> title = readTextElement(parser)
                 "link" -> {
                     val href = parser.getAttributeValue(null, "href")
                     val rel = parser.getAttributeValue(null, "rel")
@@ -132,9 +133,9 @@ class PlanetfossParser : GolemRSSParser() {
                         link = href
                     }
                 }
-                "summary", "description" -> summary = readTextTag(parser, tag)
-                "content" -> content = readTextTag(parser, tag)
-                "published", "updated", "pubDate" -> pubDate = readTextTag(parser, tag)
+                "summary", "description" -> summary = readTextElement(parser)
+                "content" -> content = readTextElement(parser)
+                "published", "updated", "pubDate" -> pubDate = readTextElement(parser)
                 "enclosure", "thumbnail" -> {
                     val url = readUrlAttribute(parser)
                     if (imgUrl == null) {
@@ -173,9 +174,13 @@ class PlanetfossParser : GolemRSSParser() {
         return item
     }
 
+    private fun readTextElement(parser: XmlPullParser): String? {
+        return parser.nextText()
+    }
+
     private fun readRssLink(parser: XmlPullParser): String? {
         val href = parser.getAttributeValue(null, "href")
-        val text = readTextTag(parser, parser.name)
+        val text = readTextElement(parser)
         return href ?: text
     }
 
