@@ -1,5 +1,14 @@
-The unofficial app for the German news site golem.de makes reading the current articles comfortable.
-It is optimized for all screen sizes, has functions like dark mode, deeplinks and offline articles (for premium user). And if a feature is missing, it can be implemented or requested easily due to its open source development.
+TechReader is an unofficial open-source reader for German tech news. The app combines Golem.de, heise online, Notebookcheck, PlanetFOSS, futurezone, ComputerBase, t3n, WinFuture, netzwelt and BASIC thinking.
 
-Information for permissions:
-* Network: Requirement to communicate with Golem.de
+Features:
+* selectable and sortable source tabs
+* Material 3 cards or a classic list
+* optional brand accent colors and locally bundled source logos
+* global mobile or desktop layout in the app WebView
+* source filters for advertising as well as Golem (G+), heise+ and t3n+
+* offline articles for Golem Pur subscribers
+* local privacy policy and imprint overview
+
+Permission information:
+* Internet: retrieve the selected feeds and articles.
+* Network status: check connectivity and optionally synchronize over Wi-Fi only.

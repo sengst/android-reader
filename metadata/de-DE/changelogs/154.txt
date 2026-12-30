@@ -1,0 +1,6 @@
+* Golem-Karrierewelt-Werbeblöcke in Feed und Artikelansicht ausgeblendet
+* Optionale Quellen-Akzentfarben und lokal gebündelte Quellenlogos
+* Reihenfolge der Feed-Tabs mit Auf-/Ab-Schaltflächen festlegbar
+* Startseiten-Teilenicon mit ungültigem Play-Store-Verweis entfernt
+* Globale Mobil-/Desktopansicht für alle Quellen in der WebView
+* Offline-Privacy und Datenschutztexte präzisiert

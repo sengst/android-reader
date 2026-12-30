@@ -26,8 +26,8 @@ android {
         applicationId "com.sengst.techreader"
         minSdkVersion 19
         targetSdkVersion 34
-        versionCode 153
-        versionName "1.4.1"
+        versionCode 154
+        versionName "1.4.2"
         signingConfig signingConfigs.debug
     }
     buildTypes {

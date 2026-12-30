@@ -1,0 +1,6 @@
+* Hide Golem Karrierewelt advertising blocks in feeds and articles
+* Optional source accent colors and locally bundled source logos
+* Sort feed tabs with accessible up/down controls
+* Remove the main-screen share icon with an invalid Play Store link
+* Global mobile/desktop layout for all sources in the WebView
+* Improve offline privacy loading and clarify privacy texts
