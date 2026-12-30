@@ -14,7 +14,7 @@ public final class AdFilter {
     public static final String[] AD_KEYWORDS = {"anzeige", "werbung", "sponsored", "pr", "advertisement"};
 
     private static final Pattern AD_PATTERN = Pattern.compile(
-            "\\b(" + String.join("|", AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
+            "\\b(" + joinKeywords(AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern AD_TITLE_PATTERN = Pattern.compile(
             "^\\s*(?:\\[\\s*)?(anzeige|werbung|sponsored|pr|advertisement|advertorial)\\b",
             Pattern.CASE_INSENSITIVE);
@@ -27,7 +27,7 @@ public final class AdFilter {
             "advertorial", "advertising", "advertize"
     };
     private static final Pattern NOTEBOOKCHECK_AD_PATTERN = Pattern.compile(
-            "\\b(" + String.join("|", NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
+            "\\b(" + joinKeywords(NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
 
     /** Eindeutige Werbe-Kategorien; "Werbung" ist bewusst nicht enthalten, da dies auch ein Thema sein kann. */
     private static final Set<String> EXPLICIT_AD_CATEGORIES = new HashSet<>(Arrays.asList(
@@ -88,6 +88,18 @@ public final class AdFilter {
         }
     }
 
+    /** Vermeidet die erst ab Android API 26 verfügbare Join-Methode. */
+    private static String joinKeywords(String[] keywords) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < keywords.length; i++) {
+            if (i > 0) {
+                result.append('|');
+            }
+            result.append(keywords[i]);
+        }
+        return result.toString();
+    }
+
     private static boolean containsAdKeyword(String field) {
         return field != null && AD_PATTERN.matcher(field).find();
     }
@@ -126,8 +138,9 @@ public final class AdFilter {
         }
         for (String category : categories.split("[,;\\n]")) {
             String value = category.trim().toLowerCase(Locale.ROOT);
-            if (value.startsWith("t3npro") || value.equals("plus")
-                    || value.equals("t3n-plus") || value.equals("t3n plus")) {
+            if (value.startsWith("t3npro") || value.startsWith("t3nplus")
+                    || value.equals("plus") || value.equals("t3n-plus") || value.equals("t3n plus")
+                    || value.equals("t3n-pro") || value.equals("t3n pro")) {
                 return true;
             }
         }

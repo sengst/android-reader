@@ -20,9 +20,11 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
     private static final String TAG = "MainActivity";
     private static final String CURRENT_ARTICLE = "currentArticle";
+    private static final String CURRENT_FORCE_WEBVIEW = "currentForceWebview";
     private static final String CURRENT_TAB = "currentTabId";
     private NewsSource currentSource = NewsSource.GOLEM;
     private String currentArticle;
+    private boolean currentForceWebview;
     private TabLayout sourceTabs;
     private TabLayout.OnTabSelectedListener tabListener;
 
@@ -58,8 +60,9 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
         if (savedInstanceState != null) {
             currentArticle = savedInstanceState.getString(CURRENT_ARTICLE);
+            currentForceWebview = savedInstanceState.getBoolean(CURRENT_FORCE_WEBVIEW, false);
             if (currentArticle != null && getResources().getBoolean(R.bool.twoPaneMode)) {
-                onArticleSelected(currentArticle);
+                onArticleSelected(currentArticle, currentForceWebview);
             }
         }
     }
@@ -139,6 +142,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
         currentSource = source;
         currentArticle = null;
+        currentForceWebview = false;
         if (getResources().getBoolean(R.bool.twoPaneMode)) {
             Fragment detail = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
             if (detail != null && !(detail instanceof WelcomeFragment)) {
@@ -164,6 +168,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     protected void onSaveInstanceState(@NotNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(CURRENT_ARTICLE, currentArticle);
+        outState.putBoolean(CURRENT_FORCE_WEBVIEW, currentForceWebview);
         outState.putString(CURRENT_TAB, currentSource.getId());
     }
 
@@ -211,6 +216,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     @Override
     public void onArticleSelected(String articleUrl, boolean forceWebview) {
         currentArticle = articleUrl;
+        currentForceWebview = forceWebview;
         if (getResources().getBoolean(R.bool.twoPaneMode)) {
             Fragment detail = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
             if (detail instanceof ArticleFragment) {

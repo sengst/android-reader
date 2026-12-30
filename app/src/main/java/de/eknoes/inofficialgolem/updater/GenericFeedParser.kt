@@ -163,7 +163,44 @@ class GenericFeedParser(private val source: NewsSource) : GolemRSSParser() {
         return item
     }
 
-    private fun readTextElement(parser: XmlPullParser): String? = parser.nextText()
+    /** Liest Text, CDATA und verschachtelte XHTML-Elemente bis zum Ende des aktuellen Tags. */
+    private fun readTextElement(parser: XmlPullParser): String? {
+        val result = StringBuilder()
+        var depth = 1
+        while (depth > 0) {
+            when (parser.next()) {
+                XmlPullParser.START_TAG -> {
+                    depth++
+                    if (depth > 1) appendStartTag(parser, result)
+                }
+                XmlPullParser.END_TAG -> {
+                    depth--
+                    if (depth > 0) result.append("</").append(parser.name).append(">")
+                }
+                XmlPullParser.TEXT, XmlPullParser.CDSECT -> result.append(parser.text)
+                XmlPullParser.END_DOCUMENT -> throw IllegalStateException("Unerwartetes Dateiende im Feed")
+            }
+        }
+        return result.toString()
+    }
+
+    private fun appendStartTag(parser: XmlPullParser, result: StringBuilder) {
+        result.append("<").append(parser.name)
+        for (index in 0 until parser.attributeCount) {
+            result.append(" ")
+                .append(parser.getAttributeName(index))
+                .append("=\"")
+                .append(escapeAttribute(parser.getAttributeValue(index)))
+                .append("\"")
+        }
+        result.append(">")
+    }
+
+    private fun escapeAttribute(value: String): String {
+        return value.replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace("\"", "&quot;")
+    }
 
     private fun readRssLink(parser: XmlPullParser): String? {
         val href = parser.getAttributeValue(null, "href")

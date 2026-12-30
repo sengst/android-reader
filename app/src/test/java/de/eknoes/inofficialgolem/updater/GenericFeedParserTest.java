@@ -116,4 +116,18 @@ public class GenericFeedParserTest {
         assertTrue(AdFilter.isAd(NewsSource.BASICTHINKING, item.getProp(GolemItem.ItemProperties.TITLE),
                 item.getProp(GolemItem.ItemProperties.CATEGORIES), null, false, false, item.getUrl()));
     }
+
+    @Test
+    public void parsesAtomXhtmlWithoutAbortingFeed() {
+        String xml = "<feed xmlns=\"http://www.w3.org/2005/Atom\"><entry><title>XHTML Test</title>"
+                + "<link rel=\"alternate\" href=\"https://www.computerbase.de/news/xhtml.1/\"/>"
+                + "<content type=\"xhtml\"><div xmlns=\"http://www.w3.org/1999/xhtml\">"
+                + "<img src=\"https://pics.computerbase.de/xhtml.jpg\"/><p>Teaser</p></div></content>"
+                + "<published>2026-12-29T20:10:00+01:00</published></entry></feed>";
+
+        GolemItem item = new GenericFeedParser(NewsSource.COMPUTERBASE).parse(xml).get(0);
+
+        assertEquals("https://pics.computerbase.de/xhtml.jpg", item.getProp(GolemItem.ItemProperties.IMG_URL));
+        assertTrue(item.getProp(GolemItem.ItemProperties.TEASER).contains("Teaser"));
+    }
 }

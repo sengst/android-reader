@@ -54,6 +54,8 @@ public class AdFilterTest {
                 false, true, "https://t3n.de/news/dots"));
         assertTrue(AdFilter.isAd(NewsSource.T3N, "OpenAIs KI-Assistent Dots", categories + ", Advertorial", null,
                 false, true, "https://t3n.de/news/dots"));
+        assertTrue(AdFilter.isAd(NewsSource.T3N, "Anderer Pro-Artikel", "t3n-pro", null,
+                false, false, "https://t3n.de/news/pro"));
         assertFalse(AdFilter.isAd(NewsSource.T3N, "Windows 3.1 Quellcode", "windows", null,
                 false, false, "https://t3n.de/news/windows"));
     }
