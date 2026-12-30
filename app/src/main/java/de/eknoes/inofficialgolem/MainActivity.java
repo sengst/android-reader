@@ -204,11 +204,6 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
             Log.d(TAG, "onOptionsItemSelected: Share App");
         } else if (id == R.id.action_settings) {
             startActivity(new Intent(this, SettingsActivity.class));
-        } else if (id == R.id.action_imprint) {
-            Intent intent = new Intent(this, ArticleView.class);
-            intent.setData(Uri.parse("https://www.golem.de/sonstiges/impressum.html"));
-            startActivity(intent);
-            return true;
         }
         return super.onOptionsItemSelected(item);
     }

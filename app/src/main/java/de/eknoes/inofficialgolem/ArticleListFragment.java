@@ -196,6 +196,9 @@ public class ArticleListFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        if (listAdapter != null) {
+            listAdapter.notifyDataSetChanged();
+        }
         long lastRefresh = PreferenceManager.getDefaultSharedPreferences(getContext())
                 .getLong(SourcePreferences.refreshKey(source), 0);
         int refreshLimit = PreferenceManager.getDefaultSharedPreferences(getContext()).getInt("refresh_limit", 5);
@@ -363,13 +366,15 @@ public class ArticleListFragment extends Fragment {
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             View view = convertView;
-            ViewHolder holder;
-            if (view == null) {
-                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_article, parent, false);
-                holder = new ViewHolder(view);
+            String design = PreferenceManager.getDefaultSharedPreferences(context)
+                    .getString("article_design", "m3_cards");
+            ViewHolder holder = view == null ? null : (ViewHolder) view.getTag();
+            if (holder == null || !design.equals(holder.design)) {
+                int layout = "classic".equals(design)
+                        ? R.layout.list_article_classic : R.layout.list_article;
+                view = LayoutInflater.from(parent.getContext()).inflate(layout, parent, false);
+                holder = new ViewHolder(view, design);
                 view.setTag(holder);
-            } else {
-                holder = (ViewHolder) view.getTag();
             }
 
             Article art = getItem(position);
@@ -394,13 +399,15 @@ public class ArticleListFragment extends Fragment {
         }
 
         private class ViewHolder {
+            final String design;
             final TextView teaser;
             final TextView title;
             final TextView subheading;
             final TextView info;
             final NetworkImageView image;
 
-            ViewHolder(View view) {
+            ViewHolder(View view, String design) {
+                this.design = design;
                 teaser = view.findViewById(R.id.articleTeaser);
                 title = view.findViewById(R.id.articleTitle);
                 subheading = view.findViewById(R.id.articleSubtitle);

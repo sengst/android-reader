@@ -33,8 +33,6 @@
     <string name="pref_zoom_smaller">Kleiner</string>
     <string name="choose_layout">Ansicht wählen</string>
     <string name="choose_layout_content">Wählen Sie aus, ob Sie die Mobile- oder Dektopansicht angezeigt bekommen wollen</string>
-    <string name="pref_beta_sum">Um am Beta-Programm teilzunehmen klicken Sie hier</string>
-    <string name="pref_beta_title">An Beta teilnehmen</string>
     <string name="choose_share_app">Teile die App mit…</string>
     <string name="choose_share_article">Teile den Artikel mit…</string>
     <string name="sendMail">GitHub-Probleme öffnen</string>
@@ -58,10 +56,10 @@
     <string name="licenses_summary">Zeigt genutzte Komponenten sowie deren Copyright- und Lizenzhinweise an</string>
     <string name="open_source_license">Open-Source-Lizenz</string>
     <string name="open_source_license_summary">TechReader steht unter GPL-3.0. Öffnet den vollständigen Lizenztext auf GitHub.</string>
-    <string name="pref_imprint_title">Impressum Golem.de</string>
-    <string name="pref_imprint_desc">Zeige Kontaktdaten und rechtliche Informationen von Golem.de</string>
+    <string name="pref_imprint_title">Impressen der Nachrichtenquellen</string>
+    <string name="pref_imprint_desc">Öffnet eine eigene Übersicht mit Impressums-Links für alle unterstützten Quellen.</string>
+    <string name="imprints_title">Impressen</string>
     <string name="open_browser">Wählen Sie einen Browser aus</string>
-    <string name="action_imprint">Golem.de Kontakt</string>
     <string name="synchronize_only_if_wi_fi_is_available">Synchronisiere nur mit WLAN</string>
     <string name="if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available">Wenn aktiviert, werden Artikel beim Start nur synchronisiert, wenn WLAN verfügbar ist.</string>
     <string name="pref_hide_ads">Werbung ausblenden</string>
@@ -69,7 +67,11 @@
     <string name="pref_show_heise_plus">heise+ Artikel einblenden</string>
     <string name="pref_show_heise_plus_sum">Zeigt auch heise+-Bezahlartikel in der Heise-Übersicht. Andere Werbefilter bleiben aktiv.</string>
     <string name="pref_sources_title">Nachrichtenquellen</string>
-    <string name="pref_sources_sum">Wähle aus, welche Quellen als Tab angezeigt werden. Golem.de, heise online, Notebookcheck und PlanetFOSS sind standardmäßig ausgewählt.</string>
+    <string name="pref_sources_sum">Wähle aus, welche Quellen als Tab angezeigt werden.</string>
+    <string name="pref_design_title">Artikel-Design</string>
+    <string name="pref_design_sum">Wähle Material-3-Cards oder die klassische Liste ohne Cards.</string>
+    <string name="design_m3_cards">Material-3-Cards</string>
+    <string name="design_classic">Klassische Liste (alte Version)</string>
     <string name="source_selection_empty">Wähle mindestens eine Nachrichtenquelle aus.</string>
     <string name="pref_show_t3n_plus">t3n-Plus-Artikel einblenden</string>
     <string name="pref_show_t3n_plus_sum">Zeigt auch t3n-Pro-/Plus-Artikel. Andere Werbefilter bleiben aktiv.</string>

@@ -40,8 +40,6 @@
     <string name="pref_zoom_smaller">Smaller</string>
     <string name="choose_layout">Choose Layout</string>
     <string name="choose_layout_content">Choose whether the desktop or mobile layout should be opened</string>
-    <string name="pref_beta_title">Join beta</string>
-    <string name="pref_beta_sum">To join our beta click here</string>
     <string name="choose_share_article">Share article with…</string>
     <string name="choose_share_app">Share app with…</string>
     <string name="welcome_head">Thank you…</string>
@@ -71,11 +69,11 @@
     <string name="licenses_summary">Show used components and their copyright and license notices</string>
     <string name="open_source_license">Open-source license</string>
     <string name="open_source_license_summary">TechReader is licensed under GPL-3.0. Open the full license text on GitHub.</string>
-    <string name="pref_imprint_title">Imprint of Golem.de</string>
-    <string name="pref_imprint_desc">Show contact and legal information of Golem.de</string>
+    <string name="pref_imprint_title">Imprints of the news sources</string>
+    <string name="pref_imprint_desc">Open a separate overview with imprint links for every supported source.</string>
+    <string name="imprints_title">Imprints</string>
 
     <string name="open_browser">Select a browser</string>
-    <string name="action_imprint">Golem.de Contact</string>
     <string name="synchronize_only_if_wi_fi_is_available">Synchronize with Wi-Fi only</string>
     <string name="if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available">If enabled, articles will only be synchronized at startup when Wi-Fi is available.</string>
     <string name="pref_hide_ads">Hide advertisements</string>
@@ -83,7 +81,11 @@
     <string name="pref_show_heise_plus">Show heise+ articles</string>
     <string name="pref_show_heise_plus_sum">Include heise+ paid articles in the Heise overview. Other ad filters remain active.</string>
     <string name="pref_sources_title">News sources</string>
-    <string name="pref_sources_sum">Choose which sources appear as tabs. Golem.de, heise online, Notebookcheck and PlanetFOSS are selected by default.</string>
+    <string name="pref_sources_sum">Choose which sources appear as tabs.</string>
+    <string name="pref_design_title">Article design</string>
+    <string name="pref_design_sum">Choose Material 3 cards or the classic list without cards.</string>
+    <string name="design_m3_cards">Material 3 Cards</string>
+    <string name="design_classic">Classic list (old version)</string>
     <string name="source_selection_empty">Select at least one news source.</string>
     <string name="pref_show_t3n_plus">Show t3n Plus articles</string>
     <string name="pref_show_t3n_plus_sum">Include t3n Pro/Plus articles. Other advertising filters remain active.</string>

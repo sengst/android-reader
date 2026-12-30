@@ -49,6 +49,16 @@ public class SourcePreferencesTest {
         assertFalse(NewsSource.isNewsHost(null));
     }
 
+    @Test
+    public void everySourceHasHttpsImprintOnAKnownHost() throws Exception {
+        for (NewsSource source : NewsSource.values()) {
+            String imprint = source.getImprintUrl();
+            assertTrue(imprint.startsWith("https://"));
+            String host = java.net.URI.create(imprint).getHost();
+            assertTrue(source.getTitle() + " host: " + host, source.handlesHost(host));
+        }
+    }
+
     private static List<String> ids(Set<String> selected) {
         return SourcePreferences.selectSources(selected).stream()
                 .map(NewsSource::getId)

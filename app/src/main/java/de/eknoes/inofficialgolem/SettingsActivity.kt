@@ -124,16 +124,9 @@ class SettingsActivity : AppCompatActivity() {
                         return true
                     }
 
-                    "join_beta" -> {
-                        val intent = Intent(Intent.ACTION_VIEW)
-                        intent.data = Uri.parse("https://play.google.com/apps/testing/com.sengst.techreader")
-                        startActivity(intent)
-                        return true
-                    }
-
                     "privacy" -> {
                         val intent = Intent(context, ArticleView::class.java)
-                        intent.setData(Uri.parse("https://projekte.eknoes.de/datenschutz.html"))
+                        intent.setData(Uri.parse("file:///android_asset/privacy.html"))
                         intent.putExtra(FORCE_WEBVIEW, true)
                         intent.putExtra(NO_ARTICLE, true)
                         startActivity(intent)
@@ -141,8 +134,7 @@ class SettingsActivity : AppCompatActivity() {
                     }
 
                     "open_imprint" -> {
-                        val intent = Intent(context, ArticleView::class.java)
-                        intent.setData(Uri.parse("https://www.golem.de/sonstiges/impressum.html"))
+                        val intent = Intent(context, ImprintsActivity::class.java)
                         startActivity(intent)
                         return true
                     }

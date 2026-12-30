@@ -15,6 +15,18 @@
             android:icon="@drawable/ic_view" />
 </PreferenceCategory>
 <PreferenceCategory
+        app:key="design_category"
+        app:title="@string/pref_design_title">
+        <ListPreference
+            app:key="article_design"
+            app:title="@string/pref_design_title"
+            app:summary="@string/pref_design_sum"
+            app:entries="@array/design_entries"
+            app:entryValues="@array/design_values"
+            app:defaultValue="m3_cards"
+            android:icon="@drawable/ic_view" />
+</PreferenceCategory>
+<PreferenceCategory
         app:key="sync_category"
         app:title="@string/pref_data_title">
         <SeekBarPreference
@@ -134,12 +146,6 @@
                 app:title="@string/open_source_license"
                 app:summary="@string/open_source_license_summary"
                 android:icon="@drawable/ic_legal">
-        </Preference>
-        <Preference
-                app:key="join_beta"
-                app:title="@string/pref_beta_title"
-                android:icon="@drawable/ic_beta"
-                app:summary="@string/pref_beta_sum">
         </Preference>
         <Preference
                 app:key="privacy"

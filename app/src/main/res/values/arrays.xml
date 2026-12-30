@@ -41,4 +41,13 @@
         <item>notebookcheck</item>
         <item>planetfoss</item>
     </string-array>
+
+    <string-array name="design_entries">
+        <item>@string/design_m3_cards</item>
+        <item>@string/design_classic</item>
+    </string-array>
+    <string-array name="design_values">
+        <item>m3_cards</item>
+        <item>classic</item>
+    </string-array>
 </resources>

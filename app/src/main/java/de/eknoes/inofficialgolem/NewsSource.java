@@ -7,38 +7,45 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/** Definiert die unterstützten News-Quellen mit Feed-URL, Anzeigename und Web-Hosts. */
+/** Definiert News-Quellen mit Feed, Impressum, Anzeigename und Web-Hosts. */
 public enum NewsSource {
     GOLEM("golem", "Golem.de", "https://rss.golem.de/rss.php?feed=RSS2.0",
+            "https://www.golem.de/sonstiges/impressum.html",
             "golem.de", "www.golem.de", "forum.golem.de", "account.golem.de"),
     HEISE("heise", "heise online", "https://www.heise.de/newsticker/heise-atom.xml",
-            "heise.de", "www.heise.de"),
+            "https://www.heise.de/impressum.html", "heise.de", "www.heise.de"),
     NOTEBOOKCHECK("notebookcheck", "Notebookcheck", "https://www.notebookcheck.com/News.37.100.html",
+            "https://www.notebookcheck.com/Impressum.45.0.html",
             "notebookcheck.com", "www.notebookcheck.com"),
     PLANETFOSS("planetfoss", "PlanetFOSS", "https://planetfoss.net/de/feed.xml",
-            "planetfoss.net", "www.planetfoss.net"),
+            "https://planetfoss.net/impressum/", "planetfoss.net", "www.planetfoss.net"),
     FUTUREZONE("futurezone", "futurezone", "https://futurezone.at/xml/rss",
+            "https://futurezone.at/info/impressum-offenlegung/24808955",
             "futurezone.at", "www.futurezone.at"),
     COMPUTERBASE("computerbase", "ComputerBase", "https://www.computerbase.de/rss/news.xml",
-            "computerbase.de", "www.computerbase.de"),
-    T3N("t3n", "t3n", "https://t3n.de/rss.xml",
-            "t3n.de", "www.t3n.de", "pro.t3n.de"),
+            "https://www.computerbase.de/impressum/", "computerbase.de", "www.computerbase.de"),
+    T3N("t3n", "t3n", "https://t3n.de/rss.xml", "https://t3n.de/impressum/",
+            "t3n.de", "www.t3n.de", "pro.t3n.de", "shop.t3n.de"),
     WINFUTURE("winfuture", "WinFuture", "https://static.winfuture.de/feeds/WinFuture-News-rss2.0.xml",
+            "https://winfuture.de/impressum.html",
             "winfuture.de", "www.winfuture.de", "static.winfuture.de"),
     NETZWELT("netzwelt", "netzwelt", "https://feeds.feedburner.com/netzwelt",
-            "netzwelt.de", "www.netzwelt.de"),
+            "https://www.netzwelt.de/impressum.html", "netzwelt.de", "www.netzwelt.de"),
     BASICTHINKING("basicthinking", "BASIC thinking", "https://www.basicthinking.de/blog/feed/",
+            "https://www.basicthinking.de/blog/imprint/",
             "basicthinking.de", "www.basicthinking.de");
 
     private final String id;
     private final String title;
     private final String feedUrl;
+    private final String imprintUrl;
     private final Set<String> webHosts;
 
-    NewsSource(String id, String title, String feedUrl, String... webHosts) {
+    NewsSource(String id, String title, String feedUrl, String imprintUrl, String... webHosts) {
         this.id = id;
         this.title = title;
         this.feedUrl = feedUrl;
+        this.imprintUrl = imprintUrl;
         this.webHosts = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(webHosts)));
     }
 
@@ -52,6 +59,10 @@ public enum NewsSource {
 
     public String getFeedUrl() {
         return feedUrl;
+    }
+
+    public String getImprintUrl() {
+        return imprintUrl;
     }
 
     public boolean handlesHost(String host) {

@@ -31,6 +31,8 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import org.jetbrains.annotations.NotNull;
 
+import de.eknoes.inofficialgolem.utils.ShareTextUtils;
+
 public class ArticleFragment extends Fragment {
     static final String ARTICLE_URL = "de.eknoes.inofficialgolem.ARTICLE_URL";
     static final String FORCE_WEBVIEW = "de.eknoes.inofficialgolem.FORCE_WEBVIEW";
@@ -212,11 +214,11 @@ public class ArticleFragment extends Fragment {
                 link = url;
             }
 
-            if (link != null && article != null) {
-                shareIntent.putExtra(Intent.EXTRA_TEXT, article.getSubheadline() + ": " + article.getTitle() + " - " + link);
-            } else {
-                shareIntent.putExtra(Intent.EXTRA_TEXT, link);
-            }
+            String shareText = ShareTextUtils.buildArticleShareText(
+                    article == null ? null : article.getSubheadline(),
+                    article == null ? null : article.getTitle(),
+                    link);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
 
             shareIntent.setType("text/plain");
             startActivity(Intent.createChooser(shareIntent, getResources().getString(R.string.choose_share_article)));
@@ -312,16 +314,20 @@ public class ArticleFragment extends Fragment {
                 Context c = getContext();
                 Log.d(TAG, "onPostExecute: Start loading website");
                 if (c != null) {
-                    ConnectivityManager connMgr = (ConnectivityManager)
-                            getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-                    NetworkInfo networkInfo = null;
-                    if (connMgr != null) {
-                        networkInfo = connMgr.getActiveNetworkInfo();
-                    }
-                    if (networkInfo != null && networkInfo.isConnected()) {
+                    if (url != null && url.startsWith("file:///android_asset/")) {
                         webView.loadUrl(url);
                     } else {
-                        webView.loadData(getResources().getString(R.string.err_no_network), "text/html; charset=utf-8", "UTF-8");
+                        ConnectivityManager connMgr = (ConnectivityManager)
+                                getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+                        NetworkInfo networkInfo = null;
+                        if (connMgr != null) {
+                            networkInfo = connMgr.getActiveNetworkInfo();
+                        }
+                        if (networkInfo != null && networkInfo.isConnected()) {
+                            webView.loadUrl(url);
+                        } else {
+                            webView.loadData(getResources().getString(R.string.err_no_network), "text/html; charset=utf-8", "UTF-8");
+                        }
                     }
                 } else {
                     webView.loadUrl(url);
