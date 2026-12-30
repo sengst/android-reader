@@ -2,11 +2,12 @@ package de.eknoes.inofficialgolem;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.DataSetObserver;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Bitmap;
-import android.graphics.Color;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +21,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -33,6 +35,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.NetworkImageView;
 import com.android.volley.toolbox.Volley;
+import com.google.android.material.card.MaterialCardView;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -46,6 +49,7 @@ import de.eknoes.inofficialgolem.updater.GolemFetcher;
 import de.eknoes.inofficialgolem.utils.AdFilter;
 import de.eknoes.inofficialgolem.utils.ListPositionUtils;
 import de.eknoes.inofficialgolem.utils.NetworkUtils;
+import de.eknoes.inofficialgolem.utils.SourceColorUtils;
 
 /**
  * Zeigt die Artikelliste einer News-Quelle an.
@@ -63,6 +67,7 @@ public class ArticleListFragment extends Fragment {
     private View sourceHeader;
     private ImageView sourceLogo;
     private TextView sourceHeaderTitle;
+    private ImageButton sourceHomepageButton;
     private int firstVisiblePosition;
     private int firstVisibleTop;
     private String firstVisibleArticleUrl;
@@ -89,6 +94,9 @@ public class ArticleListFragment extends Fragment {
     public void onCreateOptionsMenu(@NotNull Menu menu, @NotNull MenuInflater inflater) {
         super.onCreateOptionsMenu(menu, inflater);
         inflater.inflate(R.menu.menu_articlelist, menu);
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).applySourceBarStyle();
+        }
     }
 
     @Override
@@ -124,6 +132,9 @@ public class ArticleListFragment extends Fragment {
         sourceHeader = view.findViewById(R.id.sourceHeader);
         sourceLogo = view.findViewById(R.id.sourceLogo);
         sourceHeaderTitle = view.findViewById(R.id.sourceHeaderTitle);
+        sourceHomepageButton = view.findViewById(R.id.sourceHomepageButton);
+        sourceHomepageButton.setOnClickListener(v -> startActivity(
+                new Intent(Intent.ACTION_VIEW, Uri.parse(source.getHomepageUrl()))));
 
         Log.d(TAG, "onStart: Creating Article List Adapter");
         listAdapter = new ArticleAdapter();
@@ -158,9 +169,9 @@ public class ArticleListFragment extends Fragment {
         }
         boolean accentEnabled = SourcePreferences.isAccentEnabled(context);
         boolean showLogo = SourcePreferences.showSourceLogos(context);
-        int accentColorRes = source.getAccentColorResId();
-        int backgroundColor = ContextCompat.getColor(context,
-                accentEnabled && accentColorRes != 0 ? accentColorRes : R.color.colorSurface);
+        int sourceColor = SourcePreferences.getSourceColor(context, source);
+        int backgroundColor = accentEnabled ? sourceColor
+                : ContextCompat.getColor(context, R.color.colorSurface);
         root.setBackgroundColor(backgroundColor);
         if (mSwipeLayout != null) {
             mSwipeLayout.setBackgroundColor(backgroundColor);
@@ -171,12 +182,19 @@ public class ArticleListFragment extends Fragment {
         if (sourceHeader != null) {
             sourceHeader.setVisibility(showLogo ? View.VISIBLE : View.GONE);
             if (showLogo) {
-                int headerColorRes = accentEnabled && accentColorRes != 0
-                        ? accentColorRes : R.color.appBarBackground;
-                sourceHeader.setBackgroundColor(ContextCompat.getColor(context, headerColorRes));
+                int headerColor = accentEnabled ? sourceColor
+                        : ContextCompat.getColor(context, R.color.appBarBackground);
+                int headerTextColor = SourceColorUtils.readableTextColor(headerColor);
+                sourceHeader.setBackgroundColor(headerColor);
                 sourceLogo.setImageResource(source.getLogoResId());
                 sourceLogo.setContentDescription(getString(R.string.source_logo_desc, source.getTitle()));
                 sourceHeaderTitle.setText(source.getTitle());
+                sourceHeaderTitle.setTextColor(headerTextColor);
+                if (sourceHomepageButton != null) {
+                    sourceHomepageButton.setColorFilter(headerTextColor);
+                    sourceHomepageButton.setContentDescription(
+                            getString(R.string.source_homepage_desc, source.getTitle()));
+                }
             }
         }
     }
@@ -233,6 +251,7 @@ public class ArticleListFragment extends Fragment {
         sourceHeader = null;
         sourceLogo = null;
         sourceHeaderTitle = null;
+        sourceHomepageButton = null;
         super.onDestroyView();
     }
 
@@ -436,6 +455,7 @@ public class ArticleListFragment extends Fragment {
             bindOptionalText(holder.subheading, art.getSubheadline());
             bindOptionalText(holder.teaser, art.getTeaser());
             bindTextColors(holder, design);
+            applyCardStyle(holder);
 
             boolean hasImage = art.getImgUrl() != null && !art.getImgUrl().trim().isEmpty();
             holder.image.setVisibility(hasImage ? View.VISIBLE : View.GONE);
@@ -453,13 +473,33 @@ public class ArticleListFragment extends Fragment {
             int titleColor = ContextCompat.getColor(context, R.color.colorOnSurface);
             int captionColor = ContextCompat.getColor(context, R.color.colorOnSurfaceVariant);
             if ("classic".equals(design) && SourcePreferences.isAccentEnabled(context)) {
-                titleColor = Color.WHITE;
-                captionColor = Color.rgb(230, 230, 230);
+                int textColor = SourceColorUtils.readableTextColor(
+                        SourcePreferences.getSourceColor(context, source));
+                titleColor = textColor;
+                captionColor = textColor;
             }
             holder.title.setTextColor(titleColor);
             holder.teaser.setTextColor(titleColor);
             holder.subheading.setTextColor(captionColor);
             holder.info.setTextColor(captionColor);
+        }
+
+        private void applyCardStyle(ViewHolder holder) {
+            if (holder.card == null) {
+                return;
+            }
+            String style = SourcePreferences.getCardStyle(context);
+            boolean elevated = SourcePreferences.CARD_ELEVATED.equals(style);
+            boolean filled = SourcePreferences.CARD_FILLED.equals(style);
+            boolean outlined = !elevated && !filled;
+            float density = context.getResources().getDisplayMetrics().density;
+
+            holder.card.setCardBackgroundColor(ContextCompat.getColor(context,
+                    filled ? R.color.colorSurfaceVariant : R.color.colorSurface));
+            holder.card.setCardElevation(elevated ? 2 * density : 0);
+            holder.card.setStrokeWidth(outlined ? Math.max(1, Math.round(density)) : 0);
+            holder.card.setStrokeColor(ContextCompat.getColor(context, R.color.colorOutline));
+            holder.card.setUseCompatPadding(elevated);
         }
 
         private class ViewHolder {
@@ -469,9 +509,11 @@ public class ArticleListFragment extends Fragment {
             final TextView subheading;
             final TextView info;
             final NetworkImageView image;
+            final MaterialCardView card;
 
             ViewHolder(View view, String design) {
                 this.design = design;
+                card = view.findViewById(R.id.articleCard);
                 teaser = view.findViewById(R.id.articleTeaser);
                 title = view.findViewById(R.id.articleTitle);
                 subheading = view.findViewById(R.id.articleSubtitle);

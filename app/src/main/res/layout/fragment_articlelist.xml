@@ -42,6 +42,17 @@
             android:textAppearance="@style/AppTheme.Title"
             android:textColor="#FFFFFF"
             tools:text="PlanetFOSS" />
+
+        <ImageButton
+            android:id="@+id/sourceHomepageButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_open_in_browser"
+            app:tint="@color/appBarContent"
+            tools:contentDescription="Open homepage" />
     </LinearLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout

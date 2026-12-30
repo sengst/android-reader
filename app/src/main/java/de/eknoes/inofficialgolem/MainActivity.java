@@ -1,20 +1,28 @@
 package de.eknoes.inofficialgolem;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.tabs.TabLayout;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
     private static final String CURRENT_ARTICLE = "currentArticle";
@@ -23,17 +31,23 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     private NewsSource currentSource = NewsSource.GOLEM;
     private String currentArticle;
     private boolean currentForceWebview;
+    private AppBarLayout sourceAppBar;
+    private MaterialToolbar toolbar;
     private TabLayout sourceTabs;
     private TabLayout.OnTabSelectedListener tabListener;
+    private final Map<Integer, Drawable> originalMenuIcons = new HashMap<>();
+    private Drawable originalOverflowIcon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        sourceAppBar = findViewById(R.id.sourceAppBar);
+        toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
         sourceTabs = findViewById(R.id.sourceTabs);
+        applySourceBarStyle();
         tabListener = new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
@@ -63,6 +77,63 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
                 onArticleSelected(currentArticle, currentForceWebview);
             }
         }
+    }
+
+    public void applySourceBarStyle() {
+        boolean material3 = SourcePreferences.SOURCE_BAR_M3.equals(
+                SourcePreferences.getSourceBarStyle(this));
+        int backgroundColor = ContextCompat.getColor(this,
+                material3 ? R.color.colorSurface : R.color.appBarBackground);
+        int titleColor = ContextCompat.getColor(this,
+                material3 ? R.color.colorOnSurface : R.color.appBarContent);
+        int tabColor = ContextCompat.getColor(this,
+                material3 ? R.color.colorOnSurfaceVariant : R.color.tabText);
+        int selectedTabColor = ContextCompat.getColor(this,
+                material3 ? R.color.colorPrimary : R.color.tabSelectedText);
+        int indicatorColor = ContextCompat.getColor(this,
+                material3 ? R.color.colorPrimary : R.color.colorAccent);
+
+        sourceAppBar.setBackgroundColor(backgroundColor);
+        toolbar.setBackgroundColor(backgroundColor);
+        toolbar.setTitleTextColor(titleColor);
+        sourceTabs.setBackgroundColor(backgroundColor);
+        sourceTabs.setTabTextColors(tabColor, selectedTabColor);
+        sourceTabs.setSelectedTabIndicatorColor(indicatorColor);
+        sourceTabs.setTabRippleColor(ColorStateList.valueOf(
+                material3 ? indicatorColor : titleColor));
+        tintToolbarMenuIcons(material3 ? titleColor : Color.WHITE);
+        tintToolbarOverflowIcon(titleColor);
+    }
+
+    private void tintToolbarMenuIcons(int color) {
+        Menu menu = toolbar.getMenu();
+        for (int i = 0; i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            Drawable icon = item.getIcon();
+            if (icon != null) {
+                Drawable original = originalMenuIcons.get(item.getItemId());
+                if (original == null) {
+                    original = icon;
+                    originalMenuIcons.put(item.getItemId(), original);
+                }
+                Drawable wrapped = DrawableCompat.wrap(original.mutate());
+                DrawableCompat.setTint(wrapped, color);
+                item.setIcon(wrapped);
+            }
+        }
+    }
+
+    private void tintToolbarOverflowIcon(int color) {
+        Drawable overflow = toolbar.getOverflowIcon();
+        if (overflow == null) {
+            return;
+        }
+        if (originalOverflowIcon == null) {
+            originalOverflowIcon = overflow;
+        }
+        Drawable wrapped = DrawableCompat.wrap(originalOverflowIcon.mutate());
+        DrawableCompat.setTint(wrapped, color);
+        toolbar.setOverflowIcon(wrapped);
     }
 
     private NewsSource resolveInitialSource(List<NewsSource> enabledSources, Bundle savedInstanceState) {
@@ -159,6 +230,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
+        applySourceBarStyle();
         return true;
     }
 
@@ -173,6 +245,7 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     @Override
     protected void onResume() {
         super.onResume();
+        applySourceBarStyle();
         reloadEnabledSources();
         if (!getResources().getBoolean(R.bool.twoPaneMode)) {
             Fragment articleFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_article);

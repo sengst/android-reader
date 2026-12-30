@@ -1,0 +1,5 @@
+* Customize per-source background colors with presets and #RRGGBB input
+* Open source homepages from the feed logo header
+* Choose Elevated, Filled, or Outlined Material 3 cards
+* Switch the source bar between legacy and Material 3 app bar styles
+* Improve text and icon contrast for light and dark designs

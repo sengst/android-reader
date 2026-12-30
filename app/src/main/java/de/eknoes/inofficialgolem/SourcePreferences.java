@@ -2,7 +2,10 @@ package de.eknoes.inofficialgolem;
 
 import android.content.Context;
 
+import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
+
+import de.eknoes.inofficialgolem.utils.SourceColorUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +17,14 @@ public final class SourcePreferences {
     public static final String SOURCE_ORDER = "source_order";
     public static final String ACCENT_COLORS = "feed_accent_colors";
     public static final String SOURCE_LOGOS = "feed_source_logos";
+    public static final String SOURCE_COLOR_PREFIX = "feed_color_";
+    public static final String CARD_STYLE = "card_style";
+    public static final String CARD_ELEVATED = "elevated";
+    public static final String CARD_FILLED = "filled";
+    public static final String CARD_OUTLINED = "outlined";
+    public static final String SOURCE_BAR_STYLE = "source_bar_style";
+    public static final String SOURCE_BAR_LEGACY = "legacy";
+    public static final String SOURCE_BAR_M3 = "m3";
 
     private SourcePreferences() {
     }
@@ -99,6 +110,35 @@ public final class SourcePreferences {
             }
         }
         return null;
+    }
+
+    /** Gibt die individuelle Farbe oder die unveränderte Markenfarbe der Quelle zurück. */
+    public static int getSourceColor(Context context, NewsSource source) {
+        String stored = PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(SOURCE_COLOR_PREFIX + source.getId(), null);
+        Integer customColor = SourceColorUtils.parseHexColor(stored);
+        return customColor != null ? customColor : ContextCompat.getColor(context, source.getAccentColorResId());
+    }
+
+    public static void saveSourceColor(Context context, NewsSource source, int color) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putString(SOURCE_COLOR_PREFIX + source.getId(), SourceColorUtils.formatHexColor(color))
+                .apply();
+    }
+
+    public static void resetSourceColor(Context context, NewsSource source) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .remove(SOURCE_COLOR_PREFIX + source.getId()).apply();
+    }
+
+    public static String getCardStyle(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(CARD_STYLE, CARD_OUTLINED);
+    }
+
+    public static String getSourceBarStyle(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(SOURCE_BAR_STYLE, SOURCE_BAR_LEGACY);
     }
 
     public static String refreshKey(NewsSource source) {

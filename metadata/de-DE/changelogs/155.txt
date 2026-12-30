@@ -1,0 +1,5 @@
+* Hintergrundfarben pro Quelle mit Vorlagen und #RRGGBB-Eingabe anpassbar
+* Homepage-Links in der Logo-Kopfzeile der Feedübersichten
+* Material-3-Cards wahlweise Elevated, Filled oder Outlined
+* Quellenleiste wahlweise im bisherigen oder Material-3-App-Bar-Stil
+* Text- und Symbolfarben für helle und dunkle Designs kontrastoptimiert

@@ -51,6 +51,26 @@
         <item>classic</item>
     </string-array>
 
+    <string-array name="card_style_entries">
+        <item>@string/card_style_elevated</item>
+        <item>@string/card_style_filled</item>
+        <item>@string/card_style_outlined</item>
+    </string-array>
+    <string-array name="card_style_values">
+        <item>elevated</item>
+        <item>filled</item>
+        <item>outlined</item>
+    </string-array>
+
+    <string-array name="source_bar_style_entries">
+        <item>@string/source_bar_legacy</item>
+        <item>@string/source_bar_m3</item>
+    </string-array>
+    <string-array name="source_bar_style_values">
+        <item>legacy</item>
+        <item>m3</item>
+    </string-array>
+
     <string-array name="layout_entries">
         <item>@string/layout_system</item>
         <item>@string/layout_mobile</item>

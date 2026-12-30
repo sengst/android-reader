@@ -60,6 +60,14 @@
             app:entryValues="@array/design_values"
             app:defaultValue="m3_cards"
             android:icon="@drawable/ic_view" />
+        <ListPreference
+            app:key="card_style"
+            app:title="@string/card_style_title"
+            app:summary="@string/card_style_sum"
+            app:entries="@array/card_style_entries"
+            app:entryValues="@array/card_style_values"
+            app:defaultValue="outlined"
+            android:icon="@drawable/ic_view" />
 </PreferenceCategory>
 <PreferenceCategory
         app:key="feed_appearance_category"
@@ -69,11 +77,24 @@
         app:key="feed_accent_colors"
         app:summary="@string/pref_accent_colors_sum"
         app:title="@string/pref_accent_colors_title" />
+    <Preference
+        app:key="source_colors"
+        app:title="@string/source_colors_title"
+        app:summary="@string/source_colors_sum"
+        android:icon="@drawable/ic_view" />
     <androidx.preference.SwitchPreferenceCompat
         app:defaultValue="false"
         app:key="feed_source_logos"
         app:summary="@string/pref_source_logos_sum"
         app:title="@string/pref_source_logos_title" />
+    <ListPreference
+        app:key="source_bar_style"
+        app:title="@string/source_bar_style_title"
+        app:summary="@string/source_bar_style_sum"
+        app:entries="@array/source_bar_style_entries"
+        app:entryValues="@array/source_bar_style_values"
+        app:defaultValue="legacy"
+        android:icon="@drawable/ic_view" />
 </PreferenceCategory>
 <PreferenceCategory
         app:key="sync_category"

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorSurface"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/sourceColorLogo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/source_logo_background"
+        android:contentDescription="@null"
+        android:padding="3dp"
+        android:scaleType="fitCenter"
+        tools:src="@drawable/source_planetfoss_logo" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sourceColorTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/AppTheme.Title"
+            tools:text="PlanetFOSS" />
+
+        <TextView
+            android:id="@+id/sourceColorValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/AppTheme.Caption"
+            tools:text="#2A1765" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/sourceColorSwatch"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="12dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="Aa"
+        android:textSize="16sp"
+        tools:background="#2A1765"
+        tools:textColor="#FFFFFF" />
+</LinearLayout>

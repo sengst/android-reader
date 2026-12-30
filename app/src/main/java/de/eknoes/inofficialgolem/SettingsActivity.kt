@@ -130,6 +130,12 @@ class SettingsActivity : AppCompatActivity() {
                         return true
                     }
 
+                    "source_colors" -> {
+                        val intent = Intent(context, SourceColorsActivity::class.java)
+                        startActivity(intent)
+                        return true
+                    }
+
                     "open_imprint" -> {
                         val intent = Intent(context, ImprintsActivity::class.java)
                         startActivity(intent)

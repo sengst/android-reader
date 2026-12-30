@@ -60,6 +60,16 @@ public class SourcePreferencesTest {
     }
 
     @Test
+    public void everySourceHasHttpsHomepageOnAKnownHost() {
+        for (NewsSource source : NewsSource.values()) {
+            String homepage = source.getHomepageUrl();
+            assertTrue(homepage.startsWith("https://"));
+            String host = java.net.URI.create(homepage).getHost();
+            assertTrue(source.getTitle() + " host: " + host, source.handlesHost(host));
+        }
+    }
+
+    @Test
     public void everySourceHasAppearanceResources() {
         for (NewsSource source : NewsSource.values()) {
             assertTrue(source.getTitle() + " accent", source.getAccentColorResId() != 0);

@@ -96,7 +96,7 @@
     <string name="pref_show_t3n_plus_sum">Include t3n Pro/Plus articles. Other advertising filters remain active.</string>
     <string name="pref_feed_appearance_title">Feed appearance</string>
     <string name="pref_accent_colors_title">Use source accent colors</string>
-    <string name="pref_accent_colors_sum">Use dark background colors derived from each source homepage.</string>
+    <string name="pref_accent_colors_sum">Use the configurable background color of each source; its brand color is the default.</string>
     <string name="pref_source_logos_title">Show source logos</string>
     <string name="pref_source_logos_sum">Show the service logo at the beginning of each feed overview.</string>
     <string name="source_logo_desc">Logo of %1$s</string>
@@ -105,4 +105,23 @@
     <string name="source_order_hint">Changes are saved immediately.</string>
     <string name="move_source_up">Move %1$s up</string>
     <string name="move_source_down">Move %1$s down</string>
+    <string name="source_colors_title">Background colors</string>
+    <string name="source_colors_sum">Customize the color for each source. Used when source accent colors are enabled.</string>
+    <string name="source_colors_hint">Select a source or its color sample. Changes are saved immediately.</string>
+    <string name="source_color_dialog_title">Background color for %1$s</string>
+    <string name="source_color_dialog_hint">Choose a template or enter an opaque color as #RRGGBB.</string>
+    <string name="source_color_apply">Apply</string>
+    <string name="source_color_default">Default color</string>
+    <string name="source_color_invalid">Enter a valid color with exactly six hexadecimal digits, for example #2A1765.</string>
+    <string name="source_color_change_description">Change background color for %1$s, currently %2$s</string>
+    <string name="source_homepage_desc">Open the homepage of %1$s</string>
+    <string name="card_style_title">Material 3 card style</string>
+    <string name="card_style_sum">Applies when Material 3 Cards are selected.</string>
+    <string name="card_style_elevated">Elevated</string>
+    <string name="card_style_filled">Filled</string>
+    <string name="card_style_outlined">Outlined</string>
+    <string name="source_bar_style_title">Source bar</string>
+    <string name="source_bar_style_sum">Choose the previous design or the Material 3 app bar style.</string>
+    <string name="source_bar_legacy">Previous design</string>
+    <string name="source_bar_m3">Material 3 app bar</string>
 </resources>

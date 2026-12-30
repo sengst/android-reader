@@ -83,7 +83,7 @@
     <string name="pref_show_t3n_plus_sum">Zeigt auch t3n-Pro-/Plus-Artikel. Andere Werbefilter bleiben aktiv.</string>
     <string name="pref_feed_appearance_title">Feeddarstellung</string>
     <string name="pref_accent_colors_title">Quellen-Akzentfarben verwenden</string>
-    <string name="pref_accent_colors_sum">Verwendet dunkle Hintergrundfarben nach den Markenfarben der jeweiligen Homepage.</string>
+    <string name="pref_accent_colors_sum">Verwendet die einstellbare Hintergrundfarbe jeder Quelle; standardmäßig ihre Markenfarbe.</string>
     <string name="pref_source_logos_title">Quellenlogos anzeigen</string>
     <string name="pref_source_logos_sum">Zeigt das Logo des Dienstes am Anfang jeder Feedübersicht.</string>
     <string name="source_logo_desc">Logo von %1$s</string>
@@ -92,4 +92,23 @@
     <string name="source_order_hint">Änderungen werden sofort gespeichert.</string>
     <string name="move_source_up">%1$s nach oben verschieben</string>
     <string name="move_source_down">%1$s nach unten verschieben</string>
+    <string name="source_colors_title">Hintergrundfarben</string>
+    <string name="source_colors_sum">Farbe für jede Quelle anpassen. Wird bei aktivierten Quellen-Akzentfarben verwendet.</string>
+    <string name="source_colors_hint">Quelle oder Farbmuster auswählen. Änderungen werden sofort gespeichert.</string>
+    <string name="source_color_dialog_title">Hintergrundfarbe für %1$s</string>
+    <string name="source_color_dialog_hint">Vorlage auswählen oder eine deckende Farbe als #RRGGBB eingeben.</string>
+    <string name="source_color_apply">Übernehmen</string>
+    <string name="source_color_default">Standardfarbe</string>
+    <string name="source_color_invalid">Gib eine gültige Farbe mit genau sechs Hex-Ziffern ein, zum Beispiel #2A1765.</string>
+    <string name="source_color_change_description">Hintergrundfarbe für %1$s ändern, aktuell %2$s</string>
+    <string name="source_homepage_desc">Homepage von %1$s öffnen</string>
+    <string name="card_style_title">Material-3-Card-Stil</string>
+    <string name="card_style_sum">Gilt, wenn Material-3-Cards ausgewählt sind.</string>
+    <string name="card_style_elevated">Elevated (erhöht)</string>
+    <string name="card_style_filled">Filled (gefüllt)</string>
+    <string name="card_style_outlined">Outlined (umrandet)</string>
+    <string name="source_bar_style_title">Quellenleiste</string>
+    <string name="source_bar_style_sum">Bisheriges Design oder Material-3-App-Bar-Stil auswählen.</string>
+    <string name="source_bar_legacy">Bisheriges Design</string>
+    <string name="source_bar_m3">Material-3-App-Bar</string>
 </resources>

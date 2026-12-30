@@ -119,6 +119,33 @@ public enum NewsSource {
         }
     }
 
+    public String getHomepageUrl() {
+        switch (this) {
+            case GOLEM:
+                return "https://www.golem.de/";
+            case HEISE:
+                return "https://www.heise.de/";
+            case NOTEBOOKCHECK:
+                return "https://www.notebookcheck.com/";
+            case PLANETFOSS:
+                return "https://planetfoss.net/";
+            case FUTUREZONE:
+                return "https://futurezone.at/";
+            case COMPUTERBASE:
+                return "https://www.computerbase.de/";
+            case T3N:
+                return "https://t3n.de/";
+            case WINFUTURE:
+                return "https://winfuture.de/";
+            case NETZWELT:
+                return "https://www.netzwelt.de/";
+            case BASICTHINKING:
+                return "https://www.basicthinking.de/blog/";
+            default:
+                return "https://www.golem.de/";
+        }
+    }
+
     public boolean handlesHost(String host) {
         return host != null && webHosts.contains(host.toLowerCase(Locale.ROOT));
     }
