@@ -30,6 +30,7 @@
     <string name="privacy_sum">Click here to open our Data Privacy Policy</string>
     <string name="privacy_title">Data Privacy Policy</string>
     <string name="err_no_network">Sorry, this article is not available offline.</string>
+    <string name="err_local_page">The local page could not be loaded.</string>
     <string name="golem_token_reset">Your golem token has been reset</string>
     <string name="articles">Article(s)</string>
     <string name="minutes">Minute(s)</string>
@@ -38,8 +39,11 @@
     <string name="pref_zoom_larger">Larger</string>
     <string name="pref_zoom_normal">Normal</string>
     <string name="pref_zoom_smaller">Smaller</string>
-    <string name="choose_layout">Choose Layout</string>
-    <string name="choose_layout_content">Choose whether the desktop or mobile layout should be opened</string>
+    <string name="choose_layout">Article layout</string>
+    <string name="choose_layout_content">Choose the mobile or desktop layout for all news sources. System default preserves the previous behavior.</string>
+    <string name="layout_system">System default</string>
+    <string name="layout_mobile">Mobile layout</string>
+    <string name="layout_desktop">Desktop layout</string>
     <string name="choose_share_article">Share article with…</string>
     <string name="choose_share_app">Share app with…</string>
     <string name="welcome_head">Thank you…</string>
@@ -52,7 +56,7 @@
     <string name="take_me_to_store">Take me to the App Store</string>
     <string name="write_a_mail">GitHub Issues</string>
     <string name="sendMail">Open GitHub Issues</string>
-    <string name="mobileViewTippText">Golem.de shows the desktop layout for Tablets at this size. You can fix this issue by choosing the \"Mobile Layout\".</string>
+    <string name="mobileViewTippText">Choose the mobile or desktop layout globally for all news sources in Settings.</string>
     <string name="action_open_comments">Open Forum in Browser</string>
     <string name="teaser_img_desc">Teaser image of article</string>
 

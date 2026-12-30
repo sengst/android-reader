@@ -14,7 +14,7 @@ Die Verarbeitung durch TechReader erfolgt, um die von dir aufgerufenen Nachricht
 
 ## WebView, JavaScript und Cookies
 
-Für die Artikelansicht verwendet TechReader eine Android-WebView. **JavaScript und Cookies sind aktiviert; auch Third-Party-Cookies werden akzeptiert.** Die aufgerufenen Websites und ihre eingebundenen Drittdienste können deshalb Cookies setzen und Daten wie IP-Adresse, Geräte- oder Browserinformationen verarbeiten. Dies können auch Analyse- oder Werbedienste der jeweiligen Website sein.
+Für die Artikelansicht verwendet TechReader eine Android-WebView. **JavaScript und Cookies sind aktiviert; auch Third-Party-Cookies werden akzeptiert.** Die aufgerufenen Websites und ihre eingebundenen Drittdienste können deshalb Cookies setzen und Daten wie IP-Adresse, Geräte- oder Browserinformationen verarbeiten. Dies können auch Analyse- oder Werbedienste der jeweiligen Website sein. Die globale Mobil-/Desktopauswahl verändert den User-Agent und den Viewport der WebView, wodurch Websites gegebenenfalls eine andere Darstellung ausliefern.
 
 Über das Menü **„Im Webbrowser öffnen“** kannst du einen Artikel stattdessen in deinem eigenen Browser öffnen. Dort gelten deine Browser-Einstellungen für Cookies und Tracking. Die Impressen und weiteren rechtlichen Hinweise der Quellen sind in der App unter **Einstellungen → Impressen der Nachrichtenquellen** verlinkt.
 
@@ -24,7 +24,7 @@ Wenn du Golem Pur nutzt, wird dein Token lokal in den App-Einstellungen auf dein
 
 ## Lokale Speicherung und Android-Backup
 
-Artikel, Listenpositionen und Einstellungen werden lokal in einer SQLite-Datenbank beziehungsweise in den App-Einstellungen gespeichert. TechReader besitzt keine eigene Cloud-Synchronisation. Da Android-Backup für die App aktiviert ist, können diese Daten – abhängig von Android-Version und deinen Systemeinstellungen – in ein Backup deines Geräte- oder Cloud-Kontos einbezogen werden. Du kannst die App in den Backup-Einstellungen deines Geräts ausschließen.
+Artikel und Einstellungen werden lokal in einer SQLite-Datenbank beziehungsweise in den App-Einstellungen gespeichert. Die aktuelle Listenposition wird nur flüchtig im Instanzzustand gehalten. TechReader besitzt keine eigene Cloud-Synchronisation. Da Android-Backup für die App aktiviert ist, können diese Daten – abhängig von Android-Version und deinen Systemeinstellungen – in ein Backup deines Geräte- oder Cloud-Kontos einbezogen werden. Du kannst die App in den Backup-Einstellungen deines Geräts ausschließen.
 
 ## Berechtigungen
 

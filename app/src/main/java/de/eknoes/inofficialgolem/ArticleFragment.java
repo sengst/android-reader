@@ -24,14 +24,20 @@ import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import org.jetbrains.annotations.NotNull;
 
 import de.eknoes.inofficialgolem.utils.ShareTextUtils;
+import de.eknoes.inofficialgolem.utils.WebLayoutUtils;
 
 public class ArticleFragment extends Fragment {
     static final String ARTICLE_URL = "de.eknoes.inofficialgolem.ARTICLE_URL";
@@ -39,10 +45,13 @@ public class ArticleFragment extends Fragment {
     static final String NO_ARTICLE = "de.eknoes.inofficialgolem.NO_ARTICLE";
 
     private static final String TAG = "ArticleFragment";
+    private static final String ASSET_URL_PREFIX = "file:///android_asset/";
     private String url;
     private boolean forceWebview;
     private boolean noArticle;
     private WebView webView;
+    private String defaultUserAgent;
+    private String appliedLayout;
 
     private Article article;
     private loadArticleTask mTask;
@@ -158,6 +167,7 @@ public class ArticleFragment extends Fragment {
         webView = view.findViewById(R.id.articleWebView);
         mArticleSwipeRefresh = view.findViewById(R.id.articleSwipeRefresh);
         mArticleSwipeRefresh.setOnRefreshListener(() -> webView.reload());
+        calculateSettings();
     }
 
     @Override
@@ -230,10 +240,53 @@ public class ArticleFragment extends Fragment {
 
 
     private void calculateSettings() {
+        if (webView == null) {
+            return;
+        }
         WebSettings settings = webView.getSettings();
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
         settings.setDefaultTextEncodingName("utf-8");
+
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        if (defaultUserAgent == null) {
+            defaultUserAgent = settings.getUserAgentString();
+        }
+        String layout = WebLayoutUtils.normalize(PreferenceManager
+                .getDefaultSharedPreferences(context)
+                .getString(WebLayoutUtils.PREFERENCE_KEY, WebLayoutUtils.SYSTEM));
+        settings.setUserAgentString(WebLayoutUtils.userAgentFor(layout, defaultUserAgent));
+        settings.setUseWideViewPort(WebLayoutUtils.useWideViewPortFor(layout));
+        settings.setLoadWithOverviewMode(WebLayoutUtils.loadWithOverviewModeFor(layout));
+
+        boolean layoutChanged = appliedLayout != null && !appliedLayout.equals(layout);
+        appliedLayout = layout;
+        if (layoutChanged && webView.getUrl() != null
+                && (url == null || !url.startsWith(ASSET_URL_PREFIX))) {
+            webView.reload();
+        }
+    }
+
+    /** Lädt lokale HTML-Inhalte ohne den unter Android 11+ eingeschränkten file://-Zugriff. */
+    private void loadLocalAsset(Context context, String assetUrl) {
+        String assetPath = assetUrl.substring(ASSET_URL_PREFIX.length());
+        try (InputStream input = context.getAssets().open(assetPath);
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                output.write(buffer, 0, read);
+            }
+            String html = new String(output.toByteArray(), "UTF-8");
+            webView.loadData(html, "text/html; charset=utf-8", "UTF-8");
+        } catch (IOException e) {
+            Log.w(TAG, "Could not load local asset: " + assetPath, e);
+            webView.loadData(getResources().getString(R.string.err_local_page),
+                    "text/html; charset=utf-8", "UTF-8");
+        }
     }
 
     boolean handleBackPressed() {
@@ -313,21 +366,24 @@ public class ArticleFragment extends Fragment {
             if (article == null || !article.isOffline() || forceWebview) {
                 Context c = getContext();
                 Log.d(TAG, "onPostExecute: Start loading website");
-                if (c != null) {
-                    if (url != null && url.startsWith("file:///android_asset/")) {
+                if (url != null && url.startsWith(ASSET_URL_PREFIX)) {
+                    if (c != null) {
+                        loadLocalAsset(c, url);
+                    } else {
+                        webView.loadData(getResources().getString(R.string.err_local_page),
+                                "text/html; charset=utf-8", "UTF-8");
+                    }
+                } else if (c != null) {
+                    ConnectivityManager connMgr = (ConnectivityManager)
+                            c.getSystemService(Context.CONNECTIVITY_SERVICE);
+                    NetworkInfo networkInfo = null;
+                    if (connMgr != null) {
+                        networkInfo = connMgr.getActiveNetworkInfo();
+                    }
+                    if (networkInfo != null && networkInfo.isConnected()) {
                         webView.loadUrl(url);
                     } else {
-                        ConnectivityManager connMgr = (ConnectivityManager)
-                                getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-                        NetworkInfo networkInfo = null;
-                        if (connMgr != null) {
-                            networkInfo = connMgr.getActiveNetworkInfo();
-                        }
-                        if (networkInfo != null && networkInfo.isConnected()) {
-                            webView.loadUrl(url);
-                        } else {
-                            webView.loadData(getResources().getString(R.string.err_no_network), "text/html; charset=utf-8", "UTF-8");
-                        }
+                        webView.loadData(getResources().getString(R.string.err_no_network), "text/html; charset=utf-8", "UTF-8");
                     }
                 } else {
                     webView.loadUrl(url);

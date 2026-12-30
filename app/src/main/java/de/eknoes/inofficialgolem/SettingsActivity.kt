@@ -69,15 +69,6 @@ class SettingsActivity : AppCompatActivity() {
         override fun onPreferenceTreeClick(preference: Preference?): Boolean {
             if (preference != null) {
                 when (preference.key) {
-                    "choose_layout" -> {
-                        val intent = Intent(context, ArticleView::class.java)
-                        intent.setData(Uri.parse("https://www.golem.de/sonstiges/ansicht/"))
-                        intent.putExtra(FORCE_WEBVIEW, true)
-                        intent.putExtra(NO_ARTICLE, true)
-                        startActivity(intent)
-                        return true
-                    }
-
                     "how_to_key" -> {
                         val intent = Intent(context, ArticleView::class.java)
                         intent.setData(Uri.parse("https://account.golem.de/product/subscription"))

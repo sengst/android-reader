@@ -50,4 +50,15 @@
         <item>m3_cards</item>
         <item>classic</item>
     </string-array>
+
+    <string-array name="layout_entries">
+        <item>@string/layout_system</item>
+        <item>@string/layout_mobile</item>
+        <item>@string/layout_desktop</item>
+    </string-array>
+    <string-array name="layout_values">
+        <item>system</item>
+        <item>mobile</item>
+        <item>desktop</item>
+    </string-array>
 </resources>

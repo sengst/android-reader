@@ -20,6 +20,7 @@
     <string name="refresh_success">Artikel wurden erfolgreich aktualisiert</string>
     <string name="shareAppText">TechReader – Ihr Reader für Tech-Nachrichten: %s</string>
     <string name="err_no_network">Entschuldigung, aber dieser Artikel ist nicht offline verfügbar.</string>
+    <string name="err_local_page">Die lokale Seite konnte nicht geladen werden.</string>
     <string name="refresh_error_connection">Kann nicht aktualisieren, keine Internetverbindung</string>
     <string name="golem_token_reset">Ihr Golem Token wurde zurückgesetzt</string>
     <string name="refresh_error_invalid_abo">Fehlerhaftes Abo Token, Aktualisierung nicht möglich</string>
@@ -33,7 +34,10 @@
     <string name="pref_zoom_normal">Normal</string>
     <string name="pref_zoom_smaller">Kleiner</string>
     <string name="choose_layout">Ansicht wählen</string>
-    <string name="choose_layout_content">Wählen Sie aus, ob Sie die Mobile- oder Dektopansicht angezeigt bekommen wollen</string>
+    <string name="choose_layout_content">Wähle die Mobil- oder Desktopansicht für alle Nachrichtenquellen. Der Systemstandard entspricht der bisherigen Darstellung.</string>
+    <string name="layout_system">Systemstandard</string>
+    <string name="layout_mobile">Mobilansicht</string>
+    <string name="layout_desktop">Desktopansicht</string>
     <string name="choose_share_app">Teile die App mit…</string>
     <string name="choose_share_article">Teile den Artikel mit…</string>
     <string name="sendMail">GitHub-Probleme öffnen</string>
@@ -43,7 +47,7 @@
     <string name="welcome_text2">Haben Sie Kritik oder Verbesserungsvorschläge für TechReader? Dann nutzen Sie bitte den GitHub-Issue-Tracker.</string>
     <string name="welcome_text3">Basiert auf der Golem.de Android App von Sönke Huster (eknoes)</string>
     <string name="write_a_mail">GitHub-Probleme</string>
-    <string name="mobileViewTippText">Golem.de zeigt für Tablets in dieser Größe das Desktop Layout an. Wenn Sie eine kompaktere Artikelansicht nutzen möchten, können Sie das \"Mobile Layout\" auswählen.</string>
+    <string name="mobileViewTippText">Wähle in den Einstellungen global die Mobil- oder Desktopansicht für alle Nachrichtenquellen.</string>
     <string name="action_open_comments">Forum im Browser öffnen</string>
     <string name="teaser_img_desc">Teaserbild des Artikels</string>
     <string name="error_database">Unerwarteter Fehler beim Öffnen der Datenbank</string>

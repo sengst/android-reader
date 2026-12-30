@@ -32,13 +32,8 @@ public class WelcomeFragment extends Fragment {
                     Uri.parse("https://github.com/sengst/android-reader/issues"))));
         }
         if (layoutButton != null) {
-            layoutButton.setOnClickListener(v -> {
-                Intent intent = new Intent(requireContext(), ArticleView.class);
-                intent.setData(Uri.parse("https://www.golem.de/sonstiges/ansicht/"));
-                intent.putExtra(ArticleFragment.FORCE_WEBVIEW, true);
-                intent.putExtra(ArticleFragment.NO_ARTICLE, true);
-                startActivity(intent);
-            });
+            layoutButton.setOnClickListener(v ->
+                    startActivity(new Intent(requireContext(), SettingsActivity.class)));
         }
     }
 

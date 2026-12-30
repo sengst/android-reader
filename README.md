@@ -15,6 +15,7 @@ TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. 
 - Quellenspezifische Aufbereitung der Artikel, Kategorien und Vorschaubilder
 - Offline-Artikel für [Golem.de-Pur-Abonnenten](https://account.golem.de/faq)
 - Geteilte Ansicht für Tablets
+- Globale Mobil-/Desktopansicht für alle Nachrichtenquellen; der Systemstandard erhält das bisherige Verhalten
 - Dunkelmodus
 - Einstellbarer Aktualisierungszeitraum, Artikelumfang und Sync nur über WLAN
 - Quellenbezogene Werbefilter für Kategorien, Titelmarker und gewerbliche Linkpfade

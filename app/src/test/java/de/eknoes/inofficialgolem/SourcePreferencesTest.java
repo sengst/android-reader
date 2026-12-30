@@ -59,6 +59,12 @@ public class SourcePreferencesTest {
         }
     }
 
+    @Test
+    public void basicThinkingUsesTheCurrentImprintPage() {
+        assertEquals("https://www.basicthinking.de/blog/imprint/",
+                NewsSource.BASICTHINKING.getImprintUrl());
+    }
+
     private static List<String> ids(Set<String> selected) {
         return SourcePreferences.selectSources(selected).stream()
                 .map(NewsSource::getId)

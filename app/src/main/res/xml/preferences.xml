@@ -92,12 +92,14 @@
     <PreferenceCategory
             app:key="accessibility_category"
         app:title="@string/pref_access">
-        <Preference
-                app:key="choose_layout"
+        <ListPreference
+                app:key="article_layout"
                 app:title="@string/choose_layout"
                 app:summary="@string/choose_layout_content"
-                android:icon="@drawable/ic_view">
-        </Preference>
+                app:entries="@array/layout_entries"
+                app:entryValues="@array/layout_values"
+                app:defaultValue="system"
+                android:icon="@drawable/ic_view" />
 
     </PreferenceCategory>
     <PreferenceCategory
