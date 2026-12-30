@@ -42,17 +42,17 @@ public final class AdFilter {
     }
 
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser) {
-        return isAd(source, title, subheading, teaser, false, false, null);
+        return isAd(source, title, subheading, teaser, false, false, false, null);
     }
 
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
                                boolean showHeisePlus) {
-        return isAd(source, title, subheading, teaser, showHeisePlus, false, null);
+        return isAd(source, title, subheading, teaser, showHeisePlus, false, false, null);
     }
 
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
                                boolean showHeisePlus, boolean showT3nPlus) {
-        return isAd(source, title, subheading, teaser, showHeisePlus, showT3nPlus, null);
+        return isAd(source, title, subheading, teaser, showHeisePlus, showT3nPlus, false, null);
     }
 
     /**
@@ -61,6 +61,13 @@ public final class AdFilter {
      */
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
                                boolean showHeisePlus, boolean showT3nPlus, String articleUrl) {
+        return isAd(source, title, subheading, teaser, showHeisePlus, showT3nPlus, false, articleUrl);
+    }
+
+    /** Prüft zusätzlich den separat schaltbaren Golem-(G+)-Filter. */
+    public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
+                               boolean showHeisePlus, boolean showT3nPlus, boolean showGolemPlus,
+                               String articleUrl) {
         switch (source) {
             case HEISE:
                 return (!showHeisePlus && (isHeisePlus(title) || isHeisePlus(subheading)))
@@ -83,6 +90,8 @@ public final class AdFilter {
             case BASICTHINKING:
                 return hasExplicitAdCategory(subheading) || hasAdTitleMarker(title);
             case GOLEM:
+                return (!showGolemPlus && isGolemPlus(title))
+                        || containsAdKeyword(title) || containsAdKeyword(subheading);
             default:
                 return containsAdKeyword(title) || containsAdKeyword(subheading);
         }
@@ -159,6 +168,14 @@ public final class AdFilter {
             return true;
         }
         return url.contains("/special/") && title != null && DEAL_TITLE_PATTERN.matcher(title).find();
+    }
+
+    private static boolean isGolemPlus(String title) {
+        if (title == null) {
+            return false;
+        }
+        String value = title.trim().toLowerCase(Locale.ROOT);
+        return value.startsWith("(g+)") || value.startsWith("[g+]") || value.startsWith("g+");
     }
 
     private static boolean isHeisePlus(String title) {

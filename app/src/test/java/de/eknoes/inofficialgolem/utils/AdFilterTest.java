@@ -8,6 +8,21 @@ import org.junit.Test;
 
 public class AdFilterTest {
     @Test
+    public void golemPlusIsHiddenByDefaultAndCanBeShown() {
+        String title = "(g+) Security: Wie KI das Kräfteverhältnis verändert";
+        String url = "https://www.golem.de/news/security.html";
+        assertTrue(AdFilter.isAd(NewsSource.GOLEM, title, null, null));
+        assertTrue(AdFilter.isAd(NewsSource.GOLEM, title, null, null,
+                false, false, false, url));
+        assertFalse(AdFilter.isAd(NewsSource.GOLEM, title.toUpperCase(), null, null,
+                false, false, true, url));
+        assertTrue(AdFilter.isAd(NewsSource.GOLEM, "(g+) Werbung: Sonderveröffentlichung", null, null,
+                false, false, true, url));
+        assertFalse(AdFilter.isAd(NewsSource.GOLEM, "Security: Der G+-Marker im Text", null, null,
+                false, false, false, url));
+    }
+
+    @Test
     public void heisePlusIsHiddenByDefault() {
         assertTrue(AdFilter.isAd(NewsSource.HEISE, "heise+ | Exklusivbericht", null, null));
         assertTrue(AdFilter.isAd(NewsSource.HEISE, "heise+ | Exklusivbericht", null, null, false));

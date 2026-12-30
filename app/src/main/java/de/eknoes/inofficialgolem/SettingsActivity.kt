@@ -45,7 +45,7 @@ class SettingsActivity : AppCompatActivity() {
                 SourcePreferences.resetRefreshTimes(requireContext())
                 true
             }
-            listOf("show_heise_plus", "show_t3n_plus").forEach { key ->
+            listOf("show_golem_plus", "show_heise_plus", "show_t3n_plus").forEach { key ->
                 findPreference<Preference>(key)?.setOnPreferenceChangeListener { _, _ ->
                     SourcePreferences.resetRefreshTimes(requireContext())
                     true

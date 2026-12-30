@@ -167,6 +167,8 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
                 && PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("show_heise_plus", false);
         boolean showT3nPlus = ctx != null
                 && PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("show_t3n_plus", false);
+        boolean showGolemPlus = ctx != null
+                && PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("show_golem_plus", false);
         for (GolemItem item : articles) {
             if (isCancelled() || db == null) {
                 return;
@@ -181,7 +183,7 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
             // Skip advertisements and paid articles (source specific rules) so they never enter the local database
             if (hideAds && AdFilter.isAd(itemSource, item.getProp(GolemItem.ItemProperties.TITLE),
                     item.getProp(GolemItem.ItemProperties.CATEGORIES),
-                    item.getProp(GolemItem.ItemProperties.TEASER), showHeisePlus, showT3nPlus, item.getUrl())) {
+                    item.getProp(GolemItem.ItemProperties.TEASER), showHeisePlus, showT3nPlus, showGolemPlus, item.getUrl())) {
                 Log.d(TAG, "writeArticles: Skipping ad article: " + item.getProp(GolemItem.ItemProperties.TITLE));
                 continue;
             }

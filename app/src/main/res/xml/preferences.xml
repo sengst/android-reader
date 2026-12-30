@@ -15,6 +15,36 @@
             android:icon="@drawable/ic_view" />
 </PreferenceCategory>
 <PreferenceCategory
+        app:key="source_filters_category"
+        app:title="@string/pref_source_filters_title">
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:key="hide_ads"
+        app:summary="@string/pref_hide_ads_sum"
+        app:title="@string/pref_hide_ads" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:dependency="hide_ads"
+        app:key="show_golem_plus"
+        app:summary="@string/pref_show_golem_plus_sum"
+        app:title="@string/pref_show_golem_plus" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:dependency="hide_ads"
+        app:key="show_heise_plus"
+        app:summary="@string/pref_show_heise_plus_sum"
+        app:title="@string/pref_show_heise_plus" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:dependency="hide_ads"
+        app:key="show_t3n_plus"
+        app:summary="@string/pref_show_t3n_plus_sum"
+        app:title="@string/pref_show_t3n_plus" />
+</PreferenceCategory>
+<PreferenceCategory
         app:key="design_category"
         app:title="@string/pref_design_title">
         <ListPreference
@@ -58,25 +88,6 @@
         app:summary="@string/if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available"
         app:title="@string/synchronize_only_if_wi_fi_is_available" />
 
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="true"
-        app:key="hide_ads"
-        app:summary="@string/pref_hide_ads_sum"
-        app:title="@string/pref_hide_ads" />
-
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:dependency="hide_ads"
-        app:key="show_heise_plus"
-        app:summary="@string/pref_show_heise_plus_sum"
-        app:title="@string/pref_show_heise_plus" />
-
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:dependency="hide_ads"
-        app:key="show_t3n_plus"
-        app:summary="@string/pref_show_t3n_plus_sum"
-        app:title="@string/pref_show_t3n_plus" />
 </PreferenceCategory>
     <PreferenceCategory
             app:key="accessibility_category"

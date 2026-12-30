@@ -18,7 +18,7 @@ TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. 
 - Dunkelmodus
 - Einstellbarer Aktualisierungszeitraum, Artikelumfang und Sync nur über WLAN
 - Quellenbezogene Werbefilter für Kategorien, Titelmarker und gewerbliche Linkpfade
-- Separate Schalter **„heise+ Artikel einblenden“** und **„t3n-Plus-Artikel einblenden“**, standardmäßig aus
+- Eigener Bereich **„Quelleneinstellungen“** mit Werbefilter sowie Schaltern für **Golem (G+)**, **heise+** und **t3n+**; alle Plus-Artikel sind standardmäßig ausgeblendet
 - Korrekte UTF-8-Darstellung bei Notebookcheck und Teaserbilder für PlanetFOSS
 - Optimierte Bilddarstellung bei heise; Video-Teaser und deren Klickflächen werden ausgeblendet
 

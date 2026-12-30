@@ -298,6 +298,7 @@ public class ArticleListFragment extends Fragment {
             boolean hideAds = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("hide_ads", true);
             boolean showHeisePlus = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("show_heise_plus", false);
             boolean showT3nPlus = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("show_t3n_plus", false);
+            boolean showGolemPlus = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("show_golem_plus", false);
 
             // Nur Artikel der eigenen News-Quelle laden
             String selection = FeedReaderContract.Article.COLUMN_NAME_SOURCE + " = ?";
@@ -330,7 +331,7 @@ public class ArticleListFragment extends Fragment {
 
                     // Werbung und Bezahlartikel nach den Regeln der eigenen Quelle ausblenden
                     if (hideAds && AdFilter.isAd(source, a.getTitle(), a.getSubheadline(), a.getTeaser(),
-                            showHeisePlus, showT3nPlus, a.getUrl())) {
+                            showHeisePlus, showT3nPlus, showGolemPlus, a.getUrl())) {
                         continue;
                     }
                     articles.add(a);
