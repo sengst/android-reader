@@ -23,6 +23,20 @@ public class AdFilterTest {
     }
 
     @Test
+    public void golemKarriereweltIsFilteredIndependentlyOfAdPreference() {
+        assertTrue(AdFilter.isGolemKarrierewelt(NewsSource.GOLEM,
+                "Neues aus der Golem Karrierewelt", null, null, null));
+        assertTrue(AdFilter.isGolemKarrierewelt(NewsSource.GOLEM, null, null,
+                "<a href=\"https://www.golem.de/specials/golemakademie/\">Karrierewelt</a>", null));
+        assertTrue(AdFilter.isGolemKarrierewelt(NewsSource.GOLEM, null, null, null,
+                "https://karrierewelt.golem.de/collections/neuheiten"));
+        assertFalse(AdFilter.isGolemKarrierewelt(NewsSource.GOLEM,
+                "Normaler Artikel", null, null, "https://www.golem.de/news/artikel.html"));
+        assertFalse(AdFilter.isGolemKarrierewelt(NewsSource.HEISE,
+                "Neues aus der Golem Karrierewelt", null, null, null));
+    }
+
+    @Test
     public void heisePlusIsHiddenByDefault() {
         assertTrue(AdFilter.isAd(NewsSource.HEISE, "heise+ | Exklusivbericht", null, null));
         assertTrue(AdFilter.isAd(NewsSource.HEISE, "heise+ | Exklusivbericht", null, null, false));

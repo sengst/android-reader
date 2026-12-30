@@ -49,3 +49,7 @@ Die folgenden Bibliotheken werden nur für lokale Tests verwendet und sind **nic
 Android Gradle Plugin 8.2.0, Kotlin Gradle Plugin 1.9.10, Gradle 8.2, JDK 17 und das Android SDK werden zum Erzeugen des Builds verwendet. Sie werden nicht als Anwendungsbibliotheken in die APK übernommen.
 
 Der **Gradle Wrapper 8.2** ist als `gradle/wrapper/gradle-wrapper.jar` im Quelltext-Repository enthalten, aber nicht in der APK. Er steht unter Apache-2.0; Copyright-Hinweise der Gradle-Autoren stehen im [Gradle-Quelltext](https://github.com/gradle/gradle/tree/v8.2.0). Es gilt der oben verlinkte vollständige Apache-Lizenztext.
+
+## Quellenlogos und Marken
+
+Die lokal gebündelten Quellenlogos sind Marken der jeweiligen Nachrichtenanbieter und keine eigene Open-Source-Lizenz von TechReader. Ihre Originalquellen, die Größenänderung und die farbliche Anpassung des Golem-Logos sind in [SOURCE_LOGOS.md](SOURCE_LOGOS.md) dokumentiert. Die Verwendung dient ausschließlich der Kennzeichnung der ausgewählten Quellen; Marken- und sonstige Rechte bleiben bei den jeweiligen Inhabern.

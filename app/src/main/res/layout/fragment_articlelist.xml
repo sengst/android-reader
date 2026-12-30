@@ -10,10 +10,45 @@
     tools:context=".MainActivity"
     tools:showIn="@layout/content_main">
 
+    <LinearLayout
+        android:id="@+id/sourceHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/appBarBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/sourceLogo"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/source_logo_background"
+            android:contentDescription="@string/source_logo_desc"
+            android:padding="5dp"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/source_planetfoss_logo" />
+
+        <TextView
+            android:id="@+id/sourceHeaderTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:textAppearance="@style/AppTheme.Title"
+            android:textColor="#FFFFFF"
+            tools:text="PlanetFOSS" />
+    </LinearLayout>
+
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <ListView
             android:id="@+id/articleList"

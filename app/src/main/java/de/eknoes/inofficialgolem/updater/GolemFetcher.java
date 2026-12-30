@@ -180,6 +180,14 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
 
             NewsSource itemSource = NewsSource.fromId(item.getProp(GolemItem.ItemProperties.SOURCE));
 
+            if (AdFilter.isGolemKarrierewelt(itemSource, item.getProp(GolemItem.ItemProperties.TITLE),
+                    item.getProp(GolemItem.ItemProperties.CATEGORIES),
+                    item.getProp(GolemItem.ItemProperties.TEASER), item.getUrl())) {
+                Log.d(TAG, "writeArticles: Skipping Golem Karrierewelt: "
+                        + item.getProp(GolemItem.ItemProperties.TITLE));
+                continue;
+            }
+
             // Skip advertisements and paid articles (source specific rules) so they never enter the local database
             if (hideAds && AdFilter.isAd(itemSource, item.getProp(GolemItem.ItemProperties.TITLE),
                     item.getProp(GolemItem.ItemProperties.CATEGORIES),

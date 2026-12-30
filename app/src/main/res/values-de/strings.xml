@@ -18,7 +18,6 @@
     <string name="privacy_title">Datenschutzerklärung</string>
     <string name="refresh_error_undefined">Fehler bei der Aktualisierung der Artikel</string>
     <string name="refresh_success">Artikel wurden erfolgreich aktualisiert</string>
-    <string name="shareAppText">TechReader – Ihr Reader für Tech-Nachrichten: %s</string>
     <string name="err_no_network">Entschuldigung, aber dieser Artikel ist nicht offline verfügbar.</string>
     <string name="err_local_page">Die lokale Seite konnte nicht geladen werden.</string>
     <string name="refresh_error_connection">Kann nicht aktualisieren, keine Internetverbindung</string>
@@ -38,7 +37,6 @@
     <string name="layout_system">Systemstandard</string>
     <string name="layout_mobile">Mobilansicht</string>
     <string name="layout_desktop">Desktopansicht</string>
-    <string name="choose_share_app">Teile die App mit…</string>
     <string name="choose_share_article">Teile den Artikel mit…</string>
     <string name="sendMail">GitHub-Probleme öffnen</string>
     <string name="take_me_to_store">Bring mich zum Play Store</string>
@@ -83,4 +81,15 @@
     <string name="source_selection_empty">Wähle mindestens eine Nachrichtenquelle aus.</string>
     <string name="pref_show_t3n_plus">t3n-Plus-Artikel einblenden</string>
     <string name="pref_show_t3n_plus_sum">Zeigt auch t3n-Pro-/Plus-Artikel. Andere Werbefilter bleiben aktiv.</string>
+    <string name="pref_feed_appearance_title">Feeddarstellung</string>
+    <string name="pref_accent_colors_title">Quellen-Akzentfarben verwenden</string>
+    <string name="pref_accent_colors_sum">Verwendet dunkle Hintergrundfarben nach den Markenfarben der jeweiligen Homepage.</string>
+    <string name="pref_source_logos_title">Quellenlogos anzeigen</string>
+    <string name="pref_source_logos_sum">Zeigt das Logo des Dienstes am Anfang jeder Feedübersicht.</string>
+    <string name="source_logo_desc">Logo von %1$s</string>
+    <string name="source_order_title">Reihenfolge der Feeds</string>
+    <string name="source_order_sum">Lege die Reihenfolge der Quellen-Tabs mit den Auf- und Ab-Schaltflächen fest.</string>
+    <string name="source_order_hint">Änderungen werden sofort gespeichert.</string>
+    <string name="move_source_up">%1$s nach oben verschieben</string>
+    <string name="move_source_down">%1$s nach unten verschieben</string>
 </resources>

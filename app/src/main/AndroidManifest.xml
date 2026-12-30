@@ -68,6 +68,11 @@
                 android:parentActivityName=".SettingsActivity"
                 android:exported="false" />
         <activity
+                android:name=".SourceOrderActivity"
+                android:label="@string/source_order_title"
+                android:parentActivityName=".SettingsActivity"
+                android:exported="false" />
+        <activity
                 android:name=".MainActivity"
                 android:logo="@drawable/techreader_logo"
                 android:exported="true">

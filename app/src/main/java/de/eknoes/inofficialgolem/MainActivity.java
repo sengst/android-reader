@@ -3,7 +3,6 @@ package de.eknoes.inofficialgolem;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 
@@ -18,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
-    private static final String TAG = "MainActivity";
     private static final String CURRENT_ARTICLE = "currentArticle";
     private static final String CURRENT_FORCE_WEBVIEW = "currentForceWebview";
     private static final String CURRENT_TAB = "currentTabId";
@@ -194,14 +192,6 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
                 listFragment.refresh(true);
             }
             return true;
-        } else if (id == R.id.action_share) {
-            Uri storeUri = Uri.parse("https://play.google.com/store/apps/details?id=" + getPackageName());
-            Intent shareIntent = new Intent();
-            shareIntent.setAction(Intent.ACTION_SEND);
-            shareIntent.putExtra(Intent.EXTRA_TEXT, String.format(getString(R.string.shareAppText), storeUri));
-            shareIntent.setType("text/plain");
-            startActivity(Intent.createChooser(shareIntent, getString(R.string.choose_share_app)));
-            Log.d(TAG, "onOptionsItemSelected: Share App");
         } else if (id == R.id.action_settings) {
             startActivity(new Intent(this, SettingsActivity.class));
         }

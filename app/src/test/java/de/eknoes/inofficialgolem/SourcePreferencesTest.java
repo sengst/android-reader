@@ -60,13 +60,51 @@ public class SourcePreferencesTest {
     }
 
     @Test
+    public void everySourceHasAppearanceResources() {
+        for (NewsSource source : NewsSource.values()) {
+            assertTrue(source.getTitle() + " accent", source.getAccentColorResId() != 0);
+            assertTrue(source.getTitle() + " logo", source.getLogoResId() != 0);
+        }
+    }
+
+    @Test
     public void basicThinkingUsesTheCurrentImprintPage() {
         assertEquals("https://www.basicthinking.de/blog/imprint/",
                 NewsSource.BASICTHINKING.getImprintUrl());
     }
 
+    @Test
+    public void customSourceOrderIsAppliedAndNewSourcesAppend() {
+        Set<String> selected = new HashSet<>(Arrays.asList("golem", "heise", "planetfoss", "t3n"));
+        assertEquals(Arrays.asList("planetfoss", "golem", "t3n", "heise"),
+                ids(selected, "planetfoss,golem,t3n,heise"));
+        assertEquals(Arrays.asList("planetfoss", "golem", "heise", "t3n"),
+                ids(selected, "planetfoss,golem"));
+    }
+
+    @Test
+    public void invalidAndDuplicateOrderIdsAreIgnored() {
+        Set<String> selected = new HashSet<>(Arrays.asList("golem", "heise", "planetfoss"));
+        assertEquals(Arrays.asList("heise", "golem", "planetfoss"),
+                ids(selected, "unknown,heise,heise,golem"));
+    }
+
+    @Test
+    public void serializedSourceOrderRoundtrip() {
+        List<NewsSource> sources = Arrays.asList(
+                NewsSource.PLANETFOSS, NewsSource.GOLEM, NewsSource.HEISE);
+        String order = SourcePreferences.serializeSourceOrder(sources);
+        assertEquals("planetfoss,golem,heise", order);
+        Set<String> selected = new HashSet<>(Arrays.asList("golem", "heise", "planetfoss"));
+        assertEquals(Arrays.asList("planetfoss", "golem", "heise"), ids(selected, order));
+    }
+
     private static List<String> ids(Set<String> selected) {
-        return SourcePreferences.selectSources(selected).stream()
+        return ids(selected, null);
+    }
+
+    private static List<String> ids(Set<String> selected, String order) {
+        return SourcePreferences.selectSources(selected, order).stream()
                 .map(NewsSource::getId)
                 .collect(Collectors.toList());
     }

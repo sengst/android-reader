@@ -17,4 +17,15 @@
     <color name="appBarContent">#F0DFD8</color>
     <color name="tabText">#D8C2B8</color>
     <color name="tabSelectedText">#FFFFFF</color>
+    <color name="source_logo_background">#FFF8F5</color>
+    <color name="source_golem_accent">#5C1F0B</color>
+    <color name="source_heise_accent">#14315B</color>
+    <color name="source_notebookcheck_accent">#8A091A</color>
+    <color name="source_planetfoss_accent">#2A1765</color>
+    <color name="source_futurezone_accent">#042D3A</color>
+    <color name="source_computerbase_accent">#18355F</color>
+    <color name="source_t3n_accent">#4A1114</color>
+    <color name="source_winfuture_accent">#10243E</color>
+    <color name="source_netzwelt_accent">#11367E</color>
+    <color name="source_basicthinking_accent">#0A2138</color>
 </resources>

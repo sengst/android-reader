@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.DataSetObserver;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -19,11 +20,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -57,6 +60,9 @@ public class ArticleListFragment extends Fragment {
     private ArticleAdapter listAdapter;
     private SwipeRefreshLayout mSwipeLayout;
     private ListView listView;
+    private View sourceHeader;
+    private ImageView sourceLogo;
+    private TextView sourceHeaderTitle;
     private int firstVisiblePosition;
     private int firstVisibleTop;
     private String firstVisibleArticleUrl;
@@ -115,6 +121,9 @@ public class ArticleListFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         mSwipeLayout = view.findViewById(R.id.swipeRefresh);
         listView = view.findViewById(R.id.articleList);
+        sourceHeader = view.findViewById(R.id.sourceHeader);
+        sourceLogo = view.findViewById(R.id.sourceLogo);
+        sourceHeaderTitle = view.findViewById(R.id.sourceHeaderTitle);
 
         Log.d(TAG, "onStart: Creating Article List Adapter");
         listAdapter = new ArticleAdapter();
@@ -139,6 +148,37 @@ public class ArticleListFragment extends Fragment {
                 refresh(true);
             }
         });
+        applySourceAppearance(view);
+    }
+
+    private void applySourceAppearance(View root) {
+        Context context = getContext();
+        if (root == null || context == null) {
+            return;
+        }
+        boolean accentEnabled = SourcePreferences.isAccentEnabled(context);
+        boolean showLogo = SourcePreferences.showSourceLogos(context);
+        int accentColorRes = source.getAccentColorResId();
+        int backgroundColor = ContextCompat.getColor(context,
+                accentEnabled && accentColorRes != 0 ? accentColorRes : R.color.colorSurface);
+        root.setBackgroundColor(backgroundColor);
+        if (mSwipeLayout != null) {
+            mSwipeLayout.setBackgroundColor(backgroundColor);
+        }
+        if (listView != null) {
+            listView.setBackgroundColor(backgroundColor);
+        }
+        if (sourceHeader != null) {
+            sourceHeader.setVisibility(showLogo ? View.VISIBLE : View.GONE);
+            if (showLogo) {
+                int headerColorRes = accentEnabled && accentColorRes != 0
+                        ? accentColorRes : R.color.appBarBackground;
+                sourceHeader.setBackgroundColor(ContextCompat.getColor(context, headerColorRes));
+                sourceLogo.setImageResource(source.getLogoResId());
+                sourceLogo.setContentDescription(getString(R.string.source_logo_desc, source.getTitle()));
+                sourceHeaderTitle.setText(source.getTitle());
+            }
+        }
     }
 
     private void captureListPosition() {
@@ -190,12 +230,16 @@ public class ArticleListFragment extends Fragment {
     public void onDestroyView() {
         captureListPosition();
         listView = null;
+        sourceHeader = null;
+        sourceLogo = null;
+        sourceHeaderTitle = null;
         super.onDestroyView();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        applySourceAppearance(getView());
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
         }
@@ -329,6 +373,11 @@ public class ArticleListFragment extends Fragment {
                     a.setOffline(cursor.getInt(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_OFFLINE)) == 1);
                     a.setFulltext(cursor.getString(cursor.getColumnIndexOrThrow(FeedReaderContract.Article.COLUMN_NAME_FULLTEXT)));
 
+                    if (AdFilter.isGolemKarrierewelt(source, a.getTitle(), a.getSubheadline(),
+                            a.getTeaser(), a.getUrl())) {
+                        continue;
+                    }
+
                     // Werbung und Bezahlartikel nach den Regeln der eigenen Quelle ausblenden
                     if (hideAds && AdFilter.isAd(source, a.getTitle(), a.getSubheadline(), a.getTeaser(),
                             showHeisePlus, showT3nPlus, showGolemPlus, a.getUrl())) {
@@ -386,6 +435,7 @@ public class ArticleListFragment extends Fragment {
             holder.info.setText(infoText);
             bindOptionalText(holder.subheading, art.getSubheadline());
             bindOptionalText(holder.teaser, art.getTeaser());
+            bindTextColors(holder, design);
 
             boolean hasImage = art.getImgUrl() != null && !art.getImgUrl().trim().isEmpty();
             holder.image.setVisibility(hasImage ? View.VISIBLE : View.GONE);
@@ -397,6 +447,19 @@ public class ArticleListFragment extends Fragment {
             boolean present = value != null && !value.trim().isEmpty();
             view.setVisibility(present ? View.VISIBLE : View.GONE);
             view.setText(present ? value : null);
+        }
+
+        private void bindTextColors(ViewHolder holder, String design) {
+            int titleColor = ContextCompat.getColor(context, R.color.colorOnSurface);
+            int captionColor = ContextCompat.getColor(context, R.color.colorOnSurfaceVariant);
+            if ("classic".equals(design) && SourcePreferences.isAccentEnabled(context)) {
+                titleColor = Color.WHITE;
+                captionColor = Color.rgb(230, 230, 230);
+            }
+            holder.title.setTextColor(titleColor);
+            holder.teaser.setTextColor(titleColor);
+            holder.subheading.setTextColor(captionColor);
+            holder.info.setTextColor(captionColor);
         }
 
         private class ViewHolder {

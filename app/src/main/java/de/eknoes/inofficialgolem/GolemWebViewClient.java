@@ -109,6 +109,51 @@ class GolemWebViewClient extends WebViewClient {
             })();
             """;
 
+    private static final String GOLEM_ARTICLE_SCRIPT = """
+            (function() {
+                function text(element) {
+                    return element && element.textContent ?
+                            element.textContent.replace(/\\s+/g, ' ').trim().toLowerCase() : '';
+                }
+
+                function hide(element) {
+                    if (!element) { return; }
+                    element.style.setProperty('display', 'none', 'important');
+                    element.setAttribute('aria-hidden', 'true');
+                    element.tabIndex = -1;
+                    var controls = element.querySelectorAll('a, button');
+                    for (var i = 0; i < controls.length; i++) { controls[i].tabIndex = -1; }
+                }
+
+                var headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+                for (var i = 0; i < headings.length; i++) {
+                    if (text(headings[i]).indexOf('neues aus der golem karrierewelt') === -1) { continue; }
+                    var block = headings[i];
+                    var depth = 0;
+                    while (block.parentElement && block.parentElement !== document.body && depth < 4) {
+                        var parent = block.parentElement;
+                        var tag = parent.tagName ? parent.tagName.toLowerCase() : '';
+                        if (tag === 'article' || tag === 'main') { break; }
+                        var classes = ' ' + String(parent.className || '').toLowerCase() + ' ';
+                        if (tag === 'section' || tag === 'aside' ||
+                                classes.indexOf(' karriere') !== -1 ||
+                                classes.indexOf(' box') !== -1 ||
+                                classes.indexOf(' teaser') !== -1) {
+                            block = parent;
+                            break;
+                        }
+                        if (parent.children.length <= 6 && text(parent).length < 3000) {
+                            block = parent;
+                            depth++;
+                        } else {
+                            break;
+                        }
+                    }
+                    hide(block);
+                }
+            })();
+            """;
+
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, String url) {
         String host = Uri.parse(url).getHost();
@@ -170,6 +215,19 @@ class GolemWebViewClient extends WebViewClient {
             view.setOnTouchListener(null);
         }
         applyHeiseArticleEnhancements(view, url);
+        applyGolemArticleEnhancements(view, url);
+    }
+
+    private static void applyGolemArticleEnhancements(WebView view, String url) {
+        Uri uri = Uri.parse(url);
+        String host = uri.getHost();
+        if (!"www.golem.de".equals(host) && !"golem.de".equals(host)) {
+            return;
+        }
+        String path = uri.getPath();
+        if (path != null && path.startsWith("/news/")) {
+            view.evaluateJavascript(GOLEM_ARTICLE_SCRIPT, null);
+        }
     }
 
     private static void applyHeiseArticleEnhancements(WebView view, String url) {

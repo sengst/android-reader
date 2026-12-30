@@ -11,7 +11,10 @@ TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. 
 - Material-3-Design mit Light-/Dark-Farben, MaterialToolbar, Tabs und Artikel-Cards; optional klassische Liste ohne Cards
 - Eigene Impressumsübersicht mit Links für alle zehn Nachrichtenquellen
 - Horizontal scrollbare, in den Einstellungen auswählbare Tabs für alle zehn Nachrichtenquellen
+- Festlegbare Reihenfolge der Quellen-Tabs über eine eigene Auf-/Ab-Übersicht
+- Optionale quellenbezogene Akzentfarben und lokal gebündelte Logos in der Feedübersicht
 - Standardmäßig aktiv sind Golem.de, heise online, Notebookcheck und PlanetFOSS; die sechs neuen Quellen sind optional
+- Golem-Karrierewelt-Werbeblöcke werden in Feed und Artikelansicht ausgeblendet
 - Quellenspezifische Aufbereitung der Artikel, Kategorien und Vorschaubilder
 - Offline-Artikel für [Golem.de-Pur-Abonnenten](https://account.golem.de/faq)
 - Geteilte Ansicht für Tablets

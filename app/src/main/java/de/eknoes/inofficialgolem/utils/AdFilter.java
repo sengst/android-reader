@@ -97,6 +97,26 @@ public final class AdFilter {
         }
     }
 
+    /** Blendet Golem-Karrierewelt-Werbeblöcke unabhängig vom allgemeinen Werbefilter aus. */
+    public static boolean isGolemKarrierewelt(NewsSource source, String title, String subheading,
+                                              String teaser, String articleUrl) {
+        if (source != NewsSource.GOLEM) {
+            return false;
+        }
+        return containsKarrierewelt(title) || containsKarrierewelt(subheading)
+                || containsKarrierewelt(teaser) || containsKarrierewelt(articleUrl);
+    }
+
+    private static boolean containsKarrierewelt(String field) {
+        if (field == null) {
+            return false;
+        }
+        String value = field.toLowerCase(Locale.ROOT);
+        return value.contains("neues aus der golem karrierewelt")
+                || value.contains("karrierewelt.golem.de")
+                || value.contains("/specials/golemakademie");
+    }
+
     /** Vermeidet die erst ab Android API 26 verfügbare Join-Methode. */
     private static String joinKeywords(String[] keywords) {
         StringBuilder result = new StringBuilder();

@@ -65,6 +65,60 @@ public enum NewsSource {
         return imprintUrl;
     }
 
+    public int getAccentColorResId() {
+        switch (this) {
+            case GOLEM:
+                return R.color.source_golem_accent;
+            case HEISE:
+                return R.color.source_heise_accent;
+            case NOTEBOOKCHECK:
+                return R.color.source_notebookcheck_accent;
+            case PLANETFOSS:
+                return R.color.source_planetfoss_accent;
+            case FUTUREZONE:
+                return R.color.source_futurezone_accent;
+            case COMPUTERBASE:
+                return R.color.source_computerbase_accent;
+            case T3N:
+                return R.color.source_t3n_accent;
+            case WINFUTURE:
+                return R.color.source_winfuture_accent;
+            case NETZWELT:
+                return R.color.source_netzwelt_accent;
+            case BASICTHINKING:
+                return R.color.source_basicthinking_accent;
+            default:
+                return 0;
+        }
+    }
+
+    public int getLogoResId() {
+        switch (this) {
+            case GOLEM:
+                return R.drawable.source_golem_logo;
+            case HEISE:
+                return R.drawable.source_heise_logo;
+            case NOTEBOOKCHECK:
+                return R.drawable.source_notebookcheck_logo;
+            case PLANETFOSS:
+                return R.drawable.source_planetfoss_logo;
+            case FUTUREZONE:
+                return R.drawable.source_futurezone_logo;
+            case COMPUTERBASE:
+                return R.drawable.source_computerbase_logo;
+            case T3N:
+                return R.drawable.source_t3n_logo;
+            case WINFUTURE:
+                return R.drawable.source_winfuture_logo;
+            case NETZWELT:
+                return R.drawable.source_netzwelt_logo;
+            case BASICTHINKING:
+                return R.drawable.source_basicthinking_logo;
+            default:
+                return 0;
+        }
+    }
+
     public boolean handlesHost(String host) {
         return host != null && webHosts.contains(host.toLowerCase(Locale.ROOT));
     }

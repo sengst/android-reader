@@ -9,7 +9,6 @@
     <string name="article_published">Published on %s</string>
     <string name="golem_title" translatable="false">TechReader</string>
     <string name="action_share">Share</string>
-    <string name="shareAppText">Try TechReader for your daily tech news: %s</string>
     <string name="title_activity_settings">Settings</string>
     <string name="error_database">Unexpected error on opening Database</string>
 
@@ -45,7 +44,6 @@
     <string name="layout_mobile">Mobile layout</string>
     <string name="layout_desktop">Desktop layout</string>
     <string name="choose_share_article">Share article with…</string>
-    <string name="choose_share_app">Share app with…</string>
     <string name="welcome_head">Thank you…</string>
     <string name="welcome_text">For using TechReader!
 
@@ -96,4 +94,15 @@
     <string name="source_selection_empty">Select at least one news source.</string>
     <string name="pref_show_t3n_plus">Show t3n Plus articles</string>
     <string name="pref_show_t3n_plus_sum">Include t3n Pro/Plus articles. Other advertising filters remain active.</string>
+    <string name="pref_feed_appearance_title">Feed appearance</string>
+    <string name="pref_accent_colors_title">Use source accent colors</string>
+    <string name="pref_accent_colors_sum">Use dark background colors derived from each source homepage.</string>
+    <string name="pref_source_logos_title">Show source logos</string>
+    <string name="pref_source_logos_sum">Show the service logo at the beginning of each feed overview.</string>
+    <string name="source_logo_desc">Logo of %1$s</string>
+    <string name="source_order_title">Feed order</string>
+    <string name="source_order_sum">Arrange the source tabs with the up and down buttons.</string>
+    <string name="source_order_hint">Changes are saved immediately.</string>
+    <string name="move_source_up">Move %1$s up</string>
+    <string name="move_source_down">Move %1$s down</string>
 </resources>

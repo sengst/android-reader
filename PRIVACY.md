@@ -10,7 +10,7 @@ Verantwortlich für diese App ist das TechReader-Projekt **sengst**. Du erreichs
 
 TechReader ruft die von dir ausgewählten Nachrichten-Feeds und Artikel bei den jeweiligen Anbietern ab. Dabei übermittelst du technisch bedingte Daten wie deine **IP-Adresse**, Zeitpunkt der Anfrage, aufgerufene Adresse sowie Browser- beziehungsweise Geräteinformationen. Die Anbieter können diese Daten in ihren Server-Logs verarbeiten. Dazu gehören auch Feed-Dienste wie **Feedburner/Google** für netzwelt.de. Die Datenverarbeitung durch die jeweiligen Nachrichtenanbieter richtet sich nach deren eigenen Datenschutzerklärungen.
 
-Die Verarbeitung durch TechReader erfolgt, um die von dir aufgerufenen Nachrichten und Funktionen bereitzustellen. TechReader überträgt Feed-Daten nicht an einen eigenen Projektserver.
+Die Verarbeitung durch TechReader erfolgt, um die von dir aufgerufenen Nachrichten und Funktionen bereitzustellen. TechReader überträgt Feed-Daten nicht an einen eigenen Projektserver. Quellenlogos und Akzentfarben sind lokal in der App gespeichert; ihre optionale Anzeige verursacht keine zusätzlichen Netzwerkabrufe.
 
 ## WebView, JavaScript und Cookies
 

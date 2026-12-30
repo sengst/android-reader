@@ -13,6 +13,11 @@
             app:entryValues="@array/source_values"
             app:defaultValue="@array/default_enabled_sources"
             android:icon="@drawable/ic_view" />
+        <Preference
+            app:key="source_order"
+            app:title="@string/source_order_title"
+            app:summary="@string/source_order_sum"
+            android:icon="@drawable/ic_view" />
 </PreferenceCategory>
 <PreferenceCategory
         app:key="source_filters_category"
@@ -55,6 +60,20 @@
             app:entryValues="@array/design_values"
             app:defaultValue="m3_cards"
             android:icon="@drawable/ic_view" />
+</PreferenceCategory>
+<PreferenceCategory
+        app:key="feed_appearance_category"
+        app:title="@string/pref_feed_appearance_title">
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:key="feed_accent_colors"
+        app:summary="@string/pref_accent_colors_sum"
+        app:title="@string/pref_accent_colors_title" />
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:key="feed_source_logos"
+        app:summary="@string/pref_source_logos_sum"
+        app:title="@string/pref_source_logos_title" />
 </PreferenceCategory>
 <PreferenceCategory
         app:key="sync_category"

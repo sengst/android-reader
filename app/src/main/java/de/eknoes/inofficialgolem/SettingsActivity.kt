@@ -124,6 +124,12 @@ class SettingsActivity : AppCompatActivity() {
                         return true
                     }
 
+                    "source_order" -> {
+                        val intent = Intent(context, SourceOrderActivity::class.java)
+                        startActivity(intent)
+                        return true
+                    }
+
                     "open_imprint" -> {
                         val intent = Intent(context, ImprintsActivity::class.java)
                         startActivity(intent)
