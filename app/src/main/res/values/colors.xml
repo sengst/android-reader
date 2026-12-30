@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#000000</color>
-    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorPrimary">#A83A12</color>
+    <color name="colorPrimaryDark">#201A17</color>
     <color name="colorAccent">#EB5E2F</color>
-    <color name="tabText">#B3FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryContainer">#FFDBCF</color>
+    <color name="colorOnPrimaryContainer">#351000</color>
+    <color name="colorSecondaryContainer">#F2DED6</color>
+    <color name="colorOnSecondaryContainer">#351000</color>
+    <color name="colorSurface">#FFF8F5</color>
+    <color name="colorOnSurface">#201A17</color>
+    <color name="colorSurfaceVariant">#F2DED6</color>
+    <color name="colorOnSurfaceVariant">#53433D</color>
+    <color name="colorOutline">#85736C</color>
+    <color name="appBarBackground">#201A17</color>
+    <color name="appBarContent">#F0DFD8</color>
+    <color name="tabText">#D8C2B8</color>
     <color name="tabSelectedText">#FFFFFF</color>
 </resources>

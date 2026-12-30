@@ -68,4 +68,9 @@
     <string name="pref_hide_ads_sum">Blendet Artikel aus, deren Header oder Titel Werbe-Keywords (Anzeige, Werbung, Sponsored, PR) enthält.</string>
     <string name="pref_show_heise_plus">heise+ Artikel einblenden</string>
     <string name="pref_show_heise_plus_sum">Zeigt auch heise+-Bezahlartikel in der Heise-Übersicht. Andere Werbefilter bleiben aktiv.</string>
+    <string name="pref_sources_title">Nachrichtenquellen</string>
+    <string name="pref_sources_sum">Wähle aus, welche Quellen als Tab angezeigt werden. Golem.de, heise online, Notebookcheck und PlanetFOSS sind standardmäßig ausgewählt.</string>
+    <string name="source_selection_empty">Wähle mindestens eine Nachrichtenquelle aus.</string>
+    <string name="pref_show_t3n_plus">t3n-Plus-Artikel einblenden</string>
+    <string name="pref_show_t3n_plus_sum">Zeigt auch t3n-Pro-/Plus-Artikel. Andere Werbefilter bleiben aktiv.</string>
 </resources>

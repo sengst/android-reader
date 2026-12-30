@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <array name="textZoomString">
         <item>@string/pref_zoom_smaller</item>
         <item>@string/pref_zoom_normal</item>
@@ -10,4 +9,36 @@
         <item>"smaller"</item>
         <item>"normal"</item>
         <item>"larger"</item>
-    </array></resources>
+    </array>
+
+    <string-array name="source_entries">
+        <item>Golem.de</item>
+        <item>heise online</item>
+        <item>Notebookcheck</item>
+        <item>PlanetFOSS</item>
+        <item>futurezone</item>
+        <item>ComputerBase</item>
+        <item>t3n</item>
+        <item>WinFuture</item>
+        <item>netzwelt</item>
+        <item>BASIC thinking</item>
+    </string-array>
+    <string-array name="source_values">
+        <item>golem</item>
+        <item>heise</item>
+        <item>notebookcheck</item>
+        <item>planetfoss</item>
+        <item>futurezone</item>
+        <item>computerbase</item>
+        <item>t3n</item>
+        <item>winfuture</item>
+        <item>netzwelt</item>
+        <item>basicthinking</item>
+    </string-array>
+    <string-array name="default_enabled_sources">
+        <item>golem</item>
+        <item>heise</item>
+        <item>notebookcheck</item>
+        <item>planetfoss</item>
+    </string-array>
+</resources>

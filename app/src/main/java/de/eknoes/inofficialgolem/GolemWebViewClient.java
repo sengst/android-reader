@@ -145,11 +145,7 @@ class GolemWebViewClient extends WebViewClient {
 
     /** Hosts deren Seiten in der WebView angezeigt werden (alle unterstuetzten News-Quellen). */
     private static boolean isNewsHost(String host) {
-        return host.equals("www.golem.de") || host.equals("golem.de")
-                || host.equals("forum.golem.de") || host.equals("account.golem.de")
-                || host.equals("www.heise.de") || host.equals("heise.de")
-                || host.equals("www.notebookcheck.com") || host.equals("notebookcheck.com")
-                || host.equals("www.planetfoss.net") || host.equals("planetfoss.net");
+        return NewsSource.isNewsHost(host);
     }
 
     @Override

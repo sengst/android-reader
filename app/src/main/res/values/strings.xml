@@ -82,4 +82,9 @@
     <string name="pref_hide_ads_sum">Hide articles whose header or title contains ad keywords (Anzeige, Werbung, Sponsored, PR).</string>
     <string name="pref_show_heise_plus">Show heise+ articles</string>
     <string name="pref_show_heise_plus_sum">Include heise+ paid articles in the Heise overview. Other ad filters remain active.</string>
+    <string name="pref_sources_title">News sources</string>
+    <string name="pref_sources_sum">Choose which sources appear as tabs. Golem.de, heise online, Notebookcheck and PlanetFOSS are selected by default.</string>
+    <string name="source_selection_empty">Select at least one news source.</string>
+    <string name="pref_show_t3n_plus">Show t3n Plus articles</string>
+    <string name="pref_show_t3n_plus_sum">Include t3n Pro/Plus articles. Other advertising filters remain active.</string>
 </resources>

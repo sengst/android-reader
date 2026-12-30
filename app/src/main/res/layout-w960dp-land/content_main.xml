@@ -1,28 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:app="http://schemas.android.com/apk/res-auto"
-              xmlns:tools="http://schemas.android.com/tools"
-              android:layout_height="wrap_content"
-              android:layout_width="match_parent"
-              android:orientation="horizontal"
-              android:baselineAligned="false"
-              app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
     <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/fragment_articlelist"
-              android:layout_width="0dp"
-              android:layout_height="match_parent"
-              tools:layout="@layout/fragment_articlelist"
-              android:layout_weight="1"/>
+        android:id="@+id/fragment_articlelist"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        tools:layout="@layout/fragment_articlelist" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="?attr/colorOutline" />
 
     <FrameLayout
-            android:id="@+id/fragment_article"
-            android:name="de.eknoes.inofficialgolem.ArticleFragment"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            tools:layout="@layout/fragment_article"
-            android:layout_weight="2">
+        android:id="@+id/fragment_article"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        tools:layout="@layout/fragment_article">
 
-        <include layout="@layout/welcome"/>
-
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/welcomeFragment"
+            android:name="de.eknoes.inofficialgolem.WelcomeFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
     </FrameLayout>
 </LinearLayout>

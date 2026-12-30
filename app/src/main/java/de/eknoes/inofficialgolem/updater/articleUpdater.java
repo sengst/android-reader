@@ -139,6 +139,13 @@ public class articleUpdater extends GolemUpdater {
                 return new NotebookcheckParser();
             case PLANETFOSS:
                 return new PlanetfossParser();
+            case FUTUREZONE:
+            case COMPUTERBASE:
+            case T3N:
+            case WINFUTURE:
+            case NETZWELT:
+            case BASICTHINKING:
+                return new GenericFeedParser(source);
             case GOLEM:
             default:
                 return useAbo ? new GolemAboParser() : new GolemRSSParser();

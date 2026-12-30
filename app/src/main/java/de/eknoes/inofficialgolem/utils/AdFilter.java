@@ -2,52 +2,65 @@ package de.eknoes.inofficialgolem.utils;
 
 import de.eknoes.inofficialgolem.NewsSource;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * Erkennt Werbe- und Bezahlartikel in den News-Feeds.
- * Die Regeln sind quellenabhaengig:
- * - Golem: Keywords als ganze Woerter in Header (Subheading) und Titel
- * - heise: zusaetzlich Plus-Artikel ("heise+ | ...") und Eigenwerbung ("heise-Angebot: ...")
- * - Notebookcheck: Keywords auch im Teaser, zusaetzlich "Ad", "Adverticle", "Advertorial", "Advertising", "Advertize" und "Sponsored"
- * - PlanetFOSS: kein Werbefilter
- * Keywords werden als ganze Woerter gematcht (case-insensitiv), damit z.B. "PR"
- * nicht "Projekt" oder "April" trifft.
- */
+/** Erkennt Werbe- und Bezahlartikel anhand quellenbezogener Titel-, Kategorie- und URL-Marker. */
 public final class AdFilter {
 
-    /** Keywords, die einen Artikel als Werbung kennzeichnen (als ganze Worte). */
     public static final String[] AD_KEYWORDS = {"anzeige", "werbung", "sponsored", "pr", "advertisement"};
 
     private static final Pattern AD_PATTERN = Pattern.compile(
-            "\\b(" + String.join("|", AD_KEYWORDS) + ")\\b",
+            "\\b(" + String.join("|", AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern AD_TITLE_PATTERN = Pattern.compile(
+            "^\\s*(?:\\[\\s*)?(anzeige|werbung|sponsored|pr|advertisement|advertorial)\\b",
             Pattern.CASE_INSENSITIVE);
+    private static final Pattern DEAL_TITLE_PATTERN = Pattern.compile(
+            "\\b(angebote?|deals?|schnäppchen|rabatt|sale|shopping|blitzangebote)\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
-    /** Zusaetzliche Notebookcheck-Kennzeichnungen, als ganze Worte und case-insensitiv. */
     private static final String[] NOTEBOOKCHECK_AD_KEYWORDS = {
-            "anzeige", "werbung", "sponsored", "pr", "advertisement", "ad", "adverticle", "advertorial", "advertising", "advertize"
+            "anzeige", "werbung", "sponsored", "pr", "advertisement", "ad", "adverticle",
+            "advertorial", "advertising", "advertize"
     };
     private static final Pattern NOTEBOOKCHECK_AD_PATTERN = Pattern.compile(
-            "\\b(" + String.join("|", NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b",
-            Pattern.CASE_INSENSITIVE);
+            "\\b(" + String.join("|", NOTEBOOKCHECK_AD_KEYWORDS) + ")\\b", Pattern.CASE_INSENSITIVE);
+
+    /** Eindeutige Werbe-Kategorien; "Werbung" ist bewusst nicht enthalten, da dies auch ein Thema sein kann. */
+    private static final Set<String> EXPLICIT_AD_CATEGORIES = new HashSet<>(Arrays.asList(
+            "anzeige", "advertorial", "sponsored", "advertisement"));
+
+    private static final Set<String> WINFUTURE_AD_CATEGORIES = new HashSet<>(Arrays.asList(
+            "advertorial", "deals", "rabattaktion", "schnäppchen", "sale", "angebote",
+            "sonderangebote", "shopping", "rabatt", "aktion", "blitzangebote", "preisvergleich",
+            "Tarifangebot".toLowerCase(Locale.ROOT)));
 
     private AdFilter() {
     }
 
-    /**
-     * Prueft einen Artikel anhand der Regeln seiner News-Quelle.
-     * Null-Felder werden ignoriert.
-     */
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser) {
-        return isAd(source, title, subheading, teaser, false);
+        return isAd(source, title, subheading, teaser, false, false, null);
+    }
+
+    public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
+                               boolean showHeisePlus) {
+        return isAd(source, title, subheading, teaser, showHeisePlus, false, null);
+    }
+
+    public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
+                               boolean showHeisePlus, boolean showT3nPlus) {
+        return isAd(source, title, subheading, teaser, showHeisePlus, showT3nPlus, null);
     }
 
     /**
-     * Prueft einen Artikel und beruecksichtigt die separate Einstellung fuer heise+-Artikel.
+     * Prüft einen Artikel. Bei neuen Quellen enthält subheading die Feed-Kategorien.
+     * articleUrl wird für eindeutige gewerbliche Pfade wie netzwelt.de/schnaeppchen verwendet.
      */
     public static boolean isAd(NewsSource source, String title, String subheading, String teaser,
-                               boolean showHeisePlus) {
+                               boolean showHeisePlus, boolean showT3nPlus, String articleUrl) {
         switch (source) {
             case HEISE:
                 return (!showHeisePlus && (isHeisePlus(title) || isHeisePlus(subheading)))
@@ -58,6 +71,17 @@ public final class AdFilter {
                         || containsNotebookcheckAdKeyword(teaser);
             case PLANETFOSS:
                 return false;
+            case T3N:
+                return (!showT3nPlus && isT3nPlusCategory(subheading))
+                        || hasExplicitAdCategory(subheading) || hasAdTitleMarker(title);
+            case WINFUTURE:
+                return hasWinfutureAdCategory(subheading) || hasAdTitleMarker(title);
+            case NETZWELT:
+                return isNetzweltAd(title, articleUrl) || hasExplicitAdCategory(subheading);
+            case FUTUREZONE:
+            case COMPUTERBASE:
+            case BASICTHINKING:
+                return hasExplicitAdCategory(subheading) || hasAdTitleMarker(title);
             case GOLEM:
             default:
                 return containsAdKeyword(title) || containsAdKeyword(subheading);
@@ -72,16 +96,66 @@ public final class AdFilter {
         return field != null && NOTEBOOKCHECK_AD_PATTERN.matcher(field).find();
     }
 
-    /** heise+-Bezahlartikel erkennen, z.B. "heise+ | Titel". */
+    private static boolean hasAdTitleMarker(String title) {
+        return title != null && AD_TITLE_PATTERN.matcher(title).find();
+    }
+
+    private static boolean hasExplicitAdCategory(String categories) {
+        return hasCategory(categories, EXPLICIT_AD_CATEGORIES);
+    }
+
+    private static boolean hasWinfutureAdCategory(String categories) {
+        return hasCategory(categories, WINFUTURE_AD_CATEGORIES);
+    }
+
+    private static boolean hasCategory(String categories, Set<String> expected) {
+        if (categories == null) {
+            return false;
+        }
+        for (String category : categories.split("[,;\\n]")) {
+            if (expected.contains(category.trim().toLowerCase(Locale.ROOT))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isT3nPlusCategory(String categories) {
+        if (categories == null) {
+            return false;
+        }
+        for (String category : categories.split("[,;\\n]")) {
+            String value = category.trim().toLowerCase(Locale.ROOT);
+            if (value.startsWith("t3npro") || value.equals("plus")
+                    || value.equals("t3n-plus") || value.equals("t3n plus")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isNetzweltAd(String title, String articleUrl) {
+        if (hasAdTitleMarker(title)) {
+            return true;
+        }
+        if (articleUrl == null) {
+            return false;
+        }
+        String url = articleUrl.toLowerCase(Locale.ROOT);
+        if (url.contains("/schnaeppchen/")) {
+            return true;
+        }
+        return url.contains("/special/") && title != null && DEAL_TITLE_PATTERN.matcher(title).find();
+    }
+
     private static boolean isHeisePlus(String title) {
         if (title == null) {
             return false;
         }
-        String t = title.trim().toLowerCase(Locale.ROOT);
-        return t.startsWith("heise+") || t.startsWith("++") || t.startsWith("+ ");
+        String value = title.trim().toLowerCase(Locale.ROOT);
+        return value.startsWith("heise+") || value.startsWith("++") || value.startsWith("+ ");
     }
 
-    /** Eigenwerbung von heise erkennen, z.B. "heise-Angebot: iX-Workshop ...". */
     private static boolean isHeiseAngebot(String title) {
         return title != null && title.trim().toLowerCase(Locale.ROOT).startsWith("heise-angebot");
     }

@@ -1,6 +1,6 @@
 # TechReader
 
-TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. Die App bündelt **Golem.de**, **heise online**, **Notebookcheck** und **PlanetFOSS** in einer gemeinsamen Übersicht.
+TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. Die App bündelt zehn Quellen – **Golem.de**, **heise online**, **Notebookcheck**, **PlanetFOSS**, **futurezone.at**, **computerbase.de**, **t3n.de**, **winfuture.de**, **netzwelt.de** und **basicthinking.de** – in einer gemeinsamen Material-Design-Übersicht.
 
 <p align="center">
   <img src="app/src/main/ic_techreader-web.png" width="128" alt="TechReader Icon">
@@ -8,13 +8,16 @@ TechReader ist ein inoffizieller Android-Reader für deutsche Tech-Nachrichten. 
 
 ## Funktionen
 
-- Gemeinsame, horizontal scrollbare Tabs für alle unterstützten Nachrichtenquellen
-- Quellenspezifische Aufbereitung der Artikel und Vorschaubilder
+- Material-3-Design mit Light-/Dark-Farben, MaterialToolbar, Tabs und Artikel-Cards
+- Horizontal scrollbare, in den Einstellungen auswählbare Tabs für alle zehn Nachrichtenquellen
+- Standardmäßig aktiv sind Golem.de, heise online, Notebookcheck und PlanetFOSS; die sechs neuen Quellen sind optional
+- Quellenspezifische Aufbereitung der Artikel, Kategorien und Vorschaubilder
 - Offline-Artikel für [Golem.de-Pur-Abonnenten](https://account.golem.de/faq)
 - Geteilte Ansicht für Tablets
 - Dunkelmodus
 - Einstellbarer Aktualisierungszeitraum, Artikelumfang und Sync nur über WLAN
-- Werbefilter mit separatem Schalter **„heise+ Artikel einblenden“**
+- Quellenbezogene Werbefilter für Kategorien, Titelmarker und gewerbliche Linkpfade
+- Separate Schalter **„heise+ Artikel einblenden“** und **„t3n-Plus-Artikel einblenden“**, standardmäßig aus
 - Korrekte UTF-8-Darstellung bei Notebookcheck und Teaserbilder für PlanetFOSS
 - Optimierte Bilddarstellung bei heise; Video-Teaser und deren Klickflächen werden ausgeblendet
 
@@ -24,7 +27,7 @@ Die APK steht im [aktuellsten GitHub-Release](https://github.com/sengst/android-
 
 > **Hinweis zur Signatur:** Die GitHub-APK ist mit dem im Projekt enthaltenen Debug-Keystore signiert. Sie ist für Tests und Sideloading gedacht, nicht als produktive Play-Store-Signatur.
 
-Die Paket-ID lautet `com.sengst.techradar`. Bei einem Upgrade von einer Version mit der früheren ID `de.eknoes.inofficialgolem` muss die alte App vor der Installation deinstalliert werden, da Android es als unterschiedliche Anwendung behandelt.
+Die Paket-ID lautet `com.sengst.techreader`. Bei einem Upgrade von einer Version mit der früheren ID `de.eknoes.inofficialgolem` **oder `com.sengst.techradar`** muss die alte App vor der Installation deinstalliert werden, da Android es als unterschiedliche Anwendung behandelt.
 
 ## Eigener Build
 
@@ -53,7 +56,7 @@ app/build/outputs/apk/release/app-release.apk
 
 ## Herkunft, Änderungen und Lizenz
 
-TechReader basiert auf der [Golem.de Android App von Soenke Huster (`eknoes`)](https://github.com/eknoes/golem-android-reader). TechReader ist eine von `sengst` ab Dezember 2026 umfangreich veränderte und erweiterte Version; die Änderungen umfassen unter anderem das TechReader-Branding, zusätzliche Nachrichtenquellen, die Paket-ID `com.sengst.techradar` und Verbesserungen an Darstellung und Navigation. Stand dieses Änderungshinweises ist der **30. Dezember 2026**. Die ursprüngliche Autorschaft bleibt durch diesen Hinweis und die Git-Historie dokumentiert.
+TechReader basiert auf der [Golem.de Android App von Soenke Huster (`eknoes`)](https://github.com/eknoes/golem-android-reader). TechReader ist eine von `sengst` ab Dezember 2026 umfangreich veränderte und erweiterte Version; die Änderungen umfassen unter anderem das TechReader-Branding, zusätzliche Nachrichtenquellen, die Paket-ID `com.sengst.techreader` und Verbesserungen an Darstellung und Navigation. Stand dieses Änderungshinweises ist der **30. Dezember 2026**. Die ursprüngliche Autorschaft bleibt durch diesen Hinweis und die Git-Historie dokumentiert.
 
 TechReader einschließlich dieser Änderungen steht unter der **GNU General Public License, Version 3 (GPL-3.0)**. Der vollständige Lizenztext steht in [LICENSE.md](LICENSE.md). Den zum jeweiligen Release gehörenden Quelltext stellt GitHub zusammen mit dem Release bereit; er kann auch über dieses Repository und die oben beschriebenen Build-Schritte erzeugt werden.
 

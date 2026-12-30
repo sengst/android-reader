@@ -1,36 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fitsSystemWindows="true"
-        tools:context="de.eknoes.inofficialgolem.MainActivity">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    tools:context="de.eknoes.inofficialgolem.MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            android:theme="@style/AppTheme.AppBarOverlay">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/appBarBackground"
+        android:theme="@style/AppTheme.AppBarOverlay">
 
-        <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                app:logo="@drawable/techreader_logo"
-                app:title="@string/golem_title"/>
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/appBarBackground"
+            app:logo="@drawable/techreader_logo"
+            app:title="@string/golem_title"
+            app:titleTextColor="@color/appBarContent" />
 
         <com.google.android.material.tabs.TabLayout
-                android:id="@+id/sourceTabs"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/colorPrimary"
-                app:tabMode="scrollable"
-                app:tabTextColor="@color/tabText"
-                app:tabSelectedTextColor="@color/tabSelectedText"
-                app:tabIndicatorColor="@color/colorAccent"/>
-
+            android:id="@+id/sourceTabs"
+            style="@style/Widget.Material3.TabLayout.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/appBarBackground"
+            app:tabMode="scrollable"
+            app:tabTextColor="@color/tabText"
+            app:tabSelectedTextColor="@color/tabSelectedText"
+            app:tabIndicatorColor="@color/colorAccent"
+            app:tabRippleColor="@color/appBarContent" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_main"/>
+    <include layout="@layout/content_main" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

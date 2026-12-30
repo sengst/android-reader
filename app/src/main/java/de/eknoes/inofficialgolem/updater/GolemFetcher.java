@@ -21,6 +21,7 @@ import de.eknoes.inofficialgolem.R;
 import de.eknoes.inofficialgolem.utils.AdFilter;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -32,10 +33,12 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
     private static final String TAG = "GolemFetcher";
     private SQLiteDatabase db;
     private final articleUpdater[] updater;
+    private final NewsSource source;
     private final WeakReference<Context> context;
     private final Callable<Void> notifier;
 
-    public GolemFetcher(Context context, Callable<Void> notifier) {
+    public GolemFetcher(Context context, NewsSource source, Callable<Void> notifier) {
+        this.source = source;
         try {
             this.db = FeedReaderDbHelper.getInstance(context.getApplicationContext()).getWritableDatabase();
         } catch (SQLException exception) {
@@ -45,20 +48,19 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
         }
         this.context = new WeakReference<>(context);
         this.notifier = notifier;
-        if(PreferenceManager.getDefaultSharedPreferences(context).getBoolean("has_abo", false)) {
-            updater = new articleUpdater[]{
-                    new articleUpdater(context, true, true),
-                    new articleUpdater(context, false, false),
-                    new articleUpdater(context, NewsSource.HEISE, true),
-                    new articleUpdater(context, NewsSource.NOTEBOOKCHECK, true),
-                    new articleUpdater(context, NewsSource.PLANETFOSS, true)};
+
+        List<articleUpdater> updaters = new ArrayList<>();
+        if (source == NewsSource.GOLEM) {
+            if (PreferenceManager.getDefaultSharedPreferences(context).getBoolean("has_abo", false)) {
+                updaters.add(new articleUpdater(context, true, true));
+                updaters.add(new articleUpdater(context, false, false));
+            } else {
+                updaters.add(new articleUpdater(context, false, true));
+            }
         } else {
-            updater = new articleUpdater[]{
-                    new articleUpdater(context, false, true),
-                    new articleUpdater(context, NewsSource.HEISE, true),
-                    new articleUpdater(context, NewsSource.NOTEBOOKCHECK, true),
-                    new articleUpdater(context, NewsSource.PLANETFOSS, true)};
+            updaters.add(new articleUpdater(context, source, true));
         }
+        updater = updaters.toArray(new articleUpdater[0]);
     }
 
     @Override
@@ -100,11 +102,18 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
                         result = FETCH_STATE.NO_CONNECTION;
                     } catch (AuthFailureError authFailureError) {
                         result = FETCH_STATE.ABO_INVALID;
+                    } catch (RuntimeException parseError) {
+                        Log.e(TAG, "doInBackground: Feed konnte nicht verarbeitet werden: " + source.getId(), parseError);
+                        result = FETCH_STATE.UNDEFINED_ERROR;
                     }
                 }
 
                 if (result == FETCH_STATE.SUCCESS) {
-                    PreferenceManager.getDefaultSharedPreferences(ctx).edit().putLong("last_refresh", new Date().getTime()).apply();
+                    long now = new Date().getTime();
+                    PreferenceManager.getDefaultSharedPreferences(ctx).edit()
+                            .putLong("last_refresh", now)
+                            .putLong(de.eknoes.inofficialgolem.SourcePreferences.refreshKey(source), now)
+                            .apply();
                 }
                 return result;
             }
@@ -156,6 +165,8 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
                 || PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("hide_ads", true);
         boolean showHeisePlus = ctx != null
                 && PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("show_heise_plus", false);
+        boolean showT3nPlus = ctx != null
+                && PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean("show_t3n_plus", false);
         for (GolemItem item : articles) {
             if (isCancelled() || db == null) {
                 return;
@@ -169,7 +180,8 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
 
             // Skip advertisements and paid articles (source specific rules) so they never enter the local database
             if (hideAds && AdFilter.isAd(itemSource, item.getProp(GolemItem.ItemProperties.TITLE),
-                    null, item.getProp(GolemItem.ItemProperties.TEASER), showHeisePlus)) {
+                    item.getProp(GolemItem.ItemProperties.CATEGORIES),
+                    item.getProp(GolemItem.ItemProperties.TEASER), showHeisePlus, showT3nPlus, item.getUrl())) {
                 Log.d(TAG, "writeArticles: Skipping ad article: " + item.getProp(GolemItem.ItemProperties.TITLE));
                 continue;
             }
@@ -208,13 +220,22 @@ public class GolemFetcher extends AsyncTask<Void, Float, GolemFetcher.FETCH_STAT
             values.put(FeedReaderContract.Article.COLUMN_NAME_SOURCE, itemSource.getId());
 
             if (item.hasProp(GolemItem.ItemProperties.TITLE)) {
-                String[] titles = item.getProp(GolemItem.ItemProperties.TITLE).split(":");
-                if (titles.length != 2) {
-                    values.put(FeedReaderContract.Article.COLUMN_NAME_TITLE, item.getProp(GolemItem.ItemProperties.TITLE));
+                if (itemSource == NewsSource.GOLEM || itemSource == NewsSource.HEISE
+                        || itemSource == NewsSource.NOTEBOOKCHECK || itemSource == NewsSource.PLANETFOSS) {
+                    String[] titles = item.getProp(GolemItem.ItemProperties.TITLE).split(":");
+                    if (titles.length != 2) {
+                        values.put(FeedReaderContract.Article.COLUMN_NAME_TITLE, item.getProp(GolemItem.ItemProperties.TITLE));
+                    } else {
+                        values.put(FeedReaderContract.Article.COLUMN_NAME_TITLE, titles[1].trim());
+                        values.put(FeedReaderContract.Article.COLUMN_NAME_SUBHEADING, titles[0].trim());
+                    }
                 } else {
-                    values.put(FeedReaderContract.Article.COLUMN_NAME_TITLE, titles[1].trim());
-                    values.put(FeedReaderContract.Article.COLUMN_NAME_SUBHEADING, titles[0].trim());
+                    values.put(FeedReaderContract.Article.COLUMN_NAME_TITLE, item.getProp(GolemItem.ItemProperties.TITLE));
                 }
+            }
+            if (item.hasProp(GolemItem.ItemProperties.CATEGORIES)) {
+                values.put(FeedReaderContract.Article.COLUMN_NAME_SUBHEADING,
+                        item.getProp(GolemItem.ItemProperties.CATEGORIES));
             }
             if (item.hasProp(GolemItem.ItemProperties.TEASER)) {
                 values.put(FeedReaderContract.Article.COLUMN_NAME_TEASER, item.getProp(GolemItem.ItemProperties.TEASER));

@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="AppTheme.AppBarOverlay" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-        <item name="android:textColor">@android:color/white</item>
-    </style>
-
+    <!-- Dunkle Farbrollen werden über values-night/colors.xml bereitgestellt. -->
 </resources>

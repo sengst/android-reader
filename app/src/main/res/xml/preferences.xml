@@ -2,6 +2,19 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:android="http://schemas.android.com/apk/res/android">
 <PreferenceCategory
+        app:key="sources_category"
+        app:title="@string/pref_sources_title">
+        <MultiSelectListPreference
+            app:key="enabled_sources"
+            app:title="@string/pref_sources_title"
+            app:summary="@string/pref_sources_sum"
+            app:dialogTitle="@string/pref_sources_title"
+            app:entries="@array/source_entries"
+            app:entryValues="@array/source_values"
+            app:defaultValue="@array/default_enabled_sources"
+            android:icon="@drawable/ic_view" />
+</PreferenceCategory>
+<PreferenceCategory
         app:key="sync_category"
         app:title="@string/pref_data_title">
         <SeekBarPreference
@@ -45,6 +58,13 @@
         app:key="show_heise_plus"
         app:summary="@string/pref_show_heise_plus_sum"
         app:title="@string/pref_show_heise_plus" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:dependency="hide_ads"
+        app:key="show_t3n_plus"
+        app:summary="@string/pref_show_t3n_plus_sum"
+        app:title="@string/pref_show_t3n_plus" />
 </PreferenceCategory>
     <PreferenceCategory
             app:key="accessibility_category"

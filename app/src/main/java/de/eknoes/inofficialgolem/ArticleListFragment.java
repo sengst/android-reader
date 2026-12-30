@@ -196,15 +196,16 @@ public class ArticleListFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        long last_refresh = PreferenceManager.getDefaultSharedPreferences(getContext()).getLong("last_refresh", 0);
-        int refresh_limit = PreferenceManager.getDefaultSharedPreferences(getContext()).getInt("refresh_limit", 5); //Saved as minutes
+        long lastRefresh = PreferenceManager.getDefaultSharedPreferences(getContext())
+                .getLong(SourcePreferences.refreshKey(source), 0);
+        int refreshLimit = PreferenceManager.getDefaultSharedPreferences(getContext()).getInt("refresh_limit", 5);
+        boolean emptyList = listAdapter == null || listAdapter.getCount() == 0;
+        boolean expired = refreshLimit != 0
+                && lastRefresh + ((long) refreshLimit * 1000 * 60) < new Date().getTime();
 
-
-        if (refresh_limit != 0 && last_refresh + ((long) refresh_limit * 1000 * 60) < new Date().getTime()) {
-            Log.d(TAG, "onCreate: Refresh, last refresh was " + ((new Date().getTime() - last_refresh) / 1000) + "sec ago");
+        if (emptyList || expired) {
+            Log.d(TAG, "onResume: Refresh source " + source.getId());
             refresh(false);
-        } else {
-            Log.d(TAG, "onCreate: No refresh, last refresh was " + (new Date().getTime() - last_refresh) / 1000 + "sec ago");
         }
     }
 
@@ -219,7 +220,7 @@ public class ArticleListFragment extends Fragment {
                 mSwipeLayout.setRefreshing(true);
             }
 
-            fetcher = new GolemFetcher(requireContext(), () -> {
+            fetcher = new GolemFetcher(requireContext(), source, () -> {
                 if (listAdapter != null) {
                     listAdapter.notifyDataSetChanged();
                 }
@@ -239,7 +240,6 @@ public class ArticleListFragment extends Fragment {
 
     private class ArticleAdapter extends BaseAdapter {
 
-        private final LayoutInflater inflater;
         private final SQLiteDatabase db;
         private final ImageLoader imgLoader;
         private final Context context;
@@ -248,7 +248,6 @@ public class ArticleListFragment extends Fragment {
         ArticleAdapter() {
             super();
             context = requireContext().getApplicationContext();
-            inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
             FeedReaderDbHelper dbHelper = FeedReaderDbHelper.getInstance(context);
             db = dbHelper.getReadableDatabase();
             loadData();
@@ -295,6 +294,7 @@ public class ArticleListFragment extends Fragment {
 
             boolean hideAds = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("hide_ads", true);
             boolean showHeisePlus = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("show_heise_plus", false);
+            boolean showT3nPlus = PreferenceManager.getDefaultSharedPreferences(context).getBoolean("show_t3n_plus", false);
 
             // Nur Artikel der eigenen News-Quelle laden
             String selection = FeedReaderContract.Article.COLUMN_NAME_SOURCE + " = ?";
@@ -327,7 +327,7 @@ public class ArticleListFragment extends Fragment {
 
                     // Werbung und Bezahlartikel nach den Regeln der eigenen Quelle ausblenden
                     if (hideAds && AdFilter.isAd(source, a.getTitle(), a.getSubheadline(), a.getTeaser(),
-                            showHeisePlus)) {
+                            showHeisePlus, showT3nPlus, a.getUrl())) {
                         continue;
                     }
                     articles.add(a);
@@ -363,30 +363,51 @@ public class ArticleListFragment extends Fragment {
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
             View view = convertView;
-
-            if (convertView == null) {
-                view = inflater.inflate(R.layout.list_article, parent, false);
+            ViewHolder holder;
+            if (view == null) {
+                view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_article, parent, false);
+                holder = new ViewHolder(view);
+                view.setTag(holder);
+            } else {
+                holder = (ViewHolder) view.getTag();
             }
 
             Article art = getItem(position);
-            String infoText = String.format(context.getResources().getString(R.string.article_published), DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(art.getDate()));
+            String infoText = String.format(context.getResources().getString(R.string.article_published),
+                    DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(art.getDate()));
 
-            TextView teaser = view.findViewById(R.id.articleTeaser);
-            TextView title = view.findViewById(R.id.articleTitle);
-            TextView subheading = view.findViewById(R.id.articleSubtitle);
-            TextView info = view.findViewById(R.id.articleInfo);
-            NetworkImageView image = view.findViewById(R.id.articleImage);
+            holder.title.setText(art.getTitle());
+            holder.info.setText(infoText);
+            bindOptionalText(holder.subheading, art.getSubheadline());
+            bindOptionalText(holder.teaser, art.getTeaser());
 
-            title.setText(art.getTitle());
-            subheading.setText(art.getSubheadline());
-            teaser.setText(art.getTeaser());
-            info.setText(infoText);
-
-            image.setImageUrl(art.getImgUrl(), imgLoader);
+            boolean hasImage = art.getImgUrl() != null && !art.getImgUrl().trim().isEmpty();
+            holder.image.setVisibility(hasImage ? View.VISIBLE : View.GONE);
+            holder.image.setImageUrl(hasImage ? art.getImgUrl() : null, imgLoader);
             return view;
         }
 
+        private void bindOptionalText(TextView view, String value) {
+            boolean present = value != null && !value.trim().isEmpty();
+            view.setVisibility(present ? View.VISIBLE : View.GONE);
+            view.setText(present ? value : null);
+        }
 
+        private class ViewHolder {
+            final TextView teaser;
+            final TextView title;
+            final TextView subheading;
+            final TextView info;
+            final NetworkImageView image;
+
+            ViewHolder(View view) {
+                teaser = view.findViewById(R.id.articleTeaser);
+                title = view.findViewById(R.id.articleTitle);
+                subheading = view.findViewById(R.id.articleSubtitle);
+                info = view.findViewById(R.id.articleInfo);
+                image = view.findViewById(R.id.articleImage);
+            }
+        }
     }
 
 

@@ -1,63 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_height="match_parent" android:layout_width="match_parent">
-<LinearLayout
-              android:orientation="vertical"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:padding="@dimen/activity_horizontal_margin">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
 
-    <TextView
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/activity_horizontal_margin">
+
+        <TextView
+            style="@style/TextAppearance.Material3.HeadlineSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/welcome_head"
-            style="@style/Base.TextAppearance.AppCompat.Headline"/>
+            android:textColor="?attr/colorOnSurface" />
 
-    <TextView
-            android:layout_width="wrap_content"
+        <TextView
+            style="@style/TextAppearance.Material3.BodyLarge"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.AppCompat.Body1"
+            android:layout_marginTop="@dimen/activity_vertical_margin"
             android:text="@string/welcome_text"
-            android:layout_marginTop="@dimen/activity_vertical_margin"/>
+            android:textColor="?attr/colorOnSurface" />
 
-    <TextView
-            android:layout_width="wrap_content"
+        <TextView
+            style="@style/TextAppearance.Material3.BodyMedium"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.AppCompat.Body1"
+            android:layout_marginTop="@dimen/activity_vertical_margin"
             android:text="@string/welcome_text2"
-            android:layout_marginTop="@dimen/activity_vertical_margin"/>
+            android:textColor="?attr/colorOnSurface" />
 
-    <TextView
-            android:layout_width="wrap_content"
+        <TextView
+            style="@style/TextAppearance.Material3.BodySmall"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.AppCompat.Body2"
+            android:layout_marginTop="@dimen/activity_vertical_margin"
             android:text="@string/welcome_text3"
-            android:layout_marginTop="@dimen/activity_vertical_margin"/>
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/storeBtn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/take_me_to_store"/>
+            android:layout_marginTop="20dp"
+            android:text="@string/take_me_to_store" />
 
-    <Button
-            android:theme="@style/AppTheme"
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/mailBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/write_a_mail"/>
+            android:layout_marginTop="8dp"
+            android:text="@string/write_a_mail" />
 
-    <TextView
-            android:layout_width="wrap_content"
+        <TextView
+            style="@style/TextAppearance.Material3.BodySmall"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.AppCompat.Body2"
+            android:layout_marginTop="20dp"
             android:text="@string/mobileViewTippText"
-            android:layout_marginTop="@dimen/activity_vertical_margin"/>
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/mobileViewBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/choose_layout"/>
-
-</LinearLayout>
+            android:layout_marginTop="8dp"
+            android:text="@string/choose_layout" />
+    </LinearLayout>
 </ScrollView>

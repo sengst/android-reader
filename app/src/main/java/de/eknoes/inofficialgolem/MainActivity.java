@@ -1,69 +1,60 @@
 package de.eknoes.inofficialgolem;
 
-import static de.eknoes.inofficialgolem.ArticleFragment.FORCE_WEBVIEW;
-import static de.eknoes.inofficialgolem.ArticleFragment.NO_ARTICLE;
-
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.tabs.TabLayout;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
     private static final String TAG = "MainActivity";
     private static final String CURRENT_ARTICLE = "currentArticle";
-    private static final String CURRENT_TAB = "currentTab";
+    private static final String CURRENT_TAB = "currentTabId";
     private NewsSource currentSource = NewsSource.GOLEM;
     private String currentArticle;
+    private TabLayout sourceTabs;
+    private TabLayout.OnTabSelectedListener tabListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        Toolbar toolbar = findViewById(R.id.toolbar);
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        TabLayout sourceTabs = findViewById(R.id.sourceTabs);
-        int tabIndex = savedInstanceState != null ? savedInstanceState.getInt(CURRENT_TAB, 0) : 0;
-        if (tabIndex < 0 || tabIndex >= NewsSource.values().length) {
-            tabIndex = 0;
-        }
-        if (sourceTabs != null) {
-            for (NewsSource source : NewsSource.values()) {
-                sourceTabs.addTab(sourceTabs.newTab().setText(source.getTitle()).setTag(source.getId()));
+        sourceTabs = findViewById(R.id.sourceTabs);
+        tabListener = new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                Object tag = tab.getTag();
+                if (tag != null) {
+                    showSource(NewsSource.fromId(tag.toString()));
+                }
             }
-            if (sourceTabs.getTabAt(tabIndex) != null) {
-                sourceTabs.getTabAt(tabIndex).select();
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
             }
-            sourceTabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-                @Override
-                public void onTabSelected(TabLayout.Tab tab) {
-                    Object tag = tab.getTag();
-                    showSource(tag == null ? NewsSource.GOLEM : NewsSource.fromId(tag.toString()));
-                }
 
-                @Override
-                public void onTabUnselected(TabLayout.Tab tab) {
-                }
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+            }
+        };
 
-                @Override
-                public void onTabReselected(TabLayout.Tab tab) {
-                }
-            });
-        }
-        showSource(NewsSource.values()[tabIndex]);
+        List<NewsSource> enabledSources = SourcePreferences.getEnabledSources(this);
+        NewsSource initialSource = resolveInitialSource(enabledSources, savedInstanceState);
+        rebuildSourceTabs(enabledSources, initialSource);
 
         if (savedInstanceState != null) {
             currentArticle = savedInstanceState.getString(CURRENT_ARTICLE);
@@ -71,74 +62,90 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
                 onArticleSelected(currentArticle);
             }
         }
+    }
 
-        Button mailBtn = findViewById(R.id.mailBtn);
-        Button storeBtn = findViewById(R.id.storeBtn);
-        Button layoutBtn = findViewById(R.id.mobileViewBtn);
-
-        if (mailBtn != null && storeBtn != null) {
-            storeBtn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    String packageName = getApplicationContext().getPackageName();
-                    Intent playStoreIntent = new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("market://details?id=" + packageName));
-                    playStoreIntent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY);
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                        playStoreIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
-                    } else {
-                        playStoreIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET);
-                    }
-
-                    try {
-                        startActivity(playStoreIntent);
-                    } catch (Exception e) {
-                        Intent webIntent = new Intent(Intent.ACTION_VIEW,
-                                Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
-
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                            webIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
-                        } else {
-                            webIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET);
-                        }
-
-                        startActivity(webIntent);
+    private NewsSource resolveInitialSource(List<NewsSource> enabledSources, Bundle savedInstanceState) {
+        if (savedInstanceState != null) {
+            Object savedId = savedInstanceState.get(CURRENT_TAB);
+            if (savedId instanceof String) {
+                for (NewsSource source : enabledSources) {
+                    if (source.getId().equals(savedId)) {
+                        return source;
                     }
                 }
-            });
-
-            mailBtn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Intent feedbackIntent = new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/sengst/android-reader/issues"));
-                    startActivity(feedbackIntent);
-                }
-            });
-
-            if (layoutBtn != null) {
-                layoutBtn.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent intent = new Intent(MainActivity.this, ArticleView.class);
-                        intent.setData(Uri.parse("https://www.golem.de/sonstiges/ansicht/"));
-                        intent.putExtra(FORCE_WEBVIEW, true);
-                        intent.putExtra(NO_ARTICLE, true);
-                        startActivity(intent);
-                    }
-                });
             }
         }
+        return enabledSources.get(0);
+    }
 
+    private void rebuildSourceTabs(List<NewsSource> sources, NewsSource selectedSource) {
+        sourceTabs.clearOnTabSelectedListeners();
+        sourceTabs.removeAllTabs();
+        int selectedIndex = 0;
+        for (int i = 0; i < sources.size(); i++) {
+            NewsSource source = sources.get(i);
+            sourceTabs.addTab(sourceTabs.newTab().setText(source.getTitle()).setTag(source.getId()));
+            if (source.getId().equals(selectedSource.getId())) {
+                selectedIndex = i;
+            }
+        }
+        if (sourceTabs.getTabCount() > 0) {
+            sourceTabs.getTabAt(selectedIndex).select();
+        }
+        sourceTabs.addOnTabSelectedListener(tabListener);
+        showSource(selectedSource);
+    }
+
+    private boolean tabsMatch(List<NewsSource> sources) {
+        if (sourceTabs.getTabCount() != sources.size()) {
+            return false;
+        }
+        for (int i = 0; i < sources.size(); i++) {
+            TabLayout.Tab tab = sourceTabs.getTabAt(i);
+            Object tag = tab == null ? null : tab.getTag();
+            if (!sources.get(i).getId().equals(tag)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void reloadEnabledSources() {
+        List<NewsSource> enabledSources = SourcePreferences.getEnabledSources(this);
+        if (tabsMatch(enabledSources)) {
+            return;
+        }
+        NewsSource selected = currentSource;
+        boolean stillEnabled = false;
+        for (NewsSource source : enabledSources) {
+            if (source.getId().equals(currentSource.getId())) {
+                stillEnabled = true;
+                break;
+            }
+        }
+        if (!stillEnabled) {
+            selected = enabledSources.get(0);
+        }
+        rebuildSourceTabs(enabledSources, selected);
     }
 
     private void showSource(NewsSource source) {
-        currentSource = source;
         ArticleListFragment existing = (ArticleListFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.fragment_articlelist);
         if (existing != null && source.getId().equals(existing.getSourceId())) {
+            currentSource = source;
             return;
+        }
+
+        currentSource = source;
+        currentArticle = null;
+        if (getResources().getBoolean(R.bool.twoPaneMode)) {
+            Fragment detail = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
+            if (detail != null && !(detail instanceof WelcomeFragment)) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_article, new WelcomeFragment())
+                        .commit();
+            }
         }
 
         ArticleListFragment fragment = ArticleListFragment.newInstance(source.getId());
@@ -149,7 +156,6 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
     }
@@ -158,16 +164,16 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     protected void onSaveInstanceState(@NotNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(CURRENT_ARTICLE, currentArticle);
-        outState.putInt(CURRENT_TAB, currentSource.ordinal());
+        outState.putString(CURRENT_TAB, currentSource.getId());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        reloadEnabledSources();
         if (!getResources().getBoolean(R.bool.twoPaneMode)) {
-            ArticleFragment articleFragment = (ArticleFragment) getSupportFragmentManager().findFragmentById(R.id.fragment_article);
-
-            if (articleFragment != null) {
+            Fragment articleFragment = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
+            if (articleFragment instanceof ArticleFragment) {
                 getSupportFragmentManager().beginTransaction().remove(articleFragment).commit();
             }
         }
@@ -175,61 +181,47 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
-
         if (id == R.id.action_refresh) {
-            ArticleListFragment listFragment = (ArticleListFragment) getSupportFragmentManager().findFragmentById(R.id.fragment_articlelist);
+            ArticleListFragment listFragment = (ArticleListFragment) getSupportFragmentManager()
+                    .findFragmentById(R.id.fragment_articlelist);
             if (listFragment != null) {
                 listFragment.refresh(true);
             }
             return true;
         } else if (id == R.id.action_share) {
-            //Get Package Link
-            final String appPackageName = getPackageName();
-            Uri storeUri = Uri.parse("https://play.google.com/store/apps/details?id=" + appPackageName);
+            Uri storeUri = Uri.parse("https://play.google.com/store/apps/details?id=" + getPackageName());
             Intent shareIntent = new Intent();
             shareIntent.setAction(Intent.ACTION_SEND);
             shareIntent.putExtra(Intent.EXTRA_TEXT, String.format(getString(R.string.shareAppText), storeUri));
             shareIntent.setType("text/plain");
-            startActivity(Intent.createChooser(shareIntent, getResources().getString(R.string.choose_share_app)));
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.choose_share_app)));
             Log.d(TAG, "onOptionsItemSelected: Share App");
-
         } else if (id == R.id.action_settings) {
-            Intent i = new Intent(this, SettingsActivity.class);
-            startActivity(i);
+            startActivity(new Intent(this, SettingsActivity.class));
         } else if (id == R.id.action_imprint) {
             Intent intent = new Intent(this, ArticleView.class);
             intent.setData(Uri.parse("https://www.golem.de/sonstiges/impressum.html"));
             startActivity(intent);
             return true;
         }
-
         return super.onOptionsItemSelected(item);
     }
 
-
     @Override
     public void onArticleSelected(String articleUrl, boolean forceWebview) {
-        ArticleFragment articleFragment;
-
         currentArticle = articleUrl;
-
         if (getResources().getBoolean(R.bool.twoPaneMode)) {
-            articleFragment = (ArticleFragment) getSupportFragmentManager().findFragmentById(R.id.fragment_article);
-            if (articleFragment == null) {
-                Log.d(TAG, "onArticleSelected: Creating new Article Fragment");
-                articleFragment = ArticleFragment.newInstance(articleUrl, forceWebview);
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_article, articleFragment).commit();
+            Fragment detail = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
+            if (detail instanceof ArticleFragment) {
+                ((ArticleFragment) detail).updateArticle(articleUrl, forceWebview);
             } else {
-                Log.d(TAG, "onArticleSelected: Article Fragment present, update it");
-                articleFragment.updateArticle(articleUrl, forceWebview);
+                ArticleFragment articleFragment = ArticleFragment.newInstance(articleUrl, forceWebview);
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_article, articleFragment)
+                        .commit();
             }
         } else {
-            Log.d(TAG, "onArticleSelected: Creating new Article View");
-
             Intent articleIntent = new Intent(this, ArticleView.class);
             articleIntent.setData(Uri.parse(articleUrl));
             articleIntent.putExtra(ArticleFragment.FORCE_WEBVIEW, forceWebview);
@@ -240,8 +232,8 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     @Override
     public void onBackPressed() {
         if (getResources().getBoolean(R.bool.twoPaneMode)) {
-            ArticleFragment articleFragment = (ArticleFragment) getSupportFragmentManager().findFragmentById(R.id.fragment_article);
-            if (articleFragment != null && articleFragment.handleBackPressed()) {
+            Fragment detail = getSupportFragmentManager().findFragmentById(R.id.fragment_article);
+            if (detail instanceof ArticleFragment && ((ArticleFragment) detail).handleBackPressed()) {
                 return;
             }
         }

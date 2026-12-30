@@ -1,49 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="15dp"
-              android:orientation="vertical"
-                android:theme="@style/AppTheme">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
 
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/articleSubtitle"
-            android:text="TEST"
-            android:textAppearance="@style/TextAppearance.MaterialComponents.Caption"/>
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/articleTitle"
-            android:text="Test title of this Article"
-            android:layout_below="@+id/articleSubtitle"
-            android:textAppearance="@style/AppTheme.Title"/>
-    <TextView
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:focusable="false"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorOutline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/articleInfo"
-            android:textAppearance="@style/AppTheme.Caption"
-            android:text="Published on 23.03.2016"
-            android:layout_below="@id/articleTitle"
-            />
-    <com.android.volley.toolbox.NetworkImageView
-            android:id="@+id/articleImage"
-            android:layout_width="80dip"
-            android:layout_height="80dip"
-            android:layout_below="@id/articleInfo"
-            android:layout_marginTop="10dip"
-            android:scaleType="fitStart"
-            android:layout_marginEnd="10dip"/>
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/articleTeaser"
-            android:text="Test text of this Article"
-            android:textAppearance="@style/AppTheme.Body"
-            android:layout_below="@+id/articleInfo"
-            android:layout_marginTop="5dip"
-            android:layout_toEndOf="@id/articleImage"/>
-</RelativeLayout>
+            <TextView
+                android:id="@+id/articleSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.Caption"
+                tools:text="Kategorie" />
+
+            <TextView
+                android:id="@+id/articleTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/AppTheme.Title"
+                tools:text="Titel des Artikels" />
+
+            <TextView
+                android:id="@+id/articleInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/AppTheme.Caption"
+                tools:text="Veröffentlicht am 30.12.2026" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.android.volley.toolbox.NetworkImageView
+                    android:id="@+id/articleImage"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:contentDescription="@string/teaser_img_desc"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/techreader_logo" />
+
+                <TextView
+                    android:id="@+id/articleTeaser"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="4"
+                    android:textAppearance="@style/AppTheme.Body"
+                    tools:text="Teaser des Artikels" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

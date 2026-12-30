@@ -3,41 +3,67 @@ package de.eknoes.inofficialgolem
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.EditTextPreference
+import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.PreferenceManager
+import com.google.android.material.appbar.MaterialToolbar
 import de.eknoes.inofficialgolem.ArticleFragment.FORCE_WEBVIEW
 import de.eknoes.inofficialgolem.ArticleFragment.NO_ARTICLE
-
 
 class SettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.settings_activity)
-        supportFragmentManager
-            .beginTransaction()
-            .replace(R.id.settings, SettingsFragment())
-            .commit()
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.settings, SettingsFragment())
+                .commit()
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     class SettingsFragment : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences, rootKey)
 
-            val aboKey = findPreference<EditTextPreference>("abo_key")
-            aboKey?.setOnPreferenceChangeListener { _: Preference, _: Any ->
-                PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("last_refresh", 0).apply()
+            findPreference<EditTextPreference>("abo_key")?.setOnPreferenceChangeListener { _, _ ->
+                SourcePreferences.resetRefreshTimes(requireContext())
                 true
+            }
+            findPreference<Preference>("hide_ads")?.setOnPreferenceChangeListener { _, _ ->
+                SourcePreferences.resetRefreshTimes(requireContext())
+                true
+            }
+            listOf("show_heise_plus", "show_t3n_plus").forEach { key ->
+                findPreference<Preference>(key)?.setOnPreferenceChangeListener { _, _ ->
+                    SourcePreferences.resetRefreshTimes(requireContext())
+                    true
+                }
             }
 
-            findPreference<Preference>("show_heise_plus")?.setOnPreferenceChangeListener { _: Preference, _: Any ->
-                PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("last_refresh", 0).apply()
-                true
-            }
+            findPreference<MultiSelectListPreference>(SourcePreferences.ENABLED_SOURCES)
+                ?.setOnPreferenceChangeListener { _, newValue ->
+                    val selected = (newValue as? Set<*>)?.mapNotNull { it as? String }?.toSet().orEmpty()
+                    val hasKnownSource = NewsSource.values().any { selected.contains(it.id) }
+                    if (!hasKnownSource) {
+                        Toast.makeText(context, R.string.source_selection_empty, Toast.LENGTH_SHORT).show()
+                        false
+                    } else {
+                        SourcePreferences.resetRefreshTimes(requireContext())
+                        true
+                    }
+                }
         }
 
         override fun onPreferenceTreeClick(preference: Preference?): Boolean {
@@ -100,7 +126,7 @@ class SettingsActivity : AppCompatActivity() {
 
                     "join_beta" -> {
                         val intent = Intent(Intent.ACTION_VIEW)
-                        intent.data = Uri.parse("https://play.google.com/apps/testing/com.sengst.techradar")
+                        intent.data = Uri.parse("https://play.google.com/apps/testing/com.sengst.techreader")
                         startActivity(intent)
                         return true
                     }
@@ -121,11 +147,8 @@ class SettingsActivity : AppCompatActivity() {
                         return true
                     }
                 }
-
             }
-
             return super.onPreferenceTreeClick(preference)
         }
-
     }
 }

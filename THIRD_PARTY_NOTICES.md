@@ -15,7 +15,8 @@ Die Versionsangaben beziehen sich auf die unmittelbar in `app/build.gradle` dekl
 | AndroidX Legacy Support V4 | 1.0.0 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
 | AndroidX Fragment KTX | 1.6.1 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
 | Transitive AndroidX- und ConstraintLayout-Bibliotheken | Durch Gradle aufgelöste Versionen | Apache-2.0 | The Android Open Source Project; Details in den jeweiligen Quellarchiven |
-| Material Components for Android | 1.9.0 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
+| Material Components for Android | 1.12.0 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
+| AndroidX SwipeRefreshLayout | 1.1.0 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
 | Volley | 1.2.1 | Apache-2.0 | The Android Open Source Project; Jahreszahlen in den einzelnen Quelldateien |
 | Kotlin Standard Library / Stdlib JDK7 | 1.9.10 | Apache-2.0 | JetBrains s.r.o. und Kotlin Programming Language contributors; Jahreszahlen in den einzelnen Quelldateien |
 | Error Prone Annotations | Transitiv über Material Components | Apache-2.0 | The Error Prone Authors; Jahreszahlen in den einzelnen Quelldateien |
@@ -26,7 +27,8 @@ Der vollständige **Apache License 2.0**-Text liegt in [licenses/Apache-2.0.txt]
 Quellen der unmittelbar eingebundenen Bibliotheken:
 
 - [AndroidX](https://github.com/androidx/androidx)
-- [Material Components for Android 1.9.0](https://github.com/material-components/material-components-android/tree/1.9.0)
+- [Material Components for Android 1.12.0](https://github.com/material-components/material-components-android/tree/1.12.0)
+- [AndroidX SwipeRefreshLayout](https://github.com/androidx/androidx)
 - [Volley 1.2.1](https://github.com/google/volley/tree/1.2.1)
 - [Kotlin 1.9.10](https://github.com/JetBrains/kotlin/tree/v1.9.10)
 - [Error Prone](https://github.com/google/error-prone)
@@ -40,6 +42,7 @@ Die folgenden Bibliotheken werden nur für lokale Tests verwendet und sind **nic
 |---|---|---|---|
 | JUnit | 4.13.2 | EPL-1.0 | [JUnit-Projekt](https://github.com/junit-team/junit4/tree/r4.13.2); Lizenztext in [licenses/EPL-1.0.txt](licenses/EPL-1.0.txt) |
 | Hamcrest Core (transitiv über JUnit) | 1.3 | BSD-3-Clause | Copyright (c) 2000-2006, www.hamcrest.org; Lizenztext in [licenses/BSD-3-Clause-Hamcrest.txt](licenses/BSD-3-Clause-Hamcrest.txt) |
+| Robolectric | 4.12.2 | MIT; einzelne Dateien Apache-2.0 | Copyright (c) 2010 Xtreme Labs, Pivotal Labs and Google Inc.; Details in [licenses/Robolectric-LICENSE.txt](licenses/Robolectric-LICENSE.txt) |
 
 ## Build-Werkzeuge
 
