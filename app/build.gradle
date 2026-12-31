@@ -26,6 +26,7 @@ android {
         applicationId "com.sengst.techreader"
         minSdkVersion 19
         targetSdkVersion 34
+        multiDexEnabled true
         versionCode 156
         versionName "1.6.0"
         signingConfig signingConfigs.debug
@@ -46,6 +47,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.preference:preference:1.1.1'
+    implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
