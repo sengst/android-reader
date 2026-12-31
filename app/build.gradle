@@ -58,3 +58,10 @@ dependencies {
 repositories {
     mavenCentral()
 }
+
+tasks.withType(Test).configureEach {
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
+}
