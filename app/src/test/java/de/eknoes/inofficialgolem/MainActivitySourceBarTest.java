@@ -2,12 +2,9 @@ package de.eknoes.inofficialgolem;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
-import static org.robolectric.Shadows.shadowOf;
-
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
-import android.os.Looper;
 
 import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
@@ -41,7 +38,7 @@ public class MainActivitySourceBarTest {
     @After
     public void tearDown() {
         if (controller != null) {
-            controller.stop().destroy();
+            controller.destroy();
             controller = null;
         }
         preferences.edit().remove(SourcePreferences.SOURCE_BAR_STYLE).commit();
@@ -49,7 +46,7 @@ public class MainActivitySourceBarTest {
 
     @Test
     public void preferenceChangeUpdatesAndRestoresVisibleBackground() {
-        controller = Robolectric.buildActivity(MainActivity.class).create().start();
+        controller = Robolectric.buildActivity(MainActivity.class).create();
         MainActivity activity = controller.get();
         AppBarLayout appBar = activity.findViewById(R.id.sourceAppBar);
         int legacy = ContextCompat.getColor(context, R.color.appBarBackground);
@@ -59,12 +56,10 @@ public class MainActivitySourceBarTest {
 
         preferences.edit().putString(
                 SourcePreferences.SOURCE_BAR_STYLE, SourcePreferences.SOURCE_BAR_M3).commit();
-        shadowOf(Looper.getMainLooper()).idle();
         assertEquals(material3, currentBackground(appBar));
 
         preferences.edit().putString(
                 SourcePreferences.SOURCE_BAR_STYLE, SourcePreferences.SOURCE_BAR_LEGACY).commit();
-        shadowOf(Looper.getMainLooper()).idle();
         assertEquals(legacy, currentBackground(appBar));
     }
 
