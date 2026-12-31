@@ -22,6 +22,8 @@ public final class SourcePreferences {
     public static final String CARD_ELEVATED = "elevated";
     public static final String CARD_FILLED = "filled";
     public static final String CARD_OUTLINED = "outlined";
+    public static final String CARD_BACKGROUND_COLOR = "card_background_color";
+    public static final String CARD_TEXT_COLOR = "card_text_color";
     public static final String SOURCE_BAR_STYLE = "source_bar_style";
     public static final String SOURCE_BAR_LEGACY = "legacy";
     public static final String SOURCE_BAR_M3 = "m3";
@@ -129,6 +131,63 @@ public final class SourcePreferences {
     public static void resetSourceColor(Context context, NewsSource source) {
         PreferenceManager.getDefaultSharedPreferences(context).edit()
                 .remove(SOURCE_COLOR_PREFIX + source.getId()).apply();
+    }
+
+    public static boolean hasCustomSourceColor(Context context, NewsSource source) {
+        String stored = PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(SOURCE_COLOR_PREFIX + source.getId(), null);
+        return SourceColorUtils.parseHexColor(stored) != null;
+    }
+
+    public static int getCardBackgroundColor(Context context) {
+        return getStoredColor(context, CARD_BACKGROUND_COLOR, R.color.colorSurface);
+    }
+
+    public static boolean hasCustomCardBackgroundColor(Context context) {
+        return hasStoredColor(context, CARD_BACKGROUND_COLOR);
+    }
+
+    public static void saveCardBackgroundColor(Context context, int color) {
+        saveStoredColor(context, CARD_BACKGROUND_COLOR, color);
+    }
+
+    public static void resetCardBackgroundColor(Context context) {
+        resetStoredColor(context, CARD_BACKGROUND_COLOR);
+    }
+
+    public static int getCardTextColor(Context context) {
+        return getStoredColor(context, CARD_TEXT_COLOR, R.color.colorOnSurface);
+    }
+
+    public static boolean hasCustomCardTextColor(Context context) {
+        return hasStoredColor(context, CARD_TEXT_COLOR);
+    }
+
+    public static void saveCardTextColor(Context context, int color) {
+        saveStoredColor(context, CARD_TEXT_COLOR, color);
+    }
+
+    public static void resetCardTextColor(Context context) {
+        resetStoredColor(context, CARD_TEXT_COLOR);
+    }
+
+    private static int getStoredColor(Context context, String key, int defaultColorResource) {
+        int defaultColor = ContextCompat.getColor(context, defaultColorResource);
+        return PreferenceManager.getDefaultSharedPreferences(context)
+                .getInt(key, defaultColor) | 0xFF000000;
+    }
+
+    private static boolean hasStoredColor(Context context, String key) {
+        return PreferenceManager.getDefaultSharedPreferences(context).contains(key);
+    }
+
+    private static void saveStoredColor(Context context, String key, int color) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putInt(key, color | 0xFF000000).apply();
+    }
+
+    private static void resetStoredColor(Context context, String key) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().remove(key).apply();
     }
 
     public static String getCardStyle(Context context) {

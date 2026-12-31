@@ -13,6 +13,7 @@
     <color name="colorSurfaceVariant">#53433D</color>
     <color name="colorOnSurfaceVariant">#D8C2B8</color>
     <color name="colorOutline">#A08D85</color>
+    <color name="source_bar_m3_background">#362C29</color>
     <color name="appBarBackground">#181210</color>
     <color name="appBarContent">#F0DFD8</color>
     <color name="tabText">#D8C2B8</color>

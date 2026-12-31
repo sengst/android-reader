@@ -43,7 +43,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/AppTheme.Caption"
-            tools:text="#2A1765" />
+            tools:text="@string/source_color_default" />
     </LinearLayout>
 
     <Button
@@ -56,6 +56,6 @@
         android:padding="0dp"
         android:text="Aa"
         android:textSize="16sp"
-        tools:background="#2A1765"
-        tools:textColor="#FFFFFF" />
+        tools:background="@color/source_planetfoss_accent"
+        tools:textColor="@android:color/white" />
 </LinearLayout>

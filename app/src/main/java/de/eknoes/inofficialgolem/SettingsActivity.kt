@@ -9,11 +9,13 @@ import androidx.preference.EditTextPreference
 import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceScreen
 import com.google.android.material.appbar.MaterialToolbar
 import de.eknoes.inofficialgolem.ArticleFragment.FORCE_WEBVIEW
 import de.eknoes.inofficialgolem.ArticleFragment.NO_ARTICLE
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : AppCompatActivity(),
+    PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,13 +31,36 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        finish()
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+        } else {
+            finish()
+        }
+        return true
+    }
+
+    override fun onPreferenceStartScreen(
+        caller: PreferenceFragmentCompat,
+        pref: PreferenceScreen
+    ): Boolean {
+        val fragment = SettingsFragment().apply {
+            arguments = Bundle().apply {
+                putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.key)
+            }
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.settings, fragment)
+            .addToBackStack(pref.key)
+            .commit()
         return true
     }
 
     class SettingsFragment : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences, rootKey)
+            if (rootKey == null) {
+                updateCardColorPreferences()
+            }
 
             findPreference<EditTextPreference>("abo_key")?.setOnPreferenceChangeListener { _, _ ->
                 SourcePreferences.resetRefreshTimes(requireContext())
@@ -64,6 +89,59 @@ class SettingsActivity : AppCompatActivity() {
                         true
                     }
                 }
+        }
+
+        private fun updateCardColorPreferences() {
+            updateCardColorPreference(
+                SourcePreferences.CARD_BACKGROUND_COLOR,
+                SourcePreferences.getCardBackgroundColor(requireContext()),
+                SourcePreferences.hasCustomCardBackgroundColor(requireContext())
+            )
+            updateCardColorPreference(
+                SourcePreferences.CARD_TEXT_COLOR,
+                SourcePreferences.getCardTextColor(requireContext()),
+                SourcePreferences.hasCustomCardTextColor(requireContext())
+            )
+        }
+
+        private fun updateCardColorPreference(key: String, color: Int, custom: Boolean) {
+            val preference = findPreference<Preference>(key) ?: return
+            preference.icon = ColorPickerView.createSwatchDrawable(requireContext(), color)
+            preference.summary = getString(if (custom) R.string.color_custom else R.string.source_color_default)
+        }
+
+        private fun showCardColorPicker(background: Boolean) {
+            val title = getString(
+                if (background) R.string.card_background_color_title
+                else R.string.card_text_color_title
+            )
+            val initialColor = if (background) {
+                SourcePreferences.getCardBackgroundColor(requireContext())
+            } else {
+                SourcePreferences.getCardTextColor(requireContext())
+            }
+            ColorPickerDialog(
+                requireContext(),
+                title,
+                initialColor,
+                getString(R.string.source_color_default),
+                Runnable {
+                    if (background) {
+                        SourcePreferences.resetCardBackgroundColor(requireContext())
+                    } else {
+                        SourcePreferences.resetCardTextColor(requireContext())
+                    }
+                    updateCardColorPreferences()
+                },
+                ColorPickerDialog.OnColorSelectedListener { color ->
+                    if (background) {
+                        SourcePreferences.saveCardBackgroundColor(requireContext(), color)
+                    } else {
+                        SourcePreferences.saveCardTextColor(requireContext(), color)
+                    }
+                    updateCardColorPreferences()
+                }
+            ).show()
         }
 
         override fun onPreferenceTreeClick(preference: Preference?): Boolean {
@@ -121,6 +199,16 @@ class SettingsActivity : AppCompatActivity() {
                         intent.putExtra(FORCE_WEBVIEW, true)
                         intent.putExtra(NO_ARTICLE, true)
                         startActivity(intent)
+                        return true
+                    }
+
+                    "card_background_color" -> {
+                        showCardColorPicker(true)
+                        return true
+                    }
+
+                    "card_text_color" -> {
+                        showCardColorPicker(false)
                         return true
                     }
 

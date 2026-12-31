@@ -1,0 +1,5 @@
+* Unify default card colors across Elevated, Filled, and Outlined
+* Add a visual HSV color picker without hex input
+* Customize card background and text colors
+* Make the source bar style visibly switchable in light and dark themes
+* Reorganize settings with feed appearance, Info, and Golem Pur submenus

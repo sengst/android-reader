@@ -1,0 +1,5 @@
+* Card-Standardfarben für Elevated, Filled und Outlined vereinheitlicht
+* Visueller HSV-Farbpicker ohne Hex-Eingabe
+* Card-Hintergrund- und Schriftfarbe individuell einstellbar
+* Quellenleiste in Light und Dark sichtbar umschaltbar
+* Einstellungen mit Feeddarstellung sowie Info- und Golem-Pur-Untermenüs aufgeräumt

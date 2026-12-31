@@ -1,10 +1,12 @@
 package de.eknoes.inofficialgolem;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -13,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceManager;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -24,7 +27,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MainActivity extends AppCompatActivity implements ArticleListFragment.OnArticleSelectedListener {
+public class MainActivity extends AppCompatActivity implements
+        ArticleListFragment.OnArticleSelectedListener,
+        SharedPreferences.OnSharedPreferenceChangeListener {
     private static final String CURRENT_ARTICLE = "currentArticle";
     private static final String CURRENT_FORCE_WEBVIEW = "currentForceWebview";
     private static final String CURRENT_TAB = "currentTabId";
@@ -37,12 +42,16 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
     private TabLayout.OnTabSelectedListener tabListener;
     private final Map<Integer, Drawable> originalMenuIcons = new HashMap<>();
     private Drawable originalOverflowIcon;
+    private float legacyAppBarElevation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         sourceAppBar = findViewById(R.id.sourceAppBar);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            legacyAppBarElevation = sourceAppBar.getElevation();
+        }
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -77,13 +86,15 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
                 onArticleSelected(currentArticle, currentForceWebview);
             }
         }
+        PreferenceManager.getDefaultSharedPreferences(this)
+                .registerOnSharedPreferenceChangeListener(this);
     }
 
     public void applySourceBarStyle() {
         boolean material3 = SourcePreferences.SOURCE_BAR_M3.equals(
                 SourcePreferences.getSourceBarStyle(this));
         int backgroundColor = ContextCompat.getColor(this,
-                material3 ? R.color.colorSurface : R.color.appBarBackground);
+                material3 ? R.color.source_bar_m3_background : R.color.appBarBackground);
         int titleColor = ContextCompat.getColor(this,
                 material3 ? R.color.colorOnSurface : R.color.appBarContent);
         int tabColor = ContextCompat.getColor(this,
@@ -93,6 +104,12 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
         int indicatorColor = ContextCompat.getColor(this,
                 material3 ? R.color.colorPrimary : R.color.colorAccent);
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            float material3Elevation = 3 * getResources().getDisplayMetrics().density;
+            sourceAppBar.setElevation(material3
+                    ? Math.max(legacyAppBarElevation, material3Elevation)
+                    : legacyAppBarElevation);
+        }
         sourceAppBar.setBackgroundColor(backgroundColor);
         toolbar.setBackgroundColor(backgroundColor);
         toolbar.setTitleTextColor(titleColor);
@@ -240,6 +257,20 @@ public class MainActivity extends AppCompatActivity implements ArticleListFragme
         outState.putString(CURRENT_ARTICLE, currentArticle);
         outState.putBoolean(CURRENT_FORCE_WEBVIEW, currentForceWebview);
         outState.putString(CURRENT_TAB, currentSource.getId());
+    }
+
+    @Override
+    protected void onDestroy() {
+        PreferenceManager.getDefaultSharedPreferences(this)
+                .unregisterOnSharedPreferenceChangeListener(this);
+        super.onDestroy();
+    }
+
+    @Override
+    public void onSharedPreferenceChanged(SharedPreferences preferences, String key) {
+        if (SourcePreferences.SOURCE_BAR_STYLE.equals(key)) {
+            applySourceBarStyle();
+        }
     }
 
     @Override

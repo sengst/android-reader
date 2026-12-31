@@ -1,7 +1,8 @@
-<PreferenceScreen
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:android="http://schemas.android.com/apk/res/android">
-<PreferenceCategory
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory
         app:key="sources_category"
         app:title="@string/pref_sources_title">
         <MultiSelectListPreference
@@ -18,40 +19,65 @@
             app:title="@string/source_order_title"
             app:summary="@string/source_order_sum"
             android:icon="@drawable/ic_view" />
-</PreferenceCategory>
-<PreferenceCategory
+    </PreferenceCategory>
+
+    <PreferenceCategory
         app:key="source_filters_category"
         app:title="@string/pref_source_filters_title">
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="true"
-        app:key="hide_ads"
-        app:summary="@string/pref_hide_ads_sum"
-        app:title="@string/pref_hide_ads" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="hide_ads"
+            app:summary="@string/pref_hide_ads_sum"
+            app:title="@string/pref_hide_ads" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:dependency="hide_ads"
+            app:key="show_golem_plus"
+            app:summary="@string/pref_show_golem_plus_sum"
+            app:title="@string/pref_show_golem_plus" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:dependency="hide_ads"
+            app:key="show_heise_plus"
+            app:summary="@string/pref_show_heise_plus_sum"
+            app:title="@string/pref_show_heise_plus" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:dependency="hide_ads"
+            app:key="show_t3n_plus"
+            app:summary="@string/pref_show_t3n_plus_sum"
+            app:title="@string/pref_show_t3n_plus" />
 
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:dependency="hide_ads"
-        app:key="show_golem_plus"
-        app:summary="@string/pref_show_golem_plus_sum"
-        app:title="@string/pref_show_golem_plus" />
+        <PreferenceScreen
+            app:key="golem_pur_menu"
+            app:title="@string/pref_abo_title"
+            app:summary="@string/golem_pur_menu_sum"
+            android:icon="@drawable/ic_account">
+            <Preference
+                app:key="how_to_key"
+                app:title="@string/how_to_key"
+                app:summary="@string/how_to_key_content"
+                android:icon="@drawable/ic_account" />
+            <Preference
+                app:key="how_to_darkmode"
+                app:title="@string/how_to_darkmode"
+                app:summary="@string/how_to_darkmode_content"
+                android:icon="@drawable/ic_darkmode" />
+            <androidx.preference.SwitchPreferenceCompat
+                app:key="has_abo"
+                app:title="@string/pref_has_abo" />
+            <androidx.preference.EditTextPreference
+                app:key="abo_key"
+                app:dependency="has_abo"
+                app:title="@string/pref_abo_key"
+                app:summary="@string/pref_abo_key_sum"
+                android:icon="@drawable/ic_token" />
+        </PreferenceScreen>
+    </PreferenceCategory>
 
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:dependency="hide_ads"
-        app:key="show_heise_plus"
-        app:summary="@string/pref_show_heise_plus_sum"
-        app:title="@string/pref_show_heise_plus" />
-
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:dependency="hide_ads"
-        app:key="show_t3n_plus"
-        app:summary="@string/pref_show_t3n_plus_sum"
-        app:title="@string/pref_show_t3n_plus" />
-</PreferenceCategory>
-<PreferenceCategory
-        app:key="design_category"
-        app:title="@string/pref_design_title">
+    <PreferenceCategory
+        app:key="feed_appearance_category"
+        app:title="@string/pref_feed_appearance_title">
         <ListPreference
             app:key="article_design"
             app:title="@string/pref_design_title"
@@ -59,6 +85,7 @@
             app:entries="@array/design_entries"
             app:entryValues="@array/design_values"
             app:defaultValue="m3_cards"
+            app:useSimpleSummaryProvider="true"
             android:icon="@drawable/ic_view" />
         <ListPreference
             app:key="card_style"
@@ -67,36 +94,45 @@
             app:entries="@array/card_style_entries"
             app:entryValues="@array/card_style_values"
             app:defaultValue="outlined"
+            app:useSimpleSummaryProvider="true"
             android:icon="@drawable/ic_view" />
-</PreferenceCategory>
-<PreferenceCategory
-        app:key="feed_appearance_category"
-        app:title="@string/pref_feed_appearance_title">
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:key="feed_accent_colors"
-        app:summary="@string/pref_accent_colors_sum"
-        app:title="@string/pref_accent_colors_title" />
-    <Preference
-        app:key="source_colors"
-        app:title="@string/source_colors_title"
-        app:summary="@string/source_colors_sum"
-        android:icon="@drawable/ic_view" />
-    <androidx.preference.SwitchPreferenceCompat
-        app:defaultValue="false"
-        app:key="feed_source_logos"
-        app:summary="@string/pref_source_logos_sum"
-        app:title="@string/pref_source_logos_title" />
-    <ListPreference
-        app:key="source_bar_style"
-        app:title="@string/source_bar_style_title"
-        app:summary="@string/source_bar_style_sum"
-        app:entries="@array/source_bar_style_entries"
-        app:entryValues="@array/source_bar_style_values"
-        app:defaultValue="legacy"
-        android:icon="@drawable/ic_view" />
-</PreferenceCategory>
-<PreferenceCategory
+        <Preference
+            app:key="card_background_color"
+            app:title="@string/card_background_color_title"
+            app:summary="@string/source_color_default"
+            android:icon="@drawable/ic_view" />
+        <Preference
+            app:key="card_text_color"
+            app:title="@string/card_text_color_title"
+            app:summary="@string/source_color_default"
+            android:icon="@drawable/ic_view" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="feed_accent_colors"
+            app:summary="@string/pref_accent_colors_sum"
+            app:title="@string/pref_accent_colors_title" />
+        <Preference
+            app:key="source_colors"
+            app:title="@string/source_colors_title"
+            app:summary="@string/source_colors_sum"
+            android:icon="@drawable/ic_view" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:key="feed_source_logos"
+            app:summary="@string/pref_source_logos_sum"
+            app:title="@string/pref_source_logos_title" />
+        <ListPreference
+            app:key="source_bar_style"
+            app:title="@string/source_bar_style_title"
+            app:summary="@string/source_bar_style_sum"
+            app:entries="@array/source_bar_style_entries"
+            app:entryValues="@array/source_bar_style_values"
+            app:defaultValue="legacy"
+            app:useSimpleSummaryProvider="true"
+            android:icon="@drawable/ic_view" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         app:key="sync_category"
         app:title="@string/pref_data_title">
         <SeekBarPreference
@@ -109,102 +145,71 @@
             app:showSeekBarValue="true"
             app:summary="@string/pref_article_limit_sum"
             app:title="@string/pref_article_limit" />
+        <SeekBarPreference
+            android:icon="@drawable/ic_refresh_black"
+            android:max="60"
+            app:contentDescription="@string/pref_article_refresh_sum"
+            app:defaultValue="5"
+            app:key="refresh_limit"
+            app:min="0"
+            app:showSeekBarValue="true"
+            app:summary="@string/pref_article_refresh_sum"
+            app:title="@string/pref_article_refresh" />
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_wlan"
+            app:key="only_wifi"
+            app:summary="@string/if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available"
+            app:title="@string/synchronize_only_if_wi_fi_is_available" />
+    </PreferenceCategory>
 
-    <SeekBarPreference
-        android:icon="@drawable/ic_refresh_black"
-        android:max="60"
-        app:contentDescription="@string/pref_article_refresh_sum"
-        app:defaultValue="5"
-        app:key="refresh_limit"
-        app:min="0"
-        app:showSeekBarValue="true"
-        app:summary="@string/pref_article_refresh_sum"
-        app:title="@string/pref_article_refresh" />
-
-    <SwitchPreference
-        app:defaultValue="false"
-        app:icon="@drawable/ic_wlan"
-        app:key="only_wifi"
-        app:summary="@string/if_enabled_articles_will_be_synchronized_only_when_wi_fi_is_available"
-        app:title="@string/synchronize_only_if_wi_fi_is_available" />
-
-</PreferenceCategory>
     <PreferenceCategory
-            app:key="accessibility_category"
+        app:key="accessibility_category"
         app:title="@string/pref_access">
         <ListPreference
-                app:key="article_layout"
-                app:title="@string/choose_layout"
-                app:summary="@string/choose_layout_content"
-                app:entries="@array/layout_entries"
-                app:entryValues="@array/layout_values"
-                app:defaultValue="system"
-                android:icon="@drawable/ic_view" />
+            app:key="article_layout"
+            app:title="@string/choose_layout"
+            app:summary="@string/choose_layout_content"
+            app:entries="@array/layout_entries"
+            app:entryValues="@array/layout_values"
+            app:defaultValue="system"
+            android:icon="@drawable/ic_view" />
+    </PreferenceCategory>
 
-    </PreferenceCategory>
-    <PreferenceCategory
-            app:key="subscription_category"
-        app:title="@string/pref_abo_title">
+    <PreferenceScreen
+        app:key="info_menu"
+        app:title="@string/info_menu_title"
+        app:summary="@string/info_menu_sum"
+        android:icon="@drawable/ic_legal">
         <Preference
-                app:key="how_to_key"
-                app:title="@string/how_to_key"
-                app:summary="@string/how_to_key_content"
-                android:icon="@drawable/ic_account">
-        </Preference>
+            app:key="open_imprint"
+            app:title="@string/pref_imprint_title"
+            app:summary="@string/pref_imprint_desc"
+            android:icon="@drawable/ic_legal" />
         <Preference
-                app:key="how_to_darkmode"
-                app:title="@string/how_to_darkmode"
-                app:summary="@string/how_to_darkmode_content"
-                android:icon="@drawable/ic_darkmode">
-        </Preference>
-        <androidx.preference.SwitchPreferenceCompat
-                              app:key="has_abo"
-                app:title="@string/pref_has_abo"/>
-        <androidx.preference.EditTextPreference
-                app:key="abo_key"
-                app:dependency="has_abo"
-                app:title="@string/pref_abo_key"
-                app:summary="@string/pref_abo_key_sum"
-                android:icon="@drawable/ic_token"/>
-    </PreferenceCategory>
-    <PreferenceCategory
-            app:key="info_category"
-        app:title="@string/setting_contact">
+            app:key="github"
+            app:title="@string/pref_github_title"
+            app:summary="@string/pref_github_sum"
+            android:icon="@drawable/ic_github" />
         <Preference
-                app:key="open_imprint"
-                app:title="@string/pref_imprint_title"
-                app:summary="@string/pref_imprint_desc"
-                android:icon="@drawable/ic_legal">
-        </Preference>
+            app:key="start_contact"
+            app:title="@string/pref_contact_title"
+            app:summary="@string/pref_contact_sum"
+            android:icon="@drawable/ic_contact" />
         <Preference
-                app:key="github"
-                app:title="@string/pref_github_title"
-                app:summary="@string/pref_github_sum"
-                android:icon="@drawable/ic_github">
-        </Preference>
+            app:key="licenses"
+            app:title="@string/licenses"
+            app:summary="@string/licenses_summary"
+            android:icon="@drawable/ic_legal" />
         <Preference
-                app:key="start_contact"
-                app:title="@string/pref_contact_title"
-                app:summary="@string/pref_contact_sum"
-                android:icon="@drawable/ic_contact">
-        </Preference>
+            app:key="open_source_license"
+            app:title="@string/open_source_license"
+            app:summary="@string/open_source_license_summary"
+            android:icon="@drawable/ic_legal" />
         <Preference
-                app:key="licenses"
-                app:title="@string/licenses"
-                app:summary="@string/licenses_summary"
-                android:icon="@drawable/ic_legal">
-        </Preference>
-        <Preference
-                app:key="open_source_license"
-                app:title="@string/open_source_license"
-                app:summary="@string/open_source_license_summary"
-                android:icon="@drawable/ic_legal">
-        </Preference>
-        <Preference
-                app:key="privacy"
-                app:title="@string/privacy_title"
-                app:summary="@string/privacy_sum"
-                android:icon="@drawable/ic_privacy">
-        </Preference>
-    </PreferenceCategory>
+            app:key="privacy"
+            app:title="@string/privacy_title"
+            app:summary="@string/privacy_sum"
+            android:icon="@drawable/ic_privacy" />
+    </PreferenceScreen>
 </PreferenceScreen>

@@ -472,11 +472,16 @@ public class ArticleListFragment extends Fragment {
         private void bindTextColors(ViewHolder holder, String design) {
             int titleColor = ContextCompat.getColor(context, R.color.colorOnSurface);
             int captionColor = ContextCompat.getColor(context, R.color.colorOnSurfaceVariant);
-            if ("classic".equals(design) && SourcePreferences.isAccentEnabled(context)) {
-                int textColor = SourceColorUtils.readableTextColor(
-                        SourcePreferences.getSourceColor(context, source));
-                titleColor = textColor;
-                captionColor = textColor;
+            if ("classic".equals(design)) {
+                if (SourcePreferences.isAccentEnabled(context)) {
+                    int textColor = SourceColorUtils.readableTextColor(
+                            SourcePreferences.getSourceColor(context, source));
+                    titleColor = textColor;
+                    captionColor = textColor;
+                }
+            } else if (SourcePreferences.hasCustomCardTextColor(context)) {
+                titleColor = SourcePreferences.getCardTextColor(context);
+                captionColor = titleColor;
             }
             holder.title.setTextColor(titleColor);
             holder.teaser.setTextColor(titleColor);
@@ -494,8 +499,8 @@ public class ArticleListFragment extends Fragment {
             boolean outlined = !elevated && !filled;
             float density = context.getResources().getDisplayMetrics().density;
 
-            holder.card.setCardBackgroundColor(ContextCompat.getColor(context,
-                    filled ? R.color.colorSurfaceVariant : R.color.colorSurface));
+            holder.card.setCardBackgroundColor(
+                    SourcePreferences.getCardBackgroundColor(context));
             holder.card.setCardElevation(elevated ? 2 * density : 0);
             holder.card.setStrokeWidth(outlined ? Math.max(1, Math.round(density)) : 0);
             holder.card.setStrokeColor(ContextCompat.getColor(context, R.color.colorOutline));
