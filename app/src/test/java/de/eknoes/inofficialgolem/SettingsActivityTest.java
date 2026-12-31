@@ -27,7 +27,7 @@ public class SettingsActivityTest {
         PreferenceScreen info = initial.findPreference("info_menu");
         assertNotNull(info);
 
-        assertTrue(initial.onPreferenceTreeClick(info));
+        info.performClick();
         activity.getSupportFragmentManager().executePendingTransactions();
         SettingsActivity.SettingsFragment nested =
                 (SettingsActivity.SettingsFragment) activity.getSupportFragmentManager()
@@ -40,7 +40,7 @@ public class SettingsActivityTest {
         activity.getSupportFragmentManager().executePendingTransactions();
         assertSame(initial, activity.getSupportFragmentManager().findFragmentById(R.id.settings));
 
-        assertTrue(initial.onPreferenceTreeClick(info));
+        info.performClick();
         activity.getSupportFragmentManager().executePendingTransactions();
         assertTrue(activity.onSupportNavigateUp());
         activity.getSupportFragmentManager().executePendingTransactions();
